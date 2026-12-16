@@ -1,24 +1,7 @@
-"""
-Select the games to study.
-
-Pipeline (cheapest filter first, so slow requests only run on games that are still in play):
-  1. SteamSpy: list of Steam apps with review totals
-  2. Review range: keep games with MIN_REVIEWS..MAX_REVIEWS total reviews
-  3. Steam News API: keep games with at least MIN_PATCH_NOTES posts tagged "patchnotes"
-  4. Steam Store API: keep real games (not DLC, demos, software) released before RELEASED_BEFORE
-
-Every response is cached in data/raw/selection/, so the script can be stopped and
-re-run without downloading anything twice.
-
-Outputs:
-  data/processed/eligible_games.csv   every game that passes all rules
-  data/processed/selection_funnel.csv how many games each rule removed
-
-Run from the project root:
-  .venv/Scripts/python src/select_games.py
-"""
-
+"""Select the Steam games to study and record how many each rule removes."""
+import html
 import json
+import re
 import time
 from datetime import date
 from pathlib import Path
@@ -26,24 +9,24 @@ from pathlib import Path
 import pandas as pd
 import requests
 
-# ---------------------------------------------------------------- selection rules
-MIN_REVIEWS = 2_000        # fewer reviews -> monthly counts too noisy to detect effects
-MAX_REVIEWS = 200_000      # "giant" cutoff: excludes games like CS2, Dota 2, PUBG
-MIN_PATCH_NOTES = 5        # games must actually update
-RELEASED_BEFORE = date(2024, 12, 15)  # at least 2 years of history as of 2026-12-15
+MIN_REVIEWS = 2_000          # below this, monthly review counts are too noisy
+MAX_REVIEWS = 200_000        # "giant" cutoff: excludes games like CS2, Dota 2, PUBG, etc
+MIN_PATCH_NOTES = 5          # games must actually update
+RELEASED_BEFORE = date(2024, 12, 15)  # 2+ years of history as of 2026-12-15
 
-# ---------------------------------------------------------------- paths
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data" / "raw" / "selection"
 OUT = ROOT / "data" / "processed"
 
 STEAMSPY_URL = "https://steamspy.com/api.php"
+SEARCH_URL = "https://store.steampowered.com/search/results/"
 NEWS_URL = "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/"
 DETAILS_URL = "https://store.steampowered.com/api/appdetails"
 
-# SteamSpy asks for at most 1 "all" request per 60 seconds.
+# Delays follow each site's rate limits (SteamSpy: 1 "all" request per minute,
+# Steam store: about 200 requests per 5 minutes)
 STEAMSPY_DELAY = 61
-# The Steam store allows roughly 200 requests per 5 minutes.
+SEARCH_DELAY = 1.6
 DETAILS_DELAY = 1.6
 NEWS_DELAY = 0.3
 
@@ -51,71 +34,101 @@ session = requests.Session()
 session.headers["User-Agent"] = "steam-update-impact research project"
 
 
-def get_json(url, params, cache_file, delay, retries=5):
-    """Return JSON for a request, using the cached copy if it exists."""
+def get_json(url, params, cache_file, delay, keep=None, retries=5):
+    """Return a JSON response, using the cached copy when one exists."""
     if cache_file.exists():
         return json.loads(cache_file.read_text(encoding="utf-8"))
-
     for attempt in range(retries):
         try:
             r = session.get(url, params=params, timeout=30)
             if r.status_code == 429 or r.status_code >= 500:
-                wait = 30 * (attempt + 1)
-                print(f"    {r.status_code} from server, waiting {wait}s")
-                time.sleep(wait)
+                print(f"    {r.status_code} from server, waiting {30 * (attempt + 1)}s")
+                time.sleep(30 * (attempt + 1))
                 continue
             r.raise_for_status()
             data = r.json()
             break
         except (requests.RequestException, ValueError) as e:
-            wait = 10 * (attempt + 1)
-            print(f"    request failed ({e}), waiting {wait}s")
-            time.sleep(wait)
+            print(f"    request failed ({e}), waiting {10 * (attempt + 1)}s")
+            time.sleep(10 * (attempt + 1))
     else:
         raise RuntimeError(f"Gave up on {url} {params}")
-
+    if keep:
+        data = keep(data)
     cache_file.parent.mkdir(parents=True, exist_ok=True)
     cache_file.write_text(json.dumps(data), encoding="utf-8")
     time.sleep(delay)
     return data
 
 
-# ---------------------------------------------------------------- step 1: SteamSpy
 def load_steamspy():
-    """Download SteamSpy pages (sorted by owners) until games are too small to matter."""
+    """SteamSpy app list. Only returns about 2,000 apps, mostly larger games."""
     rows, page = [], 0
     while True:
-        data = get_json(
-            STEAMSPY_URL,
-            {"request": "all", "page": page},
-            CACHE / "steamspy" / f"page_{page:03d}.json",
-            STEAMSPY_DELAY,
-        )
+        data = get_json(STEAMSPY_URL, {"request": "all", "page": page},
+                        CACHE / "steamspy" / f"page_{page:03d}.json", STEAMSPY_DELAY)
         if not data:
             break
         page_rows = list(data.values())
         rows.extend(page_rows)
         big_enough = sum(r["positive"] + r["negative"] >= MIN_REVIEWS for r in page_rows)
         print(f"  SteamSpy page {page}: {len(page_rows)} apps, {big_enough} with {MIN_REVIEWS}+ reviews")
-        # Pages are sorted by owners, so once almost nothing on a page has enough
-        # reviews, later pages won't either.
         if big_enough < 10:
             break
         page += 1
-
     df = pd.DataFrame(rows).drop_duplicates("appid")
-    df["total_reviews"] = df["positive"] + df["negative"]
+    df["steamspy_reviews"] = df["positive"] + df["negative"]
+    return df[["appid", "name", "steamspy_reviews", "owners"]]
+
+
+def parse_search_page(results_html):
+    """Pull app ids, names and review counts out of one page of search results."""
+    rows = []
+    for item in re.findall(r"<a href=.*?</a>", results_html, flags=re.S):
+        appid = re.search(r'data-ds-appid="(\d+)"', item)  # bundles have no single app id
+        if not appid:
+            continue
+        name = re.search(r'<span class="title">(.*?)</span>', item, flags=re.S)
+        tip = re.search(r'data-tooltip-html="([^"]*)"', item)
+        count = re.search(r"of the ([\d,]+) user reviews", html.unescape(tip.group(1))) if tip else None
+        rows.append({
+            "appid": int(appid.group(1)),
+            "name": html.unescape(name.group(1)).strip() if name else None,
+            "search_reviews": int(count.group(1).replace(",", "")) if count else 0,
+        })
+    return rows
+
+
+def load_steam_search():
+    """Every game in Steam's store search, with its review count."""
+    params = {"query": "", "count": 100, "sort_by": "Reviews_DESC",
+              "category1": 998, "infinite": 1}  # category 998 = games only
+    rows, start, total = [], 0, None
+    while total is None or start < total:
+        data = get_json(SEARCH_URL, {**params, "start": start},
+                        CACHE / "steam_search" / f"start_{start:06d}.json", SEARCH_DELAY)
+        total = data.get("total_count", 0)
+        rows.extend(parse_search_page(data.get("results_html", "")))
+        start += 100
+        if start % 5_000 == 0:
+            print(f"  Steam search: {start:,}/{total:,}")
+    df = pd.DataFrame(rows).drop_duplicates("appid")
+    print(f"  Steam search: {len(df):,} games")
     return df
 
 
-# ---------------------------------------------------------------- step 3: patch notes
+def trim_news(data):
+    """Keep only the fields we use, so the cache stays small."""
+    items = data.get("appnews", {}).get("newsitems", [])
+    return {"appnews": {"newsitems": [
+        {"date": it["date"], "title": it.get("title"), "tags": it.get("tags")} for it in items
+    ]}}
+
+
 def patch_note_stats(appid):
-    data = get_json(
-        NEWS_URL,
-        {"appid": appid, "count": 5000, "maxlength": 1, "feeds": "steam_community_announcements"},
-        CACHE / "news" / f"{appid}.json",
-        NEWS_DELAY,
-    )
+    data = get_json(NEWS_URL, {"appid": appid, "count": 5000, "maxlength": 1,
+                               "feeds": "steam_community_announcements"},
+                    CACHE / "news" / f"{appid}.json", NEWS_DELAY, keep=trim_news)
     items = data.get("appnews", {}).get("newsitems", [])
     dates = [it["date"] for it in items if "patchnotes" in (it.get("tags") or [])]
     return {
@@ -126,14 +139,9 @@ def patch_note_stats(appid):
     }
 
 
-# ---------------------------------------------------------------- step 4: store details
 def store_details(appid):
-    data = get_json(
-        DETAILS_URL,
-        {"appids": appid, "cc": "us", "l": "english"},
-        CACHE / "appdetails" / f"{appid}.json",
-        DETAILS_DELAY,
-    )
+    data = get_json(DETAILS_URL, {"appids": appid, "cc": "us", "l": "english"},
+                    CACHE / "appdetails" / f"{appid}.json", DETAILS_DELAY)
     entry = data.get(str(appid)) or {}
     if not entry.get("success"):
         return {"type": None}
@@ -154,33 +162,44 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     funnel = []
 
-    print("Step 1: SteamSpy app list")
+    print("Step 1: candidate lists")
     spy = load_steamspy()
-    funnel.append(("SteamSpy apps downloaded", len(spy)))
+    search = load_steam_search()
+    funnel.append(("SteamSpy apps", len(spy)))
+    funnel.append(("Steam search games", len(search)))
+
+    # Combine both sources. Each one undercounts reviews in a different way (SteamSpy
+    # lags behind, search sometimes counts one language), so use the larger count.
+    games = spy.merge(search, on="appid", how="outer", suffixes=("_spy", "_search"))
+    games["name"] = games["name_search"].fillna(games["name_spy"])
+    games["in_steamspy"] = games["steamspy_reviews"].notna()
+    games["in_search"] = games["search_reviews"].notna()
+    games["total_reviews"] = games[["steamspy_reviews", "search_reviews"]].max(axis=1)
+    funnel.append(("Combined unique apps", len(games)))
 
     print("Step 2: review range")
-    games = spy[spy["total_reviews"].between(MIN_REVIEWS, MAX_REVIEWS)].copy()
+    games = games[games["total_reviews"].between(MIN_REVIEWS, MAX_REVIEWS)].reset_index(drop=True)
     funnel.append((f"{MIN_REVIEWS:,}-{MAX_REVIEWS:,} total reviews", len(games)))
-    print(f"  {len(games)} games in range")
+    print(f"  {len(games):,} games in range")
 
     print("Step 3: patch notes")
     stats = []
     for i, appid in enumerate(games["appid"], 1):
         stats.append(patch_note_stats(appid))
-        if i % 250 == 0:
-            print(f"  {i}/{len(games)}")
-    games = pd.concat([games.reset_index(drop=True), pd.DataFrame(stats)], axis=1)
-    games = games[games["n_patch_notes"] >= MIN_PATCH_NOTES]
+        if i % 500 == 0:
+            print(f"  {i:,}/{len(games):,}")
+    games = pd.concat([games, pd.DataFrame(stats)], axis=1)
+    games = games[games["n_patch_notes"] >= MIN_PATCH_NOTES].reset_index(drop=True)
     funnel.append((f"{MIN_PATCH_NOTES}+ patch notes", len(games)))
-    print(f"  {len(games)} games with {MIN_PATCH_NOTES}+ patch notes")
+    print(f"  {len(games):,} games with {MIN_PATCH_NOTES}+ patch notes")
 
     print("Step 4: store details")
     details = []
     for i, appid in enumerate(games["appid"], 1):
         details.append(store_details(appid))
-        if i % 100 == 0:
-            print(f"  {i}/{len(games)}")
-    games = pd.concat([games.reset_index(drop=True), pd.DataFrame(details)], axis=1)
+        if i % 250 == 0:
+            print(f"  {i:,}/{len(games):,}")
+    games = pd.concat([games, pd.DataFrame(details)], axis=1)
 
     games = games[games["type"] == "game"]
     funnel.append(("Is a game (not DLC, demo, software)", len(games)))
@@ -192,11 +211,9 @@ def main():
     games = games[games["release_date"].dt.date < RELEASED_BEFORE]
     funnel.append((f"Released before {RELEASED_BEFORE}", len(games)))
 
-    cols = [
-        "appid", "name", "developers", "publishers", "genres", "is_free",
-        "release_date", "total_reviews", "positive", "negative", "owners",
-        "n_announcements", "n_patch_notes", "first_patch_note", "last_patch_note",
-    ]
+    cols = ["appid", "name", "developers", "publishers", "genres", "is_free", "release_date",
+            "total_reviews", "steamspy_reviews", "search_reviews", "in_steamspy", "in_search",
+            "owners", "n_announcements", "n_patch_notes", "first_patch_note", "last_patch_note"]
     games = games[cols].sort_values("total_reviews", ascending=False)
     games.to_csv(OUT / "eligible_games.csv", index=False)
 
@@ -205,8 +222,9 @@ def main():
 
     print("\nSelection funnel")
     print(funnel_df.to_string(index=False))
-    print(f"\nFree-to-play: {int(games['is_free'].sum())}, paid: {int((~games['is_free'].astype(bool)).sum())}")
-    print(f"Saved {len(games)} games to {OUT / 'eligible_games.csv'}")
+    print(f"\nFree-to-play: {int(games['is_free'].sum())}, paid: {int((games['is_free'] == False).sum())}")
+    print(f"Only found by Steam search: {int((~games['in_steamspy']).sum())}")
+    print(f"Saved {len(games):,} games to {OUT / 'eligible_games.csv'}")
 
 
 if __name__ == "__main__":
