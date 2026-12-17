@@ -26,7 +26,7 @@ DETAILS_URL = "https://store.steampowered.com/api/appdetails"
 # Delays follow each site's rate limits (SteamSpy: 1 "all" request per minute,
 # Steam store: about 200 requests per 5 minutes)
 STEAMSPY_DELAY = 61
-SEARCH_DELAY = 1.6
+SEARCH_DELAY = 3  
 DETAILS_DELAY = 1.6
 NEWS_DELAY = 0.3
 
