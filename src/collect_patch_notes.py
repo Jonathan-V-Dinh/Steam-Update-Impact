@@ -39,6 +39,24 @@ CHANGE_LINE = re.compile(
 )
 MIN_CHANGE_LINES = 3  # a post listing 3+ fixes or changes reads like patch notes
 
+# Developers often discount the game on the day of a big update, which would blur the
+# update's own effect. Flag posts that talk about a price drop so those updates can be
+# separated out later.
+DISCOUNT = re.compile(
+    r"\bsale\b|\d+\s?% off|discount|free weekend|free to play weekend|play for free|"
+    r"lowest price|price drop|\bon sale\b",
+    flags=re.I,
+)
+# Words that point to a big update rather than a hotfix. A first pass only: update
+# types are classified properly in a later step.
+MAJOR_WORDS = re.compile(
+    r"major update|content update|big update|free update|expansion|\bdlc\b|new season|"
+    r"season \d|chapter \d|new (map|maps|character|characters|mode|modes|area|biome|boss|weapons?)|"
+    r"(?<![\d.])1\.0(?![\d.])|full release|out of early access|leaves? early access",
+    flags=re.I,
+)
+VERSION = re.compile(r"\bv(?:er(?:sion)?)?\.?\s?(\d+(?:\.\d+)+)|\b(\d+\.\d+(?:\.\d+)*)\b", flags=re.I)
+
 session = requests.Session()
 session.headers["User-Agent"] = "steam-update-impact research project"
 
@@ -92,6 +110,7 @@ def describe_post(appid, it):
     tagged = "patchnotes" in tags
     title_update = bool(UPDATE_TITLE.search(title)) and not NOT_UPDATE_TITLE.search(title)
     n_change_lines = len(CHANGE_LINE.findall(text))
+    version = VERSION.search(title)
     return {
         "appid": appid,
         "gid": it["gid"],
@@ -105,6 +124,9 @@ def describe_post(appid, it):
         "n_change_lines": n_change_lines,
         "is_update": tagged or title_update or n_change_lines >= MIN_CHANGE_LINES,
         "n_words": len(text.split()),
+        "version": (version.group(1) or version.group(2)) if version else None,
+        "mentions_major": bool(MAJOR_WORDS.search(title + " " + text[:1000])),
+        "mentions_discount": bool(DISCOUNT.search(title + " " + text)),
         "text": text,
     }
 
@@ -138,6 +160,9 @@ def main():
     print(f"  {MIN_CHANGE_LINES}+ change lines:        {body.sum():,} ({body.mean():.0%})")
     print(f"  flagged as update:      {posts['is_update'].sum():,} ({posts['is_update'].mean():.0%})")
     print(f"  update but not tagged:  {(posts['is_update'] & ~tag).sum():,}")
+    updates = posts[posts["is_update"]]
+    print(f"Of the updates: {updates['mentions_major'].mean():.0%} use big-update words, "
+          f"{updates['mentions_discount'].mean():.0%} mention a sale or discount")
     per_game = posts.groupby("appid")["is_update"].sum()
     print(f"Updates per game: median {per_game.median():.0f}, max {per_game.max():,}")
     if capped:
