@@ -3,6 +3,9 @@ data/raw/*
 data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
+# Daily snapshots: saved by GitHub Actions to the daily-data branch, not main
+data/daily/players/
+data/daily/reviews/
 
 # Secrets: never upload
 .env

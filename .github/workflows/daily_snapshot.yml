@@ -1,0 +1,60 @@
+# Collect current players (4x a day) and recent daily reviews (weekly) for every study game.
+# Results are committed to the daily-data branch so main keeps only code and my own commits.
+name: Daily Steam snapshot
+
+on:
+  schedule:
+    - cron: "30 0,6,12,18 * * *"   # players, every 6 hours (UTC)
+    - cron: "0 3 * * 1"            # reviews, Mondays (UTC); Steam shows 30 days, so weekly leaves no gaps
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "players or reviews"
+        default: players
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-data   # one run at a time, so pushes to the data branch never collide
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install packages
+        run: pip install pandas==3.1.2 requests==2.34.2
+
+      - name: Collect
+        run: |
+          if [ "${{ github.event.schedule }}" = "0 3 * * 1" ]; then MODE=reviews; else MODE="${{ github.event.inputs.mode || 'players' }}"; fi
+          python src/collect_daily.py "$MODE"
+
+      - name: Save to the daily-data branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p "$RUNNER_TEMP/new"
+          cp -r data/daily/players data/daily/reviews "$RUNNER_TEMP/new/" 2>/dev/null || true
+          rm -rf data/daily/players data/daily/reviews
+          if git ls-remote --exit-code --heads origin daily-data; then
+            git fetch origin daily-data
+            git switch -f daily-data
+          else
+            git switch --orphan daily-data
+          fi
+          mkdir -p data/daily
+          cp -r "$RUNNER_TEMP/new/." data/daily/
+          git add -f data/daily
+          git commit -m "Snapshot $(date -u +'%Y-%m-%d %H:%M') UTC" || exit 0
+          git push origin daily-data
