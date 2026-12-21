@@ -32,16 +32,18 @@ FROM (
 ) AS gaps;
 -- 0 games with gaps (the collector filled every zero-review month)
 
--- Monthly totals should add up to each game's total_reviews
-SELECT COUNT(*) AS games_where_totals_disagree
-FROM steam.games AS g
-JOIN (
-    SELECT appid, SUM(reviews) AS summed
-    FROM steam.monthly_reviews
-    GROUP BY appid
-) AS m USING (appid)
-WHERE m.summed <> g.total_reviews;
--- 0 games disagree
+-- Steam's own total vs the count used to pick games
+-- total_reviews is built from the monthly rows, so it can't be checked against them. The selection-time count is the
+-- independent number. Large gaps mean the screening count was one language only.
+SELECT
+    COUNT(*) AS games,
+    COUNT(*) FILTER (WHERE total_reviews >= 2 * screening_reviews) AS steam_count_2x_higher,
+    COUNT(*) FILTER (WHERE total_reviews * 2 <= screening_reviews) AS steam_count_2x_lower,
+    ROUND((PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY total_reviews::numeric / screening_reviews))::numeric, 2)
+        AS median_ratio
+FROM steam.games;
+-- 1,534 games: Steam's total is at least twice the screening count for 260, never half or less,
+-- median ratio 1.23. No game was picked on a count bigger than Steam's own
 
 -- Impossible values
 SELECT
@@ -49,7 +51,7 @@ SELECT
     COUNT(*) FILTER (WHERE reviews_up < 0 OR reviews_down < 0) AS negative_counts,
     COUNT(*) FILTER (WHERE share_positive NOT BETWEEN 0 AND 1) AS bad_shares
 FROM steam.monthly_reviews;
--- 0 bad sums, 0 negative counts, 0 shares outside 0-1
+-- 0 bad sums, 0 negative counts, 0 shares outside 0 to 1
 
 -- Study games by size and price model
 SELECT
@@ -61,19 +63,40 @@ SELECT
 FROM steam.games
 GROUP BY size_bucket
 ORDER BY MIN(total_reviews);
+-- 2k to 5k: 301 games (42 free) / 5k to 10k: 390 (88) / 10k to 25k: 404 (70)
+-- 25k to 50k: 222 (45) / 50k to 100k: 125 (28) / 100k to 200k: 92 (17). 290 free to play in all
 
 -- How the update flag breaks down
 SELECT
     COUNT(*) AS announcements,
     COUNT(*) FILTER (WHERE is_update) AS updates,
     COUNT(*) FILTER (WHERE is_update AND NOT tagged_patchnotes) AS updates_steam_did_not_tag,
-    COUNT(*) FILTER (WHERE is_update AND mentions_major) AS major_word_updates,
+    COUNT(*) FILTER (WHERE is_update AND mentions_major) AS big_words_in_first_1000_chars,
     COUNT(*) FILTER (WHERE is_update AND mentions_discount) AS updates_mentioning_discount
 FROM steam.announcements;
--- 256,989 announcements, 118,146 updates (46%)
--- 68,085 updates Steam did not tag, 19,587 use big-update words, 6,260 mention a discount
+-- 256,989 announcements, 117,479 flagged as updates: 67,884 without Steam's patch notes tag,
+-- 19,398 with big words near the top, 3,516 mentioning a discount
+
+-- Updates and events from src/classify_updates.py should all match an announcement
+SELECT
+    (SELECT COUNT(*) FROM steam.updates) AS updates,
+    (SELECT COUNT(*) FROM steam.updates WHERE is_major) AS major_updates,
+    (SELECT COUNT(*) FROM steam.major_update_events) AS events,
+    (SELECT COUNT(*) FROM steam.major_update_events WHERE usable) AS usable_events,
+    (SELECT COUNT(*) FROM steam.updates AS u JOIN steam.announcements AS a USING (gid)
+     WHERE NOT a.is_update) AS updates_not_flagged_as_update;
+-- 116,803 updates, 5,316 major, 4,369 events, 1,084 usable, 0 not flagged as an update.
+-- The other 676 flagged updates were posted in Dec 2026, after the review panel ends
 
 -- Announcement dates should fall in a sensible range
 SELECT MIN(posted_at) AS first_post, MAX(posted_at) AS last_post
 FROM steam.announcements;
--- 2008-10-14 to 2026-12-19. Posts after 2026-11 have no review month yet; the panel ends there
+-- 2008-10-14 to 2026-12-19. Posts after 2026-11 have no review month yet, the panel ends there
+
+-- Major-update months with no review month, which the game_months view leaves out
+-- (major posts made before a game's first review)
+SELECT COUNT(*) AS events_without_review_month
+FROM steam.major_update_events AS e
+LEFT JOIN steam.monthly_reviews AS m USING (appid, month)
+WHERE m.appid IS NULL;
+-- 43 events in 29 games, all before the game's first review month, none of them usable

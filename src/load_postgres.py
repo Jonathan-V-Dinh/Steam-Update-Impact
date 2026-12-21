@@ -1,6 +1,5 @@
 """Load the processed CSVs into PostgreSQL, build the views and run the load checks."""
 import os
-import re
 from getpass import getpass
 from pathlib import Path
 
@@ -72,17 +71,45 @@ def load_tables(conn):
     reviews["month"] = reviews["month"] + "-01"
     copy_rows(conn, "monthly_reviews", reviews)
 
+    updates = pd.read_csv(DATA / "updates.csv", dtype={"gid": str}).rename(columns={"date": "posted_at"})
+    copy_rows(conn, "updates", updates[["gid", "appid", "posted_at", "update_type", "is_major", "major_title",
+                                        "major_version", "long_post", "hotfix_title", "test_branch", "is_dlc",
+                                        "is_launch", "size_vs_game", "n_fix_lines", "n_add_lines",
+                                        "n_balance_lines"]])
+
+    events = pd.read_csv(DATA / "major_update_events.csv", dtype={"gid": str})
+    events = events.rename(columns={"first_date": "first_posted_at"})
+    events["month"] = events["month"] + "-01"
+    for col in ["months_since_last_major", "months_to_next_major"]:
+        events[col] = events[col].astype("Int64")
+    copy_rows(conn, "major_update_events", events)
+
+
+def split_checks(text):
+    """Split the check file into (title, query) pairs; a query ends at a code line ending in ';'."""
+    checks, comments, code = [], [], []
+    for line in text.splitlines():
+        stripped = line.strip()
+        if not stripped:
+            # the title is the comment block right above a query; results under a query end at a blank line
+            if not code:
+                comments = []
+        elif stripped.startswith("--"):
+            if not code:
+                comments.append(stripped.lstrip("- "))
+        else:
+            code.append(line)
+            if stripped.endswith(";"):
+                titles = [c for c in comments if c]
+                checks.append((titles[0] if titles else "", "\n".join(code)))
+                comments, code = [], []
+    return checks
+
 
 def run_checks(conn):
     """Run each query in 02_validate_load.sql and print its result."""
     text = (SQL / "02_validate_load.sql").read_text(encoding="utf-8")
-    for statement in text.split(";"):
-        lines = [l for l in statement.strip().splitlines() if l.strip()]
-        query = "\n".join(l for l in lines if not l.lstrip().startswith("--"))
-        if not query:
-            continue
-        comments = [l.lstrip("- ") for l in lines if l.lstrip().startswith("--")]
-        title = comments[-1] if comments else ""
+    for title, query in split_checks(text):
         cur = conn.execute(query)
         result = pd.DataFrame(cur.fetchall(), columns=[c.name for c in cur.description])
         print(f"\n-- {title}\n{result.to_string(index=False)}")

@@ -4,6 +4,9 @@
 
 CREATE SCHEMA IF NOT EXISTS steam;
 
+DROP VIEW IF EXISTS steam.game_months;
+DROP TABLE IF EXISTS steam.major_update_events;
+DROP TABLE IF EXISTS steam.updates;
 DROP TABLE IF EXISTS steam.monthly_reviews;
 DROP TABLE IF EXISTS steam.announcement_text;
 DROP TABLE IF EXISTS steam.announcements;
@@ -17,7 +20,7 @@ CREATE TABLE steam.games (
     publishers          TEXT,
     genres              TEXT,
     is_free             BOOLEAN NOT NULL,
-    release_date        DATE,
+    release_date        DATE,           -- Steam store date; for games that left Early Access it's the 1.0 date
     total_reviews       INTEGER NOT NULL,  -- Steam's own count, all languages, through 2026-11
     size_bucket         TEXT NOT NULL,
     screening_reviews   INTEGER,        -- count used during selection (sometimes one language only)
@@ -36,7 +39,7 @@ CREATE TABLE steam.games (
 CREATE TABLE steam.announcements (
     gid                 TEXT PRIMARY KEY,
     appid               INTEGER NOT NULL REFERENCES steam.games (appid),
-    posted_at           TIMESTAMP NOT NULL,
+    posted_at           TIMESTAMP NOT NULL,  -- UTC
     title               TEXT,
     author              TEXT,
     url                 TEXT,
@@ -70,6 +73,58 @@ CREATE TABLE steam.monthly_reviews (
     months_since_first_review   INTEGER NOT NULL,
     is_first_month              BOOLEAN NOT NULL,  -- usually a partial month
     negative_spike              BOOLEAN NOT NULL,  -- review bomb or real backlash, checked both ways later
+    PRIMARY KEY (appid, month)
+);
+
+-- One row per update post, with its type from src/classify_updates.py.
+-- is_major is the definition the event study uses (checked by hand in notebook 02).
+CREATE TABLE steam.updates (
+    gid                 TEXT PRIMARY KEY REFERENCES steam.announcements (gid),
+    appid               INTEGER NOT NULL REFERENCES steam.games (appid),
+    posted_at           TIMESTAMP NOT NULL,  -- UTC
+    update_type         TEXT NOT NULL,     -- major / content / balance / bug fix
+    is_major            BOOLEAN NOT NULL,
+    major_title         BOOLEAN NOT NULL,  -- big-update words, or a DLC that is out now
+    major_version       BOOLEAN NOT NULL,  -- new round major version, e.g. 1.9 -> 2.0
+    long_post           BOOLEAN NOT NULL,  -- 1,500+ words, 4x the game's median, 5+ Added lines
+    hotfix_title        BOOLEAN NOT NULL,
+    test_branch         BOOLEAN NOT NULL,
+    is_dlc              BOOLEAN NOT NULL,  -- paid DLC or expansion release
+    is_launch           BOOLEAN NOT NULL,  -- 1.0 or leaving Early Access
+    size_vs_game        NUMERIC,           -- words / the game's median update post
+    n_fix_lines         INTEGER NOT NULL,
+    n_add_lines         INTEGER NOT NULL,
+    n_balance_lines     INTEGER NOT NULL
+);
+
+-- One row per game-month with a major update: the events for the event study.
+-- usable = no other major update within 6 months and reviews for the whole window.
+CREATE TABLE steam.major_update_events (
+    appid                   INTEGER NOT NULL REFERENCES steam.games (appid),
+    month                   DATE NOT NULL,
+    first_posted_at         TIMESTAMP NOT NULL,  -- UTC
+    gid                     TEXT NOT NULL REFERENCES steam.announcements (gid),  -- first major post
+    title                   TEXT,
+    n_major_posts           INTEGER NOT NULL,
+    is_dlc                  BOOLEAN NOT NULL,
+    is_launch               BOOLEAN NOT NULL,
+    post_mentions_sale      BOOLEAN NOT NULL,  -- the update post itself talks about a sale
+    discount_nearby         BOOLEAN NOT NULL,  -- another sale post within 14 days
+    posted_day              INTEGER NOT NULL,
+    late_in_month           BOOLEAN NOT NULL,  -- posted on the 16th or later
+    months_since_last_major INTEGER,
+    months_to_next_major    INTEGER,
+    clean_window            BOOLEAN NOT NULL,  -- no other major update within 6 months
+    major_in_year_before    BOOLEAN NOT NULL,  -- another major update 7 to 12 months before
+    months_before           INTEGER NOT NULL,  -- also the game's age, from its first review month
+    months_after            INTEGER NOT NULL,
+    enough_history          BOOLEAN NOT NULL,
+    age_known               BOOLEAN NOT NULL,  -- first reviewed 2014 or later, so first review = launch
+    before_store_release    BOOLEAN NOT NULL,  -- during Early Access
+    steam_sale_month        BOOLEAN NOT NULL,
+    negative_spike          BOOLEAN NOT NULL,
+    is_free                 BOOLEAN NOT NULL,
+    usable                  BOOLEAN NOT NULL,
     PRIMARY KEY (appid, month)
 );
 
