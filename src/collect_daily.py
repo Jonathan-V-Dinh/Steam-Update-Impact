@@ -70,7 +70,9 @@ def snapshot_reviews(appids):
         time.sleep(REVIEWS_DELAY)
         if i % 250 == 0:
             print(f"  {i:,}/{len(appids):,}")
-    df = pd.DataFrame(rows)
+    df = pd.DataFrame(rows, columns=["appid", "day", "reviews_up", "reviews_down"])
+    if df.empty:
+        raise SystemExit("No review data came back from Steam, nothing saved")
     df = df[df["day"] < today]
     path = OUT / "reviews" / f"{today:%Y-%m-%d}.csv"
     path.parent.mkdir(parents=True, exist_ok=True)

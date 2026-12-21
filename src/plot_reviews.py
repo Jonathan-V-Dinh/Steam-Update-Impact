@@ -14,7 +14,9 @@ FIGURES = ROOT / "reports" / "figures"
 # Example game: Medieval Dynasty, made by Render Cube (a ~20 person studio)
 EXAMPLE_APPID = 1129580
 EXAMPLE_NAME = "Medieval Dynasty"
-# Hand-picked from its announcements: the updates that launched content, not pre-announcements
+# Hand-picked from its announcements: the updates that launched content, not pre-announcements.
+# The rule-based classifier (src/classify_updates.py) finds none of these, an example of why
+# its recall is low (notebook 02).
 EXAMPLE_UPDATES = {
     "2021-09": "1.0 release",
     "2022-10": "Fall update",
@@ -70,7 +72,7 @@ def example_timeline(panel):
     ax.set_ylabel("Reviews per month")
     ax.yaxis.set_major_formatter(lambda v, _: f"{v:,.0f}")
     ax.set_title(f"{EXAMPLE_NAME}: some big updates bring review spikes, others barely register", pad=26)
-    ax.text(0, 1.045, "Monthly Steam reviews (all languages). Orange marks = major updates. "
+    ax.text(0, 1.045, "Monthly Steam reviews (all languages). Orange marks = big updates I picked by hand. "
             "Smaller November bumps line up with Steam's Autumn Sale.",
             transform=ax.transAxes, fontsize=9, color=TEXT_2)
     ax.tick_params(axis="both", length=0)
@@ -82,7 +84,9 @@ def example_timeline(panel):
 def review_decay(panel, games):
     """Monthly reviews as a % of each game's first 3 full months, by game age."""
     first = panel.groupby("appid")["month"].min()
-    keep = first[first >= FIRST_REVIEW_FROM].index
+    # Only games with all 5 years, so the same games are behind every point on the line
+    full = panel.groupby("appid")["months_since_first_review"].max() >= MONTHS_SHOWN
+    keep = first[(first >= FIRST_REVIEW_FROM) & full].index
     df = panel[panel["appid"].isin(keep)].merge(games[["appid", "is_free"]], on="appid")
     df = df[df["months_since_first_review"].between(1, MONTHS_SHOWN)]
     launch = df[df["months_since_first_review"] <= 3].groupby("appid")["reviews"].mean()
@@ -109,7 +113,8 @@ def review_decay(panel, games):
     ax.set_ylabel("Reviews vs first 3 months")
     ax.set_title(f"A typical game is down to {year1:.0f}% of its launch review pace after one year",
                  pad=40)
-    ax.text(0, 1.03, "Median game, monthly reviews as a % of its first 3 months (games first reviewed 2014 or later). "
+    ax.text(0, 1.03, "Median game, monthly reviews as a % of its first 3 months (games first reviewed 2014 or later, "
+            "with 5+ years of reviews). "
             "\nThis natural decline is why an update can't be judged by a simple before/after.",
             transform=ax.transAxes, fontsize=9, color=TEXT_2)
     ax.tick_params(axis="both", length=0)
