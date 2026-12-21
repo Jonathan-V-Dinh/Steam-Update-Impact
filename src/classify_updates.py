@@ -20,9 +20,11 @@ LONG_POST_ADDED = 5             # and 5+ "Added/New" lines, so it adds things ra
 MAX_MAJOR_VERSION = 30          # bigger "versions" are dates or build numbers (19.12.24, 119.5)
 
 # Event windows. Fixed here, before looking at any review numbers around the events.
-CLEAN_MONTHS = 3                # no other major update within 3 months either side
-MIN_MONTHS_BEFORE = 6           # months of review history needed before the event
-MIN_MONTHS_AFTER = 6            # and after it
+EVENT_MONTHS = 6                # the event study looks 6 months before and after each event
+CLEAN_MONTHS = EVENT_MONTHS     # so no other major update may fall inside that window
+MIN_MONTHS_BEFORE = EVENT_MONTHS  # and the game needs reviews for the whole window
+MIN_MONTHS_AFTER = EVENT_MONTHS
+LATE_IN_MONTH = 16              # updates posted from the 16th on leave most of month 0 untreated
 DISCOUNT_DAYS = 14              # a sale post this close to the update is flagged
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,7 +47,8 @@ PATCH_WORDS = re.compile(r"update|patch|fix", flags=re.I)
 # Posts about an update rather than the update itself
 NOT_MAJOR_TITLE = re.compile(
     r"announc|\bnews\b|community update|dev\s?blog|dev(?:eloper)? diary|devlog|q&a|overview|"
-    r"preview|teaser|trailer|roadmap|testing grounds|alpha\s?test|maintenance",
+    r"preview|teaser|trailer|roadmap|testing grounds|alpha\s?test|maintenance|"
+    r"tournament|\bcup\b|release candidate|\bvideo\b",
     flags=re.I,
 )
 # Hotfixes and test builds of a big update are follow-ups, not the update itself
@@ -131,8 +134,11 @@ def build_events(updates, posts, reviews, games):
     major["month"] = major["date"].dt.to_period("M")
     events = (major.sort_values("date").groupby(["appid", "month"])
               .agg(first_date=("date", "first"), gid=("gid", "first"), title=("title", "first"),
-                   n_major_posts=("gid", "size"), is_dlc=("is_dlc", "any"), is_launch=("is_launch", "any"))
+                   n_major_posts=("gid", "size"), is_dlc=("is_dlc", "any"), is_launch=("is_launch", "any"),
+                   post_mentions_sale=("mentions_discount", "first"))
               .reset_index())
+    events["posted_day"] = events["first_date"].dt.day
+    events["late_in_month"] = events["posted_day"] >= LATE_IN_MONTH
 
     # Other major updates nearby: months to the previous and next major-update month
     month_num = events["month"].apply(lambda m: m.ordinal)
@@ -150,9 +156,12 @@ def build_events(updates, posts, reviews, games):
     events["enough_history"] = (events["months_before"] >= MIN_MONTHS_BEFORE) & \
                                (events["months_after"] >= MIN_MONTHS_AFTER)
 
-    # A sale or discount post within 14 days of the update (risk R2)
-    sales = posts.loc[posts["mentions_discount"], ["appid", "date"]].rename(columns={"date": "sale_date"})
-    near = events[["appid", "month", "first_date"]].merge(sales, on="appid")
+    # A separate sale or discount post within 14 days of the update (risk R2). The update
+    # post itself is left out here; its own sale mention is post_mentions_sale.
+    sales = posts.loc[posts["mentions_discount"], ["appid", "gid", "date"]].rename(
+        columns={"date": "sale_date", "gid": "sale_gid"})
+    near = events[["appid", "month", "first_date", "gid"]].merge(sales, on="appid")
+    near = near[near["sale_gid"] != near["gid"]]
     near = near[(near["sale_date"] - near["first_date"]).abs() <= pd.Timedelta(days=DISCOUNT_DAYS)]
     events["discount_nearby"] = events.set_index(["appid", "month"]).index.isin(
         near.set_index(["appid", "month"]).index)
@@ -195,8 +204,10 @@ def main():
     print(f"  {MIN_MONTHS_BEFORE}+ months of reviews before and after:  {events['enough_history'].sum():,}")
     usable = events[events["usable"]]
     print(f"  usable (both):                           {len(usable):,} in {usable['appid'].nunique():,} games")
-    print(f"    sale post within {DISCOUNT_DAYS} days: {usable['discount_nearby'].mean():.0%}, "
-          f"in a Steam sale month: {usable['steam_sale_month'].mean():.0%}, "
+    print(f"    update post mentions a sale: {usable['post_mentions_sale'].mean():.0%}, "
+          f"other sale post within {DISCOUNT_DAYS} days: {usable['discount_nearby'].mean():.0%}, "
+          f"posted on day {LATE_IN_MONTH}+: {usable['late_in_month'].mean():.0%}, "
+          f"1.0 launch: {usable['is_launch'].mean():.0%}, "
           f"free-to-play: {usable['is_free'].mean():.0%}, paid DLC: {usable['is_dlc'].mean():.0%}")
     print(f"Saved to {DATA / 'updates.csv'} and {DATA / 'major_update_events.csv'}")
 
