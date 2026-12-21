@@ -1,0 +1,157 @@
+# Steam Update Impact: Analysis Plan
+
+The point of this file is to lock in how I'm testing this before I look at any results, so I can't tweak things later to get a better looking answer. Once everything is done I'll move this into the README.
+
+## Business Question
+Small studios put a lot of time into big free updates, and the hope is usually that it brings new people into the game. Steam only lets each account review a game once, so if a game suddenly gets more reviews, that's mostly new players and not old ones coming back.
+
+I'm treating each major update like the treatment group in an A/B test, and games that didn't update at the same time as the control.
+
+**Do big free updates actually bring in new players, how long does it last, and is it worth it in extra sales?**
+
+## Brief Summary
+Will fill this in once the tests are done.
+
+## Dataset
+Data comes from Steam's public APIs: the News API for every announcement, the review histogram for monthly reviews, and SteamSpy + Steam search to find games. More detail in the README.
+
+- 1,534 games with 2,000 to 200,000 reviews (290 free to play)
+- 256,989 announcements, 116,803 of them are updates
+- 137,391 months of reviews across all the games, up to November 2026
+
+## Methodology/Work
+
+### Why test this?
+A big update can take a small team months. People say updates bring players back, but if it only gets current owners to play again, the studio doesn't sell any more copies. So it's worth knowing if updates actually bring in new players before a studio plans around that.
+
+### Not a real A/B test
+Studios decide when they update, nobody randomly assigned it. A studio might push an update right when the game is already growing or already dying, which would mess with the comparison. Because of that I added two extra checks (a balance check and an A/A test, both below) that you wouldn't need with real randomization.
+
+There's also a measurement problem. The rules I wrote to find major updates are right about 69% of the time and only catch about 26% of them (from hand checking, see `notebooks/02_major_update_check.ipynb`). So some of my "treatment" games didn't really get a major update, and some control games did. That makes the two groups look more alike than they really are, so whatever effect I find is probably smaller than the real one.
+
+### Hypothesis
+
+- **H₀:** A major free update has no effect on how many new reviews a game gets per month
+- **H₁:** A major free update changes how many new reviews a game gets per month
+
+### Metrics
+
+- **Primary:** New reviews per month in the 6 months after the update vs. the game's normal level before it. I use the log of reviews so the result is a percent change, otherwise the huge games would drown out the small ones.
+- **Secondary:** % of positive reviews in those months; how many months the bump lasts; players online *(Steam only shows the current player count. I started saving it 4 times a day in December 2026, but that's too recent to use here)*
+- **Guardrail:** % positive reviews shouldn't go down. A bad update can bring in a bunch of negative reviews, and if I only looked at review count it would look like a win. Refunds, wishlists and uninstalls would be good guardrails too, but only the studio can see those.
+
+### Unit of Treatment
+Unit = one game in one month.
+
+- **Treatment:** games that put out their first free major update that month
+- **Control:** games in the same month that didn't have a major update anywhere from 6 months before to 6 months after
+
+Comparing games in the same month means things like Steam sales or the holidays hit both groups the same.
+
+Which updates count for the main test:
+- Only each game's first major update that has no other major update within 6 months on either side, and the game needs at least 6 months of reviews before and after
+- No 1.0 launches or paid DLC. A 1.0 launch usually comes with press and front page features so it's a different kind of thing, and DLC reviews mostly go on the DLC's own page. Both get tested on their own instead
+- If the update was posted on the 16th or later, I count it as starting the next month, since otherwise most of that month happened before the update
+
+That gives **527 games** (412 paid, 115 free to play).
+
+### Which Statistical Test?
+
+- **Primary:** Stacked event study, which is basically a difference in differences done for each update and then combined. Each update game gets lined up with its control games from 6 months before to 5 months after. Regression on log(reviews + 1) with a fixed effect for each game and each calendar month, standard errors clustered by game. α = 0.05, two tailed, with a 95% CI.
+  - The baseline is 2 months before the update. I skip the month right before because studios usually hype updates ahead of time, and because about half the updates were posted late in that month (the 16th or later rule above).
+  - The main number is the average effect over the update month and the 5 months after it.
+- **Secondary:**
+  - Same model but with % positive reviews as the outcome, weighted by review count so a month with 5 reviews can't swing it
+  - Same model on 1.0 launches (158) and paid DLC (152)
+  - Same model on big bug fix / balance updates (140 games, first one per game). These are bug fix or balance posts with 1,500+ words that are at least 4x longer than the game's normal update post, with no major update within 6 months. This one matters because it's the actual decision a studio makes: new content or a big round of fixes.
+
+How to read the result: an effect of 0.10 on the log scale is about 10.5% more reviews per month. I'll also turn that into extra reviews per month for a typical game.
+
+### MDE / Power Analysis
+I can't change the sample size, but I can check how small of an effect it's able to catch. I took 84,491 game months that had no major update within a year, looked at how much reviews normally move between 2 months before and the 6 months after (after removing the calendar month), and got SD = 0.436 on the log scale. With 80% power:
+
+| Test | Games | α | Smallest increase it can catch |
+|---|---|---|---|
+| Main test | 527 | 0.05 | 5.5% more reviews per month |
+| 1.0 launches | 158 | 0.05 | 10.2% |
+| Paid DLC | 152 | 0.05 | 10.4% |
+| Big bug fix / balance | 140 | 0.05 | 10.9% |
+| Free to play segment | 115 | 0.00625 | 15.7% |
+| Smallest segment (Early Access) | 82 | 0.00625 | 18.8% |
+
+Since only about 69% of the updates I flagged are actually major, a real major update would need to bring in around **8%** more reviews for the main test to find it. The segments are a lot smaller, so they can only catch big effects. If a segment isn't significant, that doesn't mean the update did nothing for those games.
+
+### Balance Check
+With real randomization you'd run an SRM check to make sure the split worked. Here the closest thing is making sure the update games and control games looked similar before the update: size, % free to play, how old the game is, and average reviews per month in the 6 months before. If any of these is off by more than 0.1 (standardized difference), I'll add it as a control.
+
+### A/A Test
+Two ways to check the test isn't finding things that aren't there:
+
+1. **Fake update dates:** pick random months for games that didn't have a major update around then, and run the exact same test. Do this 200 times. Since nothing actually happened, only around 10 of the 200 should come out significant at α = 0.05. If way more do, something's wrong with the test.
+2. **Before the update:** update games and control games should be moving the same way before the update happens. I'll test that months 3 to 6 before the update are all 0 (α = 0.05). When I looked at the raw numbers earlier, reviews were dropping a little before updates, so this might fail. If it does, I'll rerun it accounting for each game's own trend before the update, show both results, and be upfront that the main result is weaker.
+
+### Primary Test: New Reviews per Month
+Results go here once it's run.
+
+### Secondary Tests
+Results go here.
+
+### Segmentation
+Rerunning the main test in 8 groups with a Bonferroni correction (α = 0.05 / 8 = 0.00625).
+
+| Segment | Games |
+|---|---|
+| Free to play | 115 |
+| Paid | 412 |
+| 2,000 to 10,000 reviews | 254 |
+| 10,000 to 50,000 reviews | 190 |
+| 50,000 to 200,000 reviews | 83 |
+| Update during Early Access | 82 |
+| Game under 2 years old | 231 |
+| Game 2+ years old | 296 |
+
+Free to play games are the cleanest group since they can't be discounted, so a bump there isn't just a sale.
+
+### Robustness Checks
+Making sure the result doesn't only show up because of one choice I made:
+- Use all 775 free major updates, not just each game's first
+- Drop updates that had a sale post within 14 days (72 of the 527)
+- Drop updates that had another major update 7 to 12 months before, since it could still be affecting the baseline (leaves 426)
+- Drop updates where there was a review bomb in the 6 months before. Review bombs after the update stay in, because that's part of what the update caused
+- Count every update from the month it was posted, without the 16th or later rule
+
+## Business Recommendation
+
+### ROI
+Steam doesn't share sales numbers, so devs usually estimate them by multiplying reviews by a "sales per review" number (the Boxleiter method). Most estimates land somewhere between 20 and 60, and it's been dropping over the years, closer to 30 for newer games.
+
+- Extra sales = extra reviews × sales per review
+- Studio revenue = extra sales × price × 70% (Steam keeps 30%)
+- I still need to pull prices from each game's store page. Free to play games just get the review numbers since there's no price
+
+| Sales per review | Extra sales per update | Studio revenue |
+|---|---|---|
+| 20 | | |
+| 30 | | |
+| 50 | | |
+
+This is revenue, not profit. I don't know what each update cost to make, so the table shows what the update brought in, and a studio could compare that to what they spent on it.
+
+### Recommendation
+Will write this after the results.
+
+## Limitations
+- Not randomized. Studios choose when to update. The balance check and A/A test help but can't fully fix that
+- The update rules are 69% accurate and catch about 26% of major updates, so the real effect is probably bigger than what I find
+- I picked games by their review count today, which is the same thing I'm measuring
+- For games that came out of Early Access, Steam's release date is the 1.0 date, so some recent 1.0 games got left out
+- Reviews only show new players who actually write one. Returning players don't show up at all
+- I'm the only one who hand checked the update labels (with AI help), there's no second person
+- Sales per review is a rough estimate, not real sales
+
+## Before Running the Test
+1. Hand check 50 of the 527 updates. An earlier small check only found 5 of 9 were really major, so I need a better number
+2. Add a script that picks the hand check samples with a fixed seed
+3. Two decisions about the sample that need to happen before the test, not after:
+   - Get the ~4,000 games that had 1,000 to 1,999 reviews when I screened them (a lot of them might actually have 2,000+)
+   - Pick games again using their first review month instead of Steam's release date
