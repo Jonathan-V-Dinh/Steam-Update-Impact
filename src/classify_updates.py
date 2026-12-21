@@ -1,9 +1,9 @@
 """Sort every update into major / content / balance / bug fix and build the list of major-update events."""
 import re
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from pathlib import Path
 
 LAST_MONTH = "2026-11"          # same end as the review panel
 
@@ -26,13 +26,16 @@ MIN_MONTHS_BEFORE = EVENT_MONTHS  # and the game needs reviews for the whole win
 MIN_MONTHS_AFTER = EVENT_MONTHS
 LATE_IN_MONTH = 16              # updates posted from the 16th on leave most of month 0 untreated
 DISCOUNT_DAYS = 14              # a sale post this close to the update is flagged
+# Steam's review data starts in late 2010 and was thin before 2014, so for games first reviewed
+# earlier the first review month isn't their launch and their age is unknown
+AGE_KNOWN_FROM = "2014-01"
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "processed"
 
 MAJOR_TITLE = re.compile(
     r"major update|content update|big(?:gest)? update|huge update|massive update|free update|"
-    r"new season|season \d|chapter \d|act \d|"
+    r"\bnew season|\bseason \d|\bchapter \d|\bact \d|"  # \b so "Artifact 1.1" is not "act 1"
     r"(?<![\d.])1\.0(?![\d.])|full release|out of early access|leaves? early access|"
     r"anniversary update|overhaul",
     flags=re.I,
@@ -46,11 +49,22 @@ RELEASE_WORDS = re.compile(
 PATCH_WORDS = re.compile(r"update|patch|fix", flags=re.I)
 # Posts about an update rather than the update itself
 NOT_MAJOR_TITLE = re.compile(
-    r"announc|\bnews\b|community update|dev\s?blog|dev(?:eloper)? diary|devlog|q&a|overview|"
+    r"announc|\bnews\b|community update|dev\s?blog|dev(?:eloper)? diary|dev\s?log|q&a|overview|"
     r"preview|teaser|trailer|roadmap|testing grounds|alpha\s?test|maintenance|"
     r"tournament|\bcup\b|release candidate|\bvideo\b",
     flags=re.I,
 )
+# Posts written before the release ("Major Update Reveal on Oct 5th", "1.0 release soon!").
+# These put the event in the wrong month. A post that is out now and teases the next thing
+# ("V1.4 is Now Live, DLC Coming Soon") still counts.
+COMING_TITLE = re.compile(
+    r"reveal|coming soon|\bsoon\b|sneak peek|forthcoming|upcoming|incoming|to be released|"
+    r"will be released|will (?:launch|release|arrive)|releasing on|launching on|release date|"
+    r"\bon (?:the )?\d{1,2}(?:st|nd|rd|th)\b|\bon (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* \d",
+    flags=re.I,
+)
+OUT_NOW_TITLE = re.compile(r"out now|now live|is live|live now|is here|available now|now available",
+                           flags=re.I)
 # Hotfixes and test builds of a big update are follow-ups, not the update itself
 HOTFIX_TITLE = re.compile(
     r"hot\s?fix|bug\s?fix|quick fix|\bfix(?:es)?\b|small patch|minor|patch #|update \d+ patch \d|"
@@ -118,7 +132,8 @@ def classify(updates):
     out["is_launch"] = title.str.contains(LAUNCH_TITLE)  # 1.0 / leaving early access
 
     out["is_major"] = ((out["major_title"] | out["major_version"] | out["long_post"])
-                       & ~out["hotfix_title"] & ~out["test_branch"] & ~title.str.contains(NOT_MAJOR_TITLE))
+                       & ~out["hotfix_title"] & ~out["test_branch"] & ~title.str.contains(NOT_MAJOR_TITLE)
+                       & ~(title.str.contains(COMING_TITLE) & ~title.str.contains(OUT_NOW_TITLE)))
     content = (out["n_add_lines"] >= MIN_LINES) | title.str.contains(CONTENT_TITLE)
     balance = (((out["n_balance_lines"] >= MIN_LINES) & (out["n_balance_lines"] >= out["n_fix_lines"]))
                | title.str.contains(BALANCE_TITLE))
@@ -147,6 +162,9 @@ def build_events(updates, posts, reviews, games):
     events["months_to_next_major"] = by_game.shift(-1) - month_num
     events["clean_window"] = (events["months_since_last_major"].fillna(99) > CLEAN_MONTHS) & \
                              (events["months_to_next_major"].fillna(99) > CLEAN_MONTHS)
+    # A major update 7 to 12 months earlier is outside the window but its own 6 months after
+    # overlap this event's months before, so the baseline may still carry its effect
+    events["major_in_year_before"] = events["months_since_last_major"].fillna(99) <= 2 * EVENT_MONTHS
 
     # Review history on each side of the event month
     span = reviews.groupby("appid")["month"].agg(first_month="min", last_month="max")
@@ -155,6 +173,12 @@ def build_events(updates, posts, reviews, games):
     events["months_after"] = events["last_month"].apply(lambda m: m.ordinal) - month_num
     events["enough_history"] = (events["months_before"] >= MIN_MONTHS_BEFORE) & \
                                (events["months_after"] >= MIN_MONTHS_AFTER)
+    # Game age at the event, counted from the first review month (months_before is that age)
+    events["age_known"] = events["first_month"] >= pd.Period(AGE_KNOWN_FROM, "M")
+    # Steam's release_date is the 1.0 date for games that left Early Access, so an event
+    # before it happened during Early Access
+    store_release = pd.to_datetime(games.set_index("appid")["release_date"]).dt.to_period("M")
+    events["before_store_release"] = events["month"] < events["appid"].map(store_release)
 
     # A separate sale or discount post within 14 days of the update (risk R2). The update
     # post itself is left out here; its own sale mention is post_mentions_sale.
@@ -209,6 +233,10 @@ def main():
           f"posted on day {LATE_IN_MONTH}+: {usable['late_in_month'].mean():.0%}, "
           f"1.0 launch: {usable['is_launch'].mean():.0%}, "
           f"free-to-play: {usable['is_free'].mean():.0%}, paid DLC: {usable['is_dlc'].mean():.0%}")
+    print(f"    another major update 7 to 12 months before: {usable['major_in_year_before'].mean():.0%}, "
+          f"during Early Access: {usable['before_store_release'].mean():.0%}, "
+          f"game age unknown (first reviewed before {AGE_KNOWN_FROM}): {(~usable['age_known']).mean():.0%}, "
+          f"median game age {usable['months_before'].median():.0f} months")
     print(f"Saved to {DATA / 'updates.csv'} and {DATA / 'major_update_events.csv'}")
 
 
