@@ -1,0 +1,205 @@
+"""Sort every update into major / content / balance / bug fix and build the list of major-update events."""
+import re
+
+import numpy as np
+import pandas as pd
+from pathlib import Path
+
+LAST_MONTH = "2026-11"          # same end as the review panel
+
+# A major update is the event the study measures. Any one of three signals counts:
+#   1. big-update words in the title ("Major Update", "New Season", "1.0", a DLC that is out now)
+#   2. a new major version number (1.9 -> 2.0)
+#   3. a post far longer than the game's usual update notes that adds things
+# Words in the body were too loose: hotfix notes often mention a DLC or "the major update".
+# Hand check round 1 (50 posts): only 23 were really major. Long dev blogs, maintenance
+# notices, "Announcing..." posts and fixes for a DLC were counted, so those are now excluded.
+LONG_POST_WORDS = 1_500         # at least this many words
+LONG_POST_MULTIPLE = 4          # and 4x the game's median update post
+LONG_POST_ADDED = 5             # and 5+ "Added/New" lines, so it adds things rather than fixing them
+MAX_MAJOR_VERSION = 30          # bigger "versions" are dates or build numbers (19.12.24, 119.5)
+
+# Event windows. Fixed here, before looking at any review numbers around the events.
+CLEAN_MONTHS = 3                # no other major update within 3 months either side
+MIN_MONTHS_BEFORE = 6           # months of review history needed before the event
+MIN_MONTHS_AFTER = 6            # and after it
+DISCOUNT_DAYS = 14              # a sale post this close to the update is flagged
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "processed"
+
+MAJOR_TITLE = re.compile(
+    r"major update|content update|big(?:gest)? update|huge update|massive update|free update|"
+    r"new season|season \d|chapter \d|act \d|"
+    r"(?<![\d.])1\.0(?![\d.])|full release|out of early access|leaves? early access|"
+    r"anniversary update|overhaul",
+    flags=re.I,
+)
+# A DLC or expansion title only counts when it's the release itself, not a later patch for it
+# ("OUT NOW! ... DLC Tropican Shores" yes, "Fixes in the Zombie Case DLC" no)
+DLC_TITLE = re.compile(r"\bdlc\b|expansion|season pass|add-on|addon", flags=re.I)
+RELEASE_WORDS = re.compile(
+    r"out now|now available|available now|released|launch|is live|live now|now live|arrives|is here",
+    flags=re.I)
+PATCH_WORDS = re.compile(r"update|patch|fix", flags=re.I)
+# Posts about an update rather than the update itself
+NOT_MAJOR_TITLE = re.compile(
+    r"announc|\bnews\b|community update|dev\s?blog|dev(?:eloper)? diary|devlog|q&a|overview|"
+    r"preview|teaser|trailer|roadmap|testing grounds|alpha\s?test|maintenance",
+    flags=re.I,
+)
+# Hotfixes and test builds of a big update are follow-ups, not the update itself
+HOTFIX_TITLE = re.compile(
+    r"hot\s?fix|bug\s?fix|quick fix|\bfix(?:es)?\b|small patch|minor|patch #|update \d+ patch \d|"
+    r"mid-season",
+    flags=re.I,
+)
+TEST_TITLE = re.compile(
+    r"\bbeta\b|experimental|test (?:branch|server|build)|public test|\bptr\b|\bpts\b|"
+    r"preliminary|unstable|opt-in",
+    flags=re.I,
+)
+FREE_TITLE = re.compile(r"\bfree\b", flags=re.I)
+LAUNCH_TITLE = re.compile(
+    r"(?<![\d.])1\.0(?![\d.])|full release|out of early access|leaves? early access", flags=re.I)
+CONTENT_TITLE = re.compile(
+    r"\bnew (?:maps?|levels?|characters?|heroes|hero|weapons?|modes?|areas?|zones?|quests?|missions?|"
+    r"factions?|class(?:es)?|units?|ships?|vehicles?|cars?|tracks?|bosses|boss|enemies|enemy|items?|"
+    r"biomes?|story|chapter|content|features?)\b",
+    flags=re.I,
+)
+BALANCE_TITLE = re.compile(r"balanc|\bbuffs?\b|\bnerfs?\b|tuning", flags=re.I)
+
+# Line starts used to tell what a post mostly does
+FIX_LINE = re.compile(r"^\s*(?:[-•*]\s*)?(fixed|fix|fixes|resolved|addressed)\b", flags=re.I | re.M)
+ADD_LINE = re.compile(r"^\s*(?:[-•*]\s*)?(added|adds|new|introduced|introducing)\b", flags=re.I | re.M)
+BALANCE_LINE = re.compile(
+    r"^\s*(?:[-•*]\s*)?(increased|reduced|decreased|lowered|raised|buffed|nerfed|rebalanced)\b|"
+    r"\bbuff|\bnerf|rebalanc", flags=re.I | re.M)
+MIN_LINES = 3
+
+
+def major_version_bump(posts):
+    """True for round versions like 2.0 or 3.0.0 whose first number is higher than any
+    version the game posted before."""
+    parts = posts["version"].fillna("").str.split(".")
+    major = pd.to_numeric(parts.str[0], errors="coerce")
+    is_round = parts.apply(lambda p: len(p) >= 2 and all(x.strip("0") == "" for x in p[1:]))
+    usable = major.between(1, MAX_MAJOR_VERSION)
+    seen = major.where(usable).groupby(posts["appid"]).transform(lambda s: s.shift().cummax())
+    return usable & is_round & (major > seen.fillna(0))
+
+
+def classify(updates):
+    title, text = updates["title"].fillna(""), updates["text"].fillna("")
+    out = updates[["appid", "gid", "date", "title", "n_words", "n_change_lines",
+                   "mentions_discount"]].copy()
+    out["n_fix_lines"] = text.str.count(FIX_LINE)
+    out["n_add_lines"] = text.str.count(ADD_LINE)
+    out["n_balance_lines"] = text.str.count(BALANCE_LINE)
+
+    game_median = updates.groupby("appid")["n_words"].transform("median").clip(lower=50)
+    out["size_vs_game"] = (updates["n_words"] / game_median).round(2)
+    dlc_release = title.str.contains(DLC_TITLE) & (title.str.contains(RELEASE_WORDS)
+                                                    | ~title.str.contains(PATCH_WORDS))
+    out["major_title"] = title.str.contains(MAJOR_TITLE) | dlc_release
+    out["major_version"] = major_version_bump(updates)
+    # Long notes for a patch version (0.83.6, 1.31.5) were mostly long fix lists
+    patch_version = updates["version"].fillna("").str.split(".").apply(
+        lambda p: len(p) >= 3 and p[-1].strip("0") != "")
+    out["long_post"] = ((updates["n_words"] >= LONG_POST_WORDS) & (out["size_vs_game"] >= LONG_POST_MULTIPLE)
+                        & (out["n_add_lines"] >= LONG_POST_ADDED) & ~patch_version)
+    out["hotfix_title"] = title.str.contains(HOTFIX_TITLE)
+    out["test_branch"] = title.str.contains(TEST_TITLE)
+    out["is_dlc"] = dlc_release & ~title.str.contains(FREE_TITLE)
+    out["is_launch"] = title.str.contains(LAUNCH_TITLE)  # 1.0 / leaving early access
+
+    out["is_major"] = ((out["major_title"] | out["major_version"] | out["long_post"])
+                       & ~out["hotfix_title"] & ~out["test_branch"] & ~title.str.contains(NOT_MAJOR_TITLE))
+    content = (out["n_add_lines"] >= MIN_LINES) | title.str.contains(CONTENT_TITLE)
+    balance = (((out["n_balance_lines"] >= MIN_LINES) & (out["n_balance_lines"] >= out["n_fix_lines"]))
+               | title.str.contains(BALANCE_TITLE))
+    # Each post gets its biggest type: major > content > balance > bug fix
+    out["update_type"] = np.select([out["is_major"], content, balance],
+                                   ["major", "content", "balance"], default="bug fix")
+    return out
+
+
+def build_events(updates, posts, reviews, games):
+    """One row per game-month with a major update, plus the checks the event study needs."""
+    major = updates[updates["is_major"]].copy()
+    major["month"] = major["date"].dt.to_period("M")
+    events = (major.sort_values("date").groupby(["appid", "month"])
+              .agg(first_date=("date", "first"), gid=("gid", "first"), title=("title", "first"),
+                   n_major_posts=("gid", "size"), is_dlc=("is_dlc", "any"), is_launch=("is_launch", "any"))
+              .reset_index())
+
+    # Other major updates nearby: months to the previous and next major-update month
+    month_num = events["month"].apply(lambda m: m.ordinal)
+    by_game = month_num.groupby(events["appid"])
+    events["months_since_last_major"] = month_num - by_game.shift()
+    events["months_to_next_major"] = by_game.shift(-1) - month_num
+    events["clean_window"] = (events["months_since_last_major"].fillna(99) > CLEAN_MONTHS) & \
+                             (events["months_to_next_major"].fillna(99) > CLEAN_MONTHS)
+
+    # Review history on each side of the event month
+    span = reviews.groupby("appid")["month"].agg(first_month="min", last_month="max")
+    events = events.merge(span, on="appid", how="left")
+    events["months_before"] = month_num - events["first_month"].apply(lambda m: m.ordinal)
+    events["months_after"] = events["last_month"].apply(lambda m: m.ordinal) - month_num
+    events["enough_history"] = (events["months_before"] >= MIN_MONTHS_BEFORE) & \
+                               (events["months_after"] >= MIN_MONTHS_AFTER)
+
+    # A sale or discount post within 14 days of the update (risk R2)
+    sales = posts.loc[posts["mentions_discount"], ["appid", "date"]].rename(columns={"date": "sale_date"})
+    near = events[["appid", "month", "first_date"]].merge(sales, on="appid")
+    near = near[(near["sale_date"] - near["first_date"]).abs() <= pd.Timedelta(days=DISCOUNT_DAYS)]
+    events["discount_nearby"] = events.set_index(["appid", "month"]).index.isin(
+        near.set_index(["appid", "month"]).index)
+
+    events["steam_sale_month"] = events["month"].dt.month.isin([6, 7, 11, 12, 1])
+    spikes = reviews.loc[reviews["negative_spike"], ["appid", "month"]]
+    events["negative_spike"] = events.set_index(["appid", "month"]).index.isin(
+        spikes.set_index(["appid", "month"]).index)
+    events = events.merge(games[["appid", "is_free"]], on="appid", how="left")
+    events["usable"] = events["clean_window"] & events["enough_history"]
+    return events.drop(columns=["first_month", "last_month"])
+
+
+def main():
+    games = pd.read_csv(DATA / "study_games.csv")
+    posts = pd.read_csv(DATA / "announcements.csv", dtype={"gid": str, "version": str}, parse_dates=["date"])
+    posts = posts[posts["appid"].isin(games["appid"])]
+    text = pd.read_csv(DATA / "announcement_text.csv.gz", dtype={"gid": str}, usecols=["gid", "text"])
+    reviews = pd.read_csv(DATA / "monthly_reviews.csv", parse_dates=["month"])
+    reviews["month"] = reviews["month"].dt.to_period("M")
+    print(f"Loaded {len(posts):,} posts from {posts['appid'].nunique():,} games")
+
+    updates = posts[posts["is_update"]].merge(text, on="gid", how="left").sort_values(["appid", "date"])
+    updates = classify(updates)
+    updates = updates[updates["date"].dt.to_period("M") <= pd.Period(LAST_MONTH, "M")]
+    updates.to_csv(DATA / "updates.csv", index=False)
+
+    print(f"\n{len(updates):,} updates up to {LAST_MONTH}")
+    for kind, n in updates["update_type"].value_counts().items():
+        print(f"  {kind:<8} {n:>7,} ({n / len(updates):.0%})")
+    m = updates[updates["is_major"]]
+    print(f"Major updates by signal (a post can have more than one): title words {m['major_title'].sum():,}, "
+          f"new major version {m['major_version'].sum():,}, long post {m['long_post'].sum():,}")
+    print(f"  of which paid DLC {m['is_dlc'].sum():,}, 1.0 launches {m['is_launch'].sum():,}")
+
+    events = build_events(updates, posts, reviews, games)
+    events.to_csv(DATA / "major_update_events.csv", index=False)
+    print(f"\n{len(events):,} game-months with a major update, in {events['appid'].nunique():,} games")
+    print(f"  no other major update within {CLEAN_MONTHS} months: {events['clean_window'].sum():,}")
+    print(f"  {MIN_MONTHS_BEFORE}+ months of reviews before and after:  {events['enough_history'].sum():,}")
+    usable = events[events["usable"]]
+    print(f"  usable (both):                           {len(usable):,} in {usable['appid'].nunique():,} games")
+    print(f"    sale post within {DISCOUNT_DAYS} days: {usable['discount_nearby'].mean():.0%}, "
+          f"in a Steam sale month: {usable['steam_sale_month'].mean():.0%}, "
+          f"free-to-play: {usable['is_free'].mean():.0%}, paid DLC: {usable['is_dlc'].mean():.0%}")
+    print(f"Saved to {DATA / 'updates.csv'} and {DATA / 'major_update_events.csv'}")
+
+
+if __name__ == "__main__":
+    main()
