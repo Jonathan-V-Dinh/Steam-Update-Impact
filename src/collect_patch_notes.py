@@ -30,9 +30,14 @@ UPDATE_TITLE = re.compile(
 )
 NOT_UPDATE_TITLE = re.compile(
     r"\bsale\b|% off|discount|livestream|\bstream\b|twitch|giveaway|maintenance|"
-    r"dev(eloper)? diary|devlog|roadmap|survey|wallpaper|soundtrack|coming soon|upcoming",
+    r"dev(eloper)? diary|devlog|roadmap|survey|wallpaper|soundtrack|coming soon|upcoming|"
+    r"\bban\b|banned|ban list|sanction|suspension|\bvideo\b",
     flags=re.I,
 )
+# Dates in titles ("User Sanction: 02.21.2024", "2024.05.02 (KST)") look like version numbers,
+# so they are removed before the title is checked for versions.
+DATE_IN_TITLE = re.compile(
+    r"(?<![\d.])(?:\d{1,2}[./]\d{1,2}[./](?:19|20)\d\d|(?:19|20)\d\d[./]\d{1,2}[./]\d{1,2})(?![\d.])")
 CHANGE_LINE = re.compile(
     r"^\s*(?:[-•*]\s*)?(fixed|fix|added|add|changed|change|improved|removed|adjusted|"
     r"reduced|increased|updated|tweaked|rebalanced|nerfed|buffed)\b",
@@ -53,9 +58,13 @@ PREANNOUNCE_TITLE = re.compile(
 # Developers often discount the game on the day of a big update, which would blur the
 # update's own effect. Flag posts that talk about a price drop so those updates can be
 # separated out later.
+# A bare "sale" also matched in-game shop text ("Fixed missing sale price"), so only
+# Steam-style sale wording counts.
 DISCOUNT = re.compile(
-    r"\bsale\b|\d+\s?% off|discount|free weekend|free to play weekend|play for free|"
-    r"lowest price|price drop|\bon sale\b",
+    r"\d+\s?% off|\b(?:summer|winter|autumn|spring|halloween|lunar|weekend|midweek|weeklong|daily|"
+    r"publisher|franchise|seasonal|steam|holiday|anniversary|launch|flash|mega|big) sale\b|"
+    r"\bon sale\b|sale (?:ends|starts|is live|now)|discount(?:ed)? (?:on|of|for|price)|"
+    r"free weekend|free to play weekend|play for free|lowest price|price drop",
     flags=re.I,
 )
 # Words that point to a big update rather than a hotfix. A first pass only: update
@@ -119,10 +128,11 @@ def describe_post(appid, it):
     text = clean_text(it.get("contents"))
     tags = it.get("tags") or []
     tagged = "patchnotes" in tags
-    title_update = bool(UPDATE_TITLE.search(title)) and not NOT_UPDATE_TITLE.search(title)
+    title_no_dates = DATE_IN_TITLE.sub(" ", title)
+    title_update = bool(UPDATE_TITLE.search(title_no_dates)) and not NOT_UPDATE_TITLE.search(title)
     n_change_lines = len(CHANGE_LINE.findall(text))
     preannounce = bool(PREANNOUNCE_TITLE.search(title)) and n_change_lines < MIN_CHANGE_LINES
-    version = VERSION.search(title)
+    version = VERSION.search(title_no_dates)
     return {
         "appid": appid,
         "gid": it["gid"],
