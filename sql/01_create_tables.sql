@@ -44,7 +44,8 @@ CREATE TABLE steam.announcements (
     tagged_patchnotes   BOOLEAN NOT NULL,
     title_says_update   BOOLEAN NOT NULL,
     n_change_lines      INTEGER NOT NULL,  -- lines starting with Fixed/Added/Changed/...
-    is_update           BOOLEAN NOT NULL,  -- tag OR title OR 3+ change lines
+    preannounce_title   BOOLEAN NOT NULL,  -- "next patch", "coming", "dev update"... with no real change list
+    is_update           BOOLEAN NOT NULL,  -- (tag OR title OR 3+ change lines) AND NOT preannounce_title
     n_words             INTEGER NOT NULL,
     version             TEXT,              -- version number from the title, e.g. '0.17.14'
     mentions_major      BOOLEAN NOT NULL,  -- big-update words (expansion, new map, 1.0, ...)

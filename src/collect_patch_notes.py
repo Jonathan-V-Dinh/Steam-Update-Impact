@@ -24,7 +24,8 @@ MAX_POSTS = 5000  # largest count the API accepts; a game hitting it would be cu
 UPDATE_TITLE = re.compile(
     r"patch|hot\s?fix|bug\s?fix|changelog|change\s?log|release notes|"
     r"\bupdate\b|\bupdated\b|\bbuild\b|\bv\s?\d|\bver\.?\s?\d|\bversion\s?\d|"
-    r"\b\d+\.\d+",  # version numbers like 0.15.32 or 1.1
+    r"\b\d+\.\d+|"  # version numbers like 0.15.32 or 1.1
+    r"out now|now live|live now|is live|is now live",  # "New Hero Out Now!" was being missed
     flags=re.I,
 )
 NOT_UPDATE_TITLE = re.compile(
@@ -38,6 +39,16 @@ CHANGE_LINE = re.compile(
     flags=re.I | re.M,
 )
 MIN_CHANGE_LINES = 3  # a post listing 3+ fixes or changes reads like patch notes
+
+# Hand check of 100 posts (milestone 6): all 3 false updates were posts about changes that
+# weren't out yet ("More story in the next patch", "Weekly Dev Update", "A Final Update
+# Before Release"). These titles cancel the update flag unless the post lists real changes.
+PREANNOUNCE_TITLE = re.compile(
+    r"next (patch|update)|before (the )?release|\bcoming\b|upcoming|incoming|arriving|"
+    r"sneak peek|preview|release date|ahead of|dev update|weekly update|working on|"
+    r"teaser|trailer|roadmap|dev(eloper)? (diary|log|blog)|devlog|postponed|delayed",
+    flags=re.I,
+)
 
 # Developers often discount the game on the day of a big update, which would blur the
 # update's own effect. Flag posts that talk about a price drop so those updates can be
@@ -110,6 +121,7 @@ def describe_post(appid, it):
     tagged = "patchnotes" in tags
     title_update = bool(UPDATE_TITLE.search(title)) and not NOT_UPDATE_TITLE.search(title)
     n_change_lines = len(CHANGE_LINE.findall(text))
+    preannounce = bool(PREANNOUNCE_TITLE.search(title)) and n_change_lines < MIN_CHANGE_LINES
     version = VERSION.search(title)
     return {
         "appid": appid,
@@ -122,7 +134,8 @@ def describe_post(appid, it):
         "tagged_patchnotes": tagged,
         "title_says_update": title_update,
         "n_change_lines": n_change_lines,
-        "is_update": tagged or title_update or n_change_lines >= MIN_CHANGE_LINES,
+        "preannounce_title": preannounce,
+        "is_update": (tagged or title_update or n_change_lines >= MIN_CHANGE_LINES) and not preannounce,
         "n_words": len(text.split()),
         "version": (version.group(1) or version.group(2)) if version else None,
         "mentions_major": bool(MAJOR_WORDS.search(title + " " + text[:1000])),
