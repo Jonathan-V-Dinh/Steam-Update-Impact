@@ -15,6 +15,7 @@ PLAYERS_URL = "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPl
 HISTOGRAM_URL = "https://store.steampowered.com/appreviewhistogram/{appid}"
 PLAYERS_DELAY = 0.1   # Steam Web API, fast and lightly limited
 REVIEWS_DELAY = 1.6   # Steam store: about 200 requests per 5 minutes
+MIN_PLAYER_COVERAGE = 0.9  # every game answered in the first run, so fewer means Steam was failing
 
 session = requests.Session()
 session.headers["User-Agent"] = "steam-update-impact research project"
@@ -48,6 +49,10 @@ def snapshot_players(appids):
         rows.append({"appid": appid, "collected_at_utc": now.isoformat(), "player_count": count})
         time.sleep(PLAYERS_DELAY)
     df = pd.DataFrame(rows)
+    coverage = df["player_count"].notna().mean()
+    if coverage < MIN_PLAYER_COVERAGE:
+        # Exit with an error so the scheduled run shows as failed instead of saving a mostly empty file
+        raise SystemExit(f"Only {coverage:.0%} of games returned a player count, nothing saved")
     path = OUT / "players" / f"{now:%Y-%m-%d_%H%M}.csv"
     path.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(path, index=False)
