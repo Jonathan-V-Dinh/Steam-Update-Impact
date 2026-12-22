@@ -6,7 +6,7 @@ SELECT 'games' AS table_name, COUNT(*) AS row_count FROM steam.games
 UNION ALL SELECT 'announcements', COUNT(*) FROM steam.announcements
 UNION ALL SELECT 'announcement_text', COUNT(*) FROM steam.announcement_text
 UNION ALL SELECT 'monthly_reviews', COUNT(*) FROM steam.monthly_reviews;
--- games 1,534 / announcements 256,989 / announcement_text 256,989 / monthly_reviews 137,391
+-- games 2,336 / announcements 350,433 / announcement_text 350,433 / monthly_reviews 201,405
 
 -- Every game should have review months and announcements
 SELECT
@@ -42,8 +42,8 @@ SELECT
     ROUND((PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY total_reviews::numeric / screening_reviews))::numeric, 2)
         AS median_ratio
 FROM steam.games;
--- 1,534 games: Steam's total is at least twice the screening count for 260, never half or less,
--- median ratio 1.23. No game was picked on a count bigger than Steam's own
+-- 2,336 games: Steam's total is at least twice the screening count for 678, never half or less,
+-- median ratio 1.50. No game was picked on a count bigger than Steam's own
 
 -- Impossible values
 SELECT
@@ -63,8 +63,8 @@ SELECT
 FROM steam.games
 GROUP BY size_bucket
 ORDER BY MIN(total_reviews);
--- 2k to 5k: 301 games (42 free) / 5k to 10k: 390 (88) / 10k to 25k: 404 (70)
--- 25k to 50k: 222 (45) / 50k to 100k: 125 (28) / 100k to 200k: 92 (17). 290 free to play in all
+-- 2k to 5k: 928 games (150 free) / 5k to 10k: 503 (107) / 10k to 25k: 438 (77)
+-- 25k to 50k: 239 (48) / 50k to 100k: 130 (29) / 100k to 200k: 98 (17). 428 free to play in all
 
 -- How the update flag breaks down
 SELECT
@@ -74,8 +74,8 @@ SELECT
     COUNT(*) FILTER (WHERE is_update AND mentions_major) AS big_words_in_first_1000_chars,
     COUNT(*) FILTER (WHERE is_update AND mentions_discount) AS updates_mentioning_discount
 FROM steam.announcements;
--- 256,989 announcements, 117,479 flagged as updates: 67,884 without Steam's patch notes tag,
--- 19,398 with big words near the top, 3,516 mentioning a discount
+-- 350,433 announcements, 167,725 flagged as updates: 92,474 without Steam's patch notes tag,
+-- 26,922 with big words near the top, 5,242 mentioning a discount
 
 -- Updates and events from src/classify_updates.py should all match an announcement
 SELECT
@@ -85,13 +85,13 @@ SELECT
     (SELECT COUNT(*) FROM steam.major_update_events WHERE usable) AS usable_events,
     (SELECT COUNT(*) FROM steam.updates AS u JOIN steam.announcements AS a USING (gid)
      WHERE NOT a.is_update) AS updates_not_flagged_as_update;
--- 116,803 updates, 5,316 major, 4,369 events, 1,084 usable, 0 not flagged as an update.
--- The other 676 flagged updates were posted in Dec 2026, after the review panel ends
+-- 166,743 updates, 7,259 major, 5,988 events, 1,541 usable, 0 not flagged as an update.
+-- The other 982 flagged updates were posted in Dec 2026, after the review panel ends
 
 -- Announcement dates should fall in a sensible range
 SELECT MIN(posted_at) AS first_post, MAX(posted_at) AS last_post
 FROM steam.announcements;
--- 2008-10-14 to 2026-12-19. Posts after 2026-11 have no review month yet, the panel ends there
+-- 2008-10-14 to 2026-12-21. Posts after 2026-11 have no review month yet, the panel ends there
 
 -- Major-update months with no review month, which the game_months view leaves out
 -- (major posts made before a game's first review)
@@ -99,4 +99,4 @@ SELECT COUNT(*) AS events_without_review_month
 FROM steam.major_update_events AS e
 LEFT JOIN steam.monthly_reviews AS m USING (appid, month)
 WHERE m.appid IS NULL;
--- 43 events in 29 games, all before the game's first review month, none of them usable
+-- 72 events in 56 games, all before the game's first review month, none of them usable
