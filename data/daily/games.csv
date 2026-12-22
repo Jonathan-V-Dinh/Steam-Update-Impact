@@ -5,29 +5,37 @@ appid,name
 320,Half-Life 2: Deathmatch
 400,Portal
 500,Left 4 Dead
+2820,X3: Terran Conflict
 2870,X Rebirth
 2990,FlatOut 2
 4920,Natural Selection 2
+6220,FlatOut
 8500,EVE Online
 9880,Champions Online
 11610,Dragon Nest
 12360,FlatOut: Ultimate Carnage Collector's Edition
+16900,GROUND BRANCH
 17500,Zombie Panic! Source
 17570,Pirates Vikings & Knights II
+21970,R.U.S.E.™
 24010,Train Simulator Classic
 24200,DC Universe™ Online
 25000,Overgrowth
+29720,Guild Wars® Reforged
 32470,STAR WARS™ Empire at War - Gold Pack
 33930,Arma 2: Operation Arrowhead
 35450,Red Orchestra 2: Heroes of Stalingrad with Rising Storm
 39120,RIFT
 39210,FINAL FANTASY XIV Online
+39680,The Guild II Renaissance
 40700,Machinarium
+41300,Altitude
 47410,Stronghold Kingdoms
 48700,Mount & Blade: Warband
 49600,Beat Hazard
 65800,Dungeon Defenders
 70300,VVVVVV
+92800,SpaceChem
 94400,Nidhogg
 99900,Spiral Knights
 113400,APB Reloaded
@@ -35,6 +43,7 @@ appid,name
 200210,Realm of the Mad God Exalt
 203290,America's Army: Proving Grounds
 203770,Crusader Kings II
+203830,The Dark Eye: Chains of Satinav
 204300,Awesomenauts
 204340,Serious Sam II
 204360,Castle Crashers®
@@ -48,6 +57,7 @@ appid,name
 208750,Apotheon
 209080,Guns of Icarus Online
 209650,Call of Duty®: Advanced Warfare - Gold Edition
+209670,Cortex Command
 210970,The Witness
 211500,RaceRoom Racing Experience
 211820,Starbound
@@ -56,31 +66,41 @@ appid,name
 212200,Mabinogi
 212500,The Lord of the Rings Online™
 214420,Gear Up
+215100,Ragnarok Online
 215280,Secret World Legends
 216150,MapleStory
+217750,Age of Conan: Unchained
 218230,PlanetSide 2
+218410,Defender's Quest: Valley of the Forgotten (DX edition)
 219640,Chivalry: Medieval Warfare
 219740,Don't Starve
 219830,King Arthur's Gold
 220200,Kerbal Space Program
 221380,Age of Empires II (Retired)
+221540,DG2: Defense Grid 2
 222880,Insurgency
 223100,Homefront®: The Revolution
 223470,POSTAL 2
 223750,DCS World Steam Edition
 223830,Xenonauts
 224260,No More Room in Hell
+225160,Shadow Warrior Classic Redux
 225540,Just Cause™ 3
 225600,Blade Symphony
 225840,Sven Co-op
+226700,Infestation: The New Beginning
 226860,Galactic Civilizations III
 227000,Primordia
+227180,Kingdom Wars
+227780,Serious Sam Classics: Revolution
 227860,Castle Story
 228280,Baldur's Gate: Enhanced Edition
 228380,Wreckfest
 230190,War for the Overworld
 230270,N++ (NPLUSPLUS)
 230290,Universe Sandbox
+230700,La-Mulana
+231060,Ragnarok Online 2
 231200,Kentucky Route Zero: PC Edition
 231430,Company of Heroes 2
 232090,Killing Floor 2
@@ -89,6 +109,7 @@ appid,name
 233610,Distance
 233860,Kenshi
 234330,MARVEL Puzzle Quest
+235380,Blitzkrieg 3
 235540,Warhammer: End Times - Vermintide
 236110,Dungeon Defenders II
 236150,Starpoint Gemini 2
@@ -96,21 +117,28 @@ appid,name
 236690,Blood Bowl 2: Legendary Edition (Classic)
 236850,Europa Universalis IV
 237310,Elsword
+237850,Dreamfall Chapters
 237870,Planet Explorers
 237990,The Banner Saga
+238240,Edge of Space
 238370,Magicka 2
 238430,Contagion
 238460,BattleBlock Theater®
 239820,Game Dev Tycoon
+239840,Dead State: Reanimated
+240320,Panzar
 240720,Getting Over It with Bennett Foddy
 241930,Middle-earth™: Shadow of Mordor™
 242680,Nuclear Throne
 242860,Verdun
+243800,Gas Guzzlers Extreme
 243970,"Invisible, Inc."
 244160,Homeworld Remastered Collection
 244210,Assetto Corsa
 244450,Men of War: Assault Squad 2
+244770,StarMade
 244850,Space Engineers
+244870,Electronic Super Joy
 245170,Skullgirls 2nd Encore
 245390,"I Have No Mouth, and I Must Scream"
 245470,Democracy 3
@@ -123,79 +151,115 @@ appid,name
 248570,Toribash
 248610,Door Kickers
 249050,Dungeon of the ENDLESS™
+249630,Delver
 250520,UnderRail
 250760,Shovel Knight: Treasure Trove
+250820,SteamVR
 251110,INFRA
+251130,Chroma Squad
+251470,TowerFall Ascension
+251670,Battle Nations
 251950,WWII Online
 251990,Long Live The Queen
+252110,Lovers in a Dangerous Spacetime
 252530,OMSI 2: Steam Edition
 252610,Death Road to Canada
 252870,PULSAR: Lost Colony
+253030,Race The Sun
 253230,A Hat in Time
 253250,Stonehearth
 253430,CastleMiner Z
 254200,FortressCraft Evolved!
+254320,Duskers
 257350,Baldur's Gate II: Enhanced Edition
 257510,The Talos Principle
 257730,Infinity Wars: Animated Trading Card Game
 257850,Hyper Light Drifter
 258970,Gauntlet™ Slayer Edition
 259080,Just Cause 2: Multiplayer Mod
+259550,Hero of the Kingdom
 259680,Tales of Maj'Eyal
 260430,The Four Kings Casino and Slots
 261640,Borderlands: The Pre-Sequel
 262060,Darkest Dungeon®
+262280,Dungeons 2
 262410,World of Guns: Gun Disassembly
+262830,Crimsonland
 263060,Blockstorm
+263540,Villagers and Heroes
+263620,Mitsurugi Kamui Hikae
 265630,Fistful of Frags
 266210,One Way Heroics
 266410,iRacing
+266430,Anarchy Arcade
 266510,Hand of Fate
 266840,Age of Mythology: Extended Edition
 268130,Heat Signature
 268500,XCOM® 2
 268650,From the Depths
+268870,Satellite Reign
+269190,Edge Of Eternity
 269210,Hero Siege
+269650,Dex
 269770,Secrets of Grindea
 269950,X-Plane 11
+270110,Block Story™
 270150,RUNNING WITH RIFLES
 270210,Melody's Escape
+270450,Robot Roller-Derby Disco Dodgeball
 270550,Yet Another Zombie Defense
 270880,American Truck Simulator
 271240,Offworld Trading Company
+271260,Star Control®: Origins
 274500,Brigador: Up-Armored Edition
 274520,Darkwood
 274900,Murder Miners
 274940,Depth
+275100,Shelter 2
 276810,Mordheim: City of the Damned
 280160,Aragami
+280790,Creativerse
 281610,Homeworld: Deserts of Kharak
+281640,The Banner Saga 2
+281920,Splatter - Zombiecalypse Now
 281990,Stellaris
 282070,This War of Mine
+282560,RollerCoaster Tycoon World™
 282800,100% Orange Juice
+283160,House of the Dying Sun
 283640,Salt and Sanctuary
 285190,"Warhammer 40,000: Dawn of War III"
+285740,Kitty Powers' Matchmaker
 285900,Gang Beasts
 285920,TerraTech
+286000,Tooth and Tail
 286160,Tabletop Simulator
+286260,fault - milestone one
 287290,Resident Evil Revelations 2
 287390,METRO Last Light Redux
 287450,Rise of Nations: Extended Edition
 287920,Mortal Online
 287980,Mini Metro
 289130,ENDLESS Legend™
+289950,Construction Simulator 2015
 290080,Life is Feudal: Your Own
 290300,Rebel Galaxy
 290340,Armello
+290790,Grey Goo
 291650,Pillars of Eternity
 291860,Pit People®
+292000,No More Room in Hell 2
 292730,Call of Duty®: Infinite Warfare
 293260,Card Hunter
 293760,Automation - The Car Company Tycoon Game
 293780,Crawl
 295790,Never Alone (Kisima Ingitchuna)
 296490,GemCraft - Chasing Shadows
+296710,Monstrum
+296870,Dreaming Sarah
+296970,Renowned Explorers: International Society
 298050,Master of Orion
+298160,Eldevin
 298240,War Trigger 3
 298610,Ylands
 298630,The Escapists
@@ -207,45 +271,68 @@ appid,name
 304390,FOR HONOR™
 304650,SUNLESS SEA
 305620,The Long Dark
+306660,Ultimate General: Gettysburg
 306760,Obduction
 307110,We Need To Go Deeper
 307670,Hard West
 307880,Savage Lands
 307950,Caliber
 307960,IL-2 Sturmovik: Battle of Stalingrad
+308420,Ziggurat
 308600,Skillshot City
 311210,Call of Duty®: Black Ops III
 311260,The Guild 3
 311290,SpellForce 3 Reforced
 311310,Naval Action
 311690,Enter the Gungeon
+312450,Order of Battle: World War II
 312530,Duck Game
+312780,Way of the Samurai 4
 313120,Stranded Deep
+313630,The Solus Project
+314000,Pool Nation FX Lite
 314160,Microsoft Flight Simulator X: Steam Edition
+314410,Rampage Knights
 314650,SpaceEngine
+314660,Oddworld: New 'n' Tasty
+314970,Age of Conquest IV
 315460,Dig or Die
+316430,Battle of Empires : 1914-1918
 317360,Double Action: Boogaloo
+318600,The Flame in the Flood
 319630,Life is Strange - Episode 1
+319830,AX:EL - Air XenoDawn
 319910,Trine 3: The Artifacts of Power
+320040,Moon Hunters
+320140,Absolute Drift
 320240,We Happy Few
 320300,Car Mechanic Simulator 2015
 321360,Primal Carnage: Extinction
+321400,Supraball
 321960,Might & Magic® Heroes® VII
 322110,20XX
+322210,"Guns, Gore & Cannoli"
 322500,SUPERHOT
 323190,Frostpunk
 323220,Vagante
+323580,Jotun: Valhalla Edition
 323850,Move or Die
 324080,Rising World
+324310,Bus Simulator 16
 324810,TOXIKK™
+325210,Arctico
 326160,Shroud of the Avatar: Forsaken Virtues
 326460,ShellShock Live
 326480,If My Heart Had Wings
 327030,Worms W.M.D
+327070,Gloria Victis: Medieval MMORPG
+327090,Out of Reach
+327860,Salt
 327890,I Am Bread
 328080,Rise to Ruins
 329110,Gems of War - Puzzle RPG
 329130,Reassembly
+329490,Phantom Breaker: Battle Grounds Classic
 330020,Children of Morta
 332200,Axiom Verge
 332310,LEGO® Worlds
@@ -255,35 +342,48 @@ appid,name
 333640,Caves of Qud
 333930,Dirty Bomb®
 333950,Medieval Engineers
+333980,AKIBA'S TRIP: Undead ＆ Undressed
 334230,Town of Salem
 334920,Zero-K
+335000,Tormentum - Dark Sorrow
 335620,Star Traders: Frontiers
 335670,LISA: The Painful
+336140,Unavowed
 337000,Deus Ex: Mankind Divided
 337320,Paint the Town Red
 338170,Ratz Instagib
 339610,Freestyle 2: Street Basketball
+340050,Survivalist
+341000,Mad Games Tycoon
 341800,Keep Talking and Nobody Explodes
 341940,Hatred
 342180,Arizona Sunshine® VR Legacy
 342200,MechWarrior Online™ Legends
 342560,Airships: Conquer the Skies
+342940,Project: Gorgon
 343780,Cat Goes Fishing
 343860,Tacoma
 344760,Reign Of Kings
+344770,fault - milestone two side:above
+345180,Victor Vran ARPG
 346010,Besiege
 346120,Boring Man - Online Tactical Stickman Combat
 346330,BrainBread 2
+346560,Hero of the Kingdom II
 346900,AdVenture Capitalist
 346940,Shadowrun: Hong Kong - Extended Edition
 348250,Google Earth VR
 348550,GUILTY GEAR XX ACCENT CORE PLUS R
 349040,NARUTO SHIPPUDEN: Ultimate Ninja STORM 4
+351030,Pixel Puzzles Ultimate Jigsaw Puzzles
 351290,SURVIVAL: Postapocalypse Now
 351920,Crazy Machines 3
 352720,The Universim
+353640,Train Valley
 354240,"Please, Don’t Touch Anything"
+354290,LoveBeat
 355180,Codename CURE
+355980,Dungeon Warfare
 356040,Sheltered
 356190,Middle-earth™: Shadow of War™
 356400,Thumper
@@ -291,44 +391,64 @@ appid,name
 356650,Death's Gambit: Afterlife
 356670,Spooky's Jump Scare Mansion
 357070,UBERMOSH
+357310,Oriental Empires
+358130,Curious Expedition
 359320,Elite Dangerous
+359840,Shift Happens
+360170,How to Survive 2
 360940,The Mean Greens - Plastic Warfare
 361280,Turmoil
+361300,Mother Russia Bleeds
 361420,ASTRONEER
 362490,Exanima
 362620,Software Inc.
 362680,Fran Bow
 362890,Black Mesa
 362960,Tyranny
+363150,Romance of the Three Kingdoms XIII
 363680,Battlefleet Gothic: Armada (Classic)
+363930,Dead Age
 363970,Clicker Heroes
 364360,Total War: WARHAMMER
+364420,Roguelands
+365160,Kona
 365360,Battle Brothers
 365450,Hacknet
 365670,Blender
 365960,rFactor 2
+367270,Angels Fall First
 367450,Poly Bridge
 368230,Kingdom: Classic
 368260,Marvel's Midnight Suns
 368340,CrossCode
 368360,60 Seconds!
 368390,The Darkside Detective
+368620,Timespinner
+369990,"Gremlins, Inc."
 370360,TIS-100
 371970,Barony
 372000,Tree of Savior (English Ver.)
+372800,RPG MO
+373180,Kung Fury: Street Rage - Ultimate Edition
 373390,Contradiction: Spot The Liar
 373420,Divinity: Original Sin - Enhanced Edition
+373770,LiEat
+373930,Sudden Strike 4
 374040,Portal Knights
 374280,Hired Ops
 375480,Chronicon
+375530,"Football, Tactics & Glory"
 375910,Anno 2205™
 375950,Viridi
 376210,The Isle
+376300,GUILTY GEAR Xrd -SIGN-
+378370,Nomad
 378610,Valley
 378720,Thea: The Awakening
 379430,Kingdom Come: Deliverance
 379720,DOOM
 380600,Fishing Planet
+381120,Shoppe Keep
 382310,Eco
 382490,Relic Hunters Zero: Remix
 382560,Hot Lava
@@ -337,13 +457,18 @@ appid,name
 383980,Rivals of Aether
 384180,Prominence Poker
 384490,NECROPOLIS: BRUTAL EDITION
+385380,Planet Centauri
 385770,Time Clickers
 386070,Planetary Annihilation: TITANS
 386180,Crossout Remastered
 386360,SMITE®
+386620,"Cook, Serve, Delicious! 2!!"
 386940,Ultimate Chicken Horse
+387990,Scrap Mechanic
 388880,Oxenfree
+389430,Knight Online
 389730,TEKKEN 7
+390560,Fantasy Strike
 391220,Rise of the Tomb Raider™
 391460,WARMODE
 391720,Layers of Fear (2016)
@@ -352,33 +477,57 @@ appid,name
 392950,Lost Lands: A Hidden Object Adventure
 393380,Squad
 393420,Hurtworld
+393530,Insanity Clicker
 394310,Punch Club
+394690,Tower Unite
+395200,Ben and Ed
 396750,EVERSPACE™
 396900,GRIP: Combat Racing
 397340,SimplePlanes
 397540,Borderlands 3
 397900,Business Tour - Board Game with Online Multiplayer
 397950,Clustertruck
+398710,Timberman
 398850,Epistory - Typing Chronicles
+399820,Kopanito All-Stars Soccer
+400080,Out of Space
+400170,The Incredible Adventures of Van Helsing: Final Cut
+400630,Wuppo: Definitive Edition
 400750,Call to Arms - Gates of Hell: Ostfront
 400910,Rabi-Ribi
+401190,Dinosaur Hunt
 401680,POSTAL Redux
+402330,Press X to Not Die
 403190,Planetbase
 403640,Dishonored 2
 404410,Endless Sky
+404590,Vikings - Wolves of Midgard
+404680,Hob
 405640,Pony Island
+405710,Staxel
 405820,Turok
+405830,Turok 2: Seeds of Evil
 406150,Refunct
+406290,Twilight Struggle
+406350,KartKraft™
 407130,Tank Mechanic Simulator
+407840,Guardians of Orion (Phase 2)
+408410,X-Morph: Defense
 408900,Unfortunate Spacemen
 409590,KINGDOMS
+410110,12 is Better Than 6
 410320,EARTH DEFENSE FORCE 4.1 The Shadow of New Despair
 410340,Liftoff®: FPV Drone Racing
 410900,Forts
+411370,Melty Blood Actress Again Current Code
+411830,SENRAN KAGURA SHINOVI VERSUS
 411960,TY the Tasmanian Tiger
 412020,Metro Exodus
 412740,Audioshield
 413410,Danganronpa: Trigger Happy Havoc
+414740,RAID: World War II
+416600,Full Metal Furies
+416680,Zombie Night Terror
 417290,Ghost of a Tale
 418030,Subsistence
 418340,RWBY: Grimm Eclipse
@@ -386,36 +535,57 @@ appid,name
 418460,Rising Storm 2: Vietnam
 418530,Spelunky 2
 418650,Space Pirate Trainer
+419480,Starpoint Gemini Warlords
 420290,Blackwake
 420530,OneShot
 420560,Firefighting Simulator - The Squad
+420930,CHKN
+421040,Plantera
+421170,Indivisible
 423580,Project Highrise
 424030,War of Rights
 424280,Iron Snout
 424370,Wolcen: Lords of Mayhem
+427100,Fernbus Simulator
+427250,8-Bit Armies
+427410,Abiotic Factor
 427730,Who's Your Daddy?!
 428550,Momodora: Reverie Under The Moonlight
 428660,Deliver Us The Moon
 428690,Youtubers Life
 429050,Feed and Grow: Fish
+429540,Prime World: Defenders 2
 429790,AdventureQuest 3D
+430960,Lucy -The Eternity She Wished For-
 431240,Golf With Your Friends
 431730,Aseprite
 432350,Epic Battle Fantasy 5
+433100,The Town of Light
 433340,Slime Rancher
+433350,BlackShot: Mercenary Warfare FPS
+433530,Heliborne Collection
 433950,Bit Blaster XL
+434030,Aerofly FS 2 Flight Simulator
 434570,Blood and Bacon
 434650,Lost Castle / 失落城堡
+434730,Half Dead
 435030,Lost Lands: Mahjong
 435150,Divinity: Original Sin 2 - Definitive Edition
+436180,Spacelords
+436320,Raw Data
 436520,Line of Sight
+437160,The Lion's Song: Episode 1 - Silence
 437920,Tricky Towers
 438040,Shakes and Fidget
+438140,Star Realms
+440310,Afterbeat (Project Arrhythmia)
 440650,Niche - a genetics survival game
 440900,Conan Exiles Enhanced
 443110,Armored Warfare
 443810,This Is the Police
 444200,World of Tanks Blitz
+444930,Zaccaria Pinball
+445190,Expeditions: Viking
 445220,Avorion
 446020,Jalopy
 446800,Transport Fever
@@ -423,21 +593,30 @@ appid,name
 447530,VA-11 Hall-A: Cyberpunk Bartender Action
 447820,Day of Infamy
 448280,Job Simulator
+449140,Istrolid
 449960,Book of Demons
 450390,The Lab
+450540,"Hot Dogs, Horseshoes & Hand Grenades"
 451340,Gold Mining Simulator
+452060,Caveblazers
 453090,Parkitect
 454120,Starbase
 454650,DRAGON BALL XENOVERSE 2
+455980,Judgment: Apocalypse Survival Simulation
 456670,Hand of Fate 2
 457140,Oxygen Not Included
+457210,SEUM: Speedrunners from Hell
 457550,Bigscreen Beta
 459820,Crush Crush
 460920,Steep™
 460930,Tom Clancy's Ghost Recon® Wildlands
 461430,EmergeNYC
+461950,Beat Cop
 463530,Empires of the Undergrowth
 464060,RUINER
+464350,Screeps: World
+465200,Fury Unleashed
+466170,Idling to Rule the Gods
 466560,Northgard: Definitive Edition
 466630,The Pedestrian
 468920,Ultimate Fishing Simulator®
@@ -453,60 +632,98 @@ appid,name
 477160,Human Fall Flat
 477740,Zero Escape: The Nonary Games
 482400,System Shock
+482920,Hero Zero - Multiplayer RPG
 483980,Mad Father
+484900,Aven Colony
 485510,Nioh: Complete Edition
+485610,Soccer Online: Ball 3D
+485980,Syrian Warfare
 486310,Meadow - A Shelter Game
+486860,MMORPG Tycoon 2
+487000,Quest Hunter
 487120,Citadel: Forged with Fire
 488310,Eleven Table Tennis
 488790,South Park™: The Fractured But Whole™
 488860,MADNESS: Project Nexus
+489360,CASE: Animatronics
 489520,Minion Masters
 489630,"Warhammer 40,000: Gladius - Relics of War"
 489940,BATTALION: Legacy
+491530,Notruf 112 | Emergency Call 112
 491950,Orwell: Keeping an Eye On You
 492720,Tropico 6
 493340,Planet Coaster
 493490,City Car Driving
 493520,GTFO
+493840,Marvel vs. Capcom: Infinite
 493900,Dungeons 3
 494150,The Thrill of the Fight - VR Boxing
+494430,Praey for the Gods
 494840,UBOAT
 495910,Dungeon Fighter Online
+496240,Onward
 496300,Kingdom: New Lands
 496460,Life is Feudal: Forest Village
+497180,Street Legal Racing: Redline v2.3.1
+499660,Medieval Kingdom Wars
+500710,Wild Terra Online
+501080,Fishing: Barents Sea
 502500,ACE COMBAT™ 7: SKIES UNKNOWN
 502520,Ultimate General: Civil War
+502800,SENRAN KAGURA ESTIVAL VERSUS
+503350,White Noise 2
 503940,Railway Empire
 504210,SHENZHEN I/O
 504370,Battlerite
 505230,Pathologic 2
 505460,Foxhole
+507490,Ashes of the Singularity: Escalation
 508440,Totally Accurate Battle Simulator
+508550,Sneak Thief
 509980,BIGFOOT
 510420,The Hex
+512470,The Pirate: Caribbean Hunt
 512900,Streets of Rogue
+513000,KUBOOM
+513510,Intralism
+513560,Hunger Dungeon
+513710,SCUM
+515180,Bus Simulator 18
+516750,My Summer Car
 517710,Redout: Enhanced Edition
+518030,Aim Hero
+518060,Chess Ultra
 518150,Intruder
 519190,Next Day: Survival
 520440,GUILTY GEAR Xrd REV 2
+521150,Another Brick in The Mall
 521890,Hello Neighbor
+526160,The Wild Eight
 527230,For The King
 527430,"Warhammer 40,000: Inquisitor - Martyr"
+527450,Cockroach Simulator
 528230,SYNTHETIK: Legion Rising
 529180,Dark and Light
 529340,Victoria 3
+529780,Disturbed
 530070,Train Sim World® 2020
 530330,Blameless
+530630,Empires Apart
 531510,Just Shapes & Beats
 531640,Eternal Card Game
 532210,Life is Strange 2
 534380,Dying Light 2 Stay Human: Reloaded Edition
 535930,Two Point Hospital
+537110,Angels of Death
 537180,Digimon Masters Online
+537340,Guts and Glory
 537800,Bomber Crew
+538030,Xenonauts 2
 539470,Police Stories
 541200,GTTOD
+541300,Survive the Nights
 541570,Sally Face - Episode One
+543260,Wonder Boy: The Dragon's Trap
 544550,Stationeers
 544730,Catan Universe
 544750,SOULCALIBUR VI
@@ -515,7 +732,9 @@ appid,name
 546560,Half-Life: Alyx
 548570,RAGE 2
 550320,art of rally
+550470,NosTale - Anime MMORPG
 550650,Black Squad
+551170,Onmyoji
 552100,Brick Rigs
 552280,Tayutama 2-you're the only one-
 552500,Warhammer: Vermintide 2
@@ -533,64 +752,98 @@ appid,name
 563560,Alien Swarm: Reactive Drop
 563840,LOST EMBER
 564230,Fire Pro Wrestling World
+564310,Serious Sam Fusion
 564710,Soda Dungeon
+567380,Heartbound
+567630,Blood of Steel
 568220,Lobotomy Corporation | Monster Management Simulation
+568570,Force of Nature
 569480,Kingdoms and Castles
 569860,Thimbleweed Park™
 571740,Golf It!
 572410,Steel Division: Normandy 44
+572430,Party Hard 2
 573090,Stormworks: Build and Rescue
 573100,Battlefleet Gothic: Armada 2
+574720,Little Big Workshop
 574980,Them's Fightin' Herds
+575720,Mighty Party
+576770,Low Magic Age
 577690,Spooky's Jump Scare Mansion: HD Renovation
 578310,BRAIN / OUT
+580200,Yonder: The Cloud Catcher Chronicles
 581320,Insurgency: Sandstorm
 581630,Sword With Sauce
+581660,Super Meat Boy Forever
 582160,Assassin's Creed® Origins
 582270,Everything
 582500,We Were Here
 582550,Passpartout: The Starving Artist
 582660,Black Desert
 583950,Artifact
+584980,Late Shift
 585420,Trailmakers
+585710,Blazing Beaks
 586140,BlazBlue Centralfiction
+587520,Dungeons of Sundaria
+587860,Tales of Escape
 588030,Derail Valley
 588650,Dead Cells
 589290,Holdfast: Nations At War
 589590,Kindergarten
 591370,Production Line : Car factory simulation
+591460,Parkasaurus
+591740,Sniper Fury
 591960,Animation Throwdown: The Quest for Cards
 593600,PixARK
 594330,Visage
+595140,Immortal Redneck
 595280,Throne of Lies®: Medieval Politics
 596970,Sunless Skies: Sovereign Edition
 597170,Clone Drone in the Danger Zone
 597180,Old World
 597220,West of Loathing
 597760,Yuppie Psycho: Executive Edition
+598060,Slasher's Keep
 598330,SimAirport
+598700,The Vagrant
+598810,Carcassonne - Tiles & Tactics
+598960,Mashinky
+598980,The Coin Game
+599080,The Blackout Club
 599140,Graveyard Keeper
 599390,Battle for Wesnoth
 600480,Megaquarium
 601050,Attack on Titan 2 - A.O.T.2
 601840,Griftlands
+602320,Train Valley 2
 602960,Barotrauma
 603850,Age of History II
 603960,Star of Providence
 604240,Shotgun Farmers
+604330,The Crown of Leaves
+604500,Tank Force: Online Shooter Game
+605230,Grey Hack
 605740,"Flashing Lights - Police, Firefighting, Emergency Services (EMS) Simulator"
 606150,Moonlighter
+606230,Thea 2: The Shattering
 606280,Darksiders III
+606500,HellSign
 606800,Startup Company
 607080,Psychonauts 2
 607260,McOsu
 610080,Realm Grinder
 611500,Quake Champions
 611790,House Party
+612470,Bio Inc. Redemption
 613100,House Flipper
+615120,COMPOUND
 616560,Ultimate Epic Battle Simulator
+617480,Tower of Time
 617830,SUPERHOT VR
+618140,Barro
 619150,while True: learn()
+619910,Just Cause™ 3: Multiplayer Mod
 620980,Beat Saber
 621060,PC Building Simulator
 623940,HIVESWAP: ACT 1
@@ -599,6 +852,7 @@ appid,name
 625960,Stoneshard
 627270,Injustice™ 2
 627690,Idle Champions of the Forgotten Realms
+628670,Hellpoint
 629520,Soundpad
 629730,Blade and Sorcery
 629760,MORDHAU
@@ -610,45 +864,65 @@ appid,name
 636040,Pixel Worlds: MMO Sandbox
 636480,Ravenfield
 637090,BATTLETECH
+638510,dotAGE
 640820,Pathfinder: Kingmaker — Enhanced Plus Edition
+641080,Trials® Rising
 641320,Cooking Simulator
 641780,The Drone Racing League Simulator
 641990,The Escapists 2
 645630,Car Mechanic Simulator 2018
+646270,60 Parsecs!
 646910,The Crew™ 2
 647960,Rusted Warfare - RTS
 648410,Colony Ship: A Post-Earth Role Playing Game
 650700,Yume Nikki
+651670,Star Renegades
 654890,Grand Tactician: The Civil War (1861-1865)
+656240,Heat
 656350,UnderMine
 657200,Hand Simulator
+659540,Warsim: The Realm of Aslona
 660880,b
 661130,ChilloutVR
+661790,Witch Hunt
 665360,Comedy Night
 666140,My Time at Portia
 666150,Prehistoric Kingdom
 666220,CS2D
+666860,Bit Heroes Quest
+667610,Ancient Cities
 667870,MINDNIGHT
 667970,VTOL VR
 668580,Atomic Heart
 669330,Mechabellum
+671440,Rise of Industry
 671510,DESOLATE
+671610,Warfork
 671860,BattleBit Remastered
+671970,Junkyard Simulator
+672630,Academia : School Simulator
 672680,Supremacy: Call of War 1942
 673130,AMID EVIL
+673560,IOSoccer
 673610,Airport CEO
 673880,"Warhammer 40,000: Mechanicus"
 673950,Farm Together
 674140,Bugsnax
+674520,Fight'N Rage
+674750,Yet Another Zombie Defense HD
 674940,Stick Fight: The Game
 677120,Heroes of Hammerwatch
 677160,We Were Here Too
+678900,Farmer's Dynasty - Final Harvest Edition
 678950,DRAGON BALL FighterZ
 678960,CODE VEIN
+680360,Regions Of Ruin
 680420,OUTRIDERS
 681280,Descenders
 682990,Drug Dealer Simulator
+683900,RollerCoaster Tycoon® Classic
 684410,Bridge Constructor Portal
+684450,Surviving the Aftermath
 686200,Door Kickers: Action Squad
 686810,Hell Let Loose
 688130,Pogostuck: Rage With Your Friends
@@ -656,10 +930,15 @@ appid,name
 690040,SUPERHOT: MIND CONTROL DELETE
 690640,Trine 4: The Nightmare Prince
 690790,DiRT Rally 2.0
+690830,Foundation
+691450,Misao - 2024 HD Remaster
+691690,Ash of Gods: Redemption
 692850,Bloodstained: Ritual of the Night
 692890,Roboquest
 694280,Zombie Army 4: Dead War
 695630,Chinese Paladin：Sword and Fairy
+696170,SENRAN KAGURA Peach Beach Splash
+696370,BROKE PROTOCOL
 698640,Deep Sky Derelicts
 699130,World War Z
 699170,Fell Seal: Arbiter's Mark
@@ -671,8 +950,11 @@ appid,name
 704270,Generation Zero®
 704450,Neverwinter Nights: Enhanced Edition
 704850,Thief Simulator
+704920,Magic Rampage
 707010,Will To Live Online
 707030,POSTAL 4: No Regerts
+711540,Lonely Mountains: Downhill
+711810,Never Split the Party
 714010,Aimlabs
 715560,Eastshade
 718560,Scythe: Digital Edition
@@ -680,58 +962,90 @@ appid,name
 718850,Age of Wonders: Planetfall
 719040,Wasteland 3
 719890,Beasts of Bermuda
+720560,Vigil: The Longest Night
 720620,TaleSpire
 724970,神舞幻想 Faith of Danschant
 725480,Slap City
+727130,Between the Stars
+727850,ELDERBORN
 728530,SD GUNDAM G GENERATION CROSS RAYS
 728880,Overcooked! 2
+730310,DYNASTY WARRIORS 9
 734750,PickCrafter
 736190,Chinese Parents
 736220,Squad 44
 736260,Baba Is You
 736590,Operation: Harsh Doorstop
+736850,We. The Revolution
 744900,Dead Frontier 2
 745920,Temtem
+746580,HARDCORE MECHA
+747200,Keplerth
+747610,Zula Global
+748490,The Legend of Heroes: Trails of Cold Steel II
 750920,Shadow of the Tomb Raider: Definitive Edition
 753420,Dungreed
 753650,Due Process
 754150,Rolling Line
 756800,Contraband Police
+757240,Aimtastic
 757310,Sable
 757320,Atomicrops
+758370,Through the Ages
+758690,Occupy Mars: The Game
 758870,Kynseed
 758990,Ancient Warfare 3
+759740,RIDE 3
 760060,Mutant Year Zero: Road to Eden
+761620,Beholder 2
+761830,Mr. Prepper
 761890,Albion Online
 763890,Wildermyth
+764050,Maelstrom
 765410,Bean Battles
+765810,Mars Horizon
 766570,Russian Fishing 4
 768200,Smalland: Survive the Wilds
+768520,Red Solstice 2: Survivors
+769560,月圆之夜 (Night of Full Moon)
 770810,"Good Pizza, Great Pizza - Cozy Cooking Simulator"
 773790,Ostriv
 773951,Freeman: Guerrilla Warfare
 774171,Muse Dash
+774181,Rhythm Doctor
+774201,Heaven's Vault
+774791,Surgeon Simulator 2
 774801,Crab Champions
 774861,Project Winter
 775500,SCARLET NEXUS
+775940,Rise of Liberty
+777390,Flyout
 779340,Total War: THREE KINGDOMS
 780290,Gloomhaven
 780310,The Riftbreaker
 784080,MechWarrior 5: Mercenaries
 784150,Workers & Resources: Soviet Republic
 784950,SUPREMACY: WORLD WAR 3
+787810,Rogue Heroes: Ruins of Tasos
 788100,Neon Abyss
 790710,World of Warplanes
+793350,Swarmlake
 793460,112 Operator
 794260,Outward Definitive Edition
 797430,HD Poker: Texas Hold'em
+798420,Professional Fishing
 799600,Cosmoteer: Starship Architect & Commander
+799640,Dungeon Munchies
 799960,Wizard101
 800270,Terraforming Mars
 801550,VAIL
 803050,Per Aspera
+804010,SteamWorld Quest: Hand of Gilgamech
 805550,Assetto Corsa Competizione
+805850,Wrecked
 807120,Iratus: Lord of the Dead
+809140,Cliff Empire
+809230,Unity of Command II
 812140,Assassin's Creed® Odyssey
 813230,ANIMAL WELL
 813630,Supraland
@@ -739,17 +1053,26 @@ appid,name
 814370,Monster Sanctuary
 815370,Green Hell
 820520,Deceive Inc.
+821250,Flotsam
+821880,Idol Manager
 823130,Totally Accurate Battlegrounds
+824000,Hokko Life
 824270,KovaaK's
+824550,SD GUNDAM BATTLE ALLIANCE
 824600,HROT
 826630,Iron Harvest
+829590,CryoFall
+829660,No Time to Relax
 833360,Star Valor
 834910,ATLAS
 835570,Conqueror's Blade
 835960,The Talos Principle 2
+838350,The Scroll of Taiwu : Beyond The Dome
 839770,Phoenix Point
 840140,武侠乂 The Swordsmen X
 840800,Outlaws of the Old West
+842180,Prison Simulator
+842780,NavalArt: Build & Battle
 843380,Super Animal Royale
 843390,Vertigo 2
 844870,KurtzPel
@@ -757,12 +1080,15 @@ appid,name
 846770,DYSMANTLE
 848450,Subnautica: Below Zero
 848480,Creeper World 4
+849100,Alaskan Road Truckers
 850170,EMERGENCY
 850190,Goat Simulator 3
 851100,Touhou Luna Nights
 851800,G2 Fighter / 基因特工
 851850,DRAGON BALL Z: KAKAROT
 853770,Maximum Action
+855740,Bum Simulator
+855860,Superfighters Deluxe
 857980,Void Bastards
 858210,Nova Drift
 858260,Until You Fall
@@ -774,8 +1100,10 @@ appid,name
 860890,Factory Town
 861650,Session: Skate Sim
 862800,Storm Chasers
+863590,Starcom: Nexus
 865360,We Were Here Together
 867210,Songs of Conquest
+867290,Crossroads Inn Anniversary Edition
 868360,Project Hospital
 870200,Juno: New Origins
 871540,BMX Streets
@@ -789,13 +1117,16 @@ appid,name
 881100,Noita
 883710,Resident Evil 2
 884660,CRSED: Cuisine Royale
+885810,The Witch's House MV
 886250,Vegas Infinite by PokerStars
 887570,NEBULOUS: Fleet Command
+889510,SENRAN KAGURA Burst Re:Newal
 890550,RUMBLE
 893680,Project Warlock
 894020,Death's Door
 894940,Littlewood
 895400,Deadside
+895620,Spellcaster University
 897330,Coloring Pixels
 897450,The Survivalists
 898920,Axis & Allies 1942 Online
@@ -803,29 +1134,46 @@ appid,name
 899770,Last Epoch
 900270,Reventure
 903950,Last Oasis
+905340,Heave Ho
+905640,Combat Arms: Reloaded
+907650,Stronghold: Warlords
+910490,Killsquad
 913550,I wanna be the Creator
 913740,WORLD OF HORROR
+914010,Train Station Renovation
+914260,HALF DEAD 2
 914620,Mist Survival
 915310,SNKRX
 915810,Midnight Ghost Hunt
 916440,Anno 1800
 916840,The Walking Dead: Saints & Sinners
+917680,"one night, hot springs"
 918570,Century: Age of Ashes
 919640,Steel Division 2
 921800,Encased: A Sci-Fi Post-Apocalyptic RPG
 922460,Cheeky Chooks
 924970,Back 4 Blood
+926140,CHANGE: A Homeless Survival Experience
+926990,WolfQuest: Anniversary Edition
+927250,Bladed fury
+929010,Swag and Sorcery
 933110,Age of Empires III: Definitive Edition
 933820,Endzone - A World Apart
+934780,American Fugitive
+936720,Wrench
 939400,LoveChoice
 941460,Death Trash
 942970,Unheard - Voices of Crime
 949230,Cities: Skylines II
+951240,Obenseuer
 951440,Volcanoids
 952060,Resident Evil 3
 953490,CARRION
+953580,Tourist Bus Simulator
+953880,First Class Trouble
 954850,Kerbal Space Program 2
 955050,Bright Memory
+955740,Mini Healer
 955900,Amazing Cultivation Simulator
 960170,DJMAX RESPECT V
 961200,Predecessor
@@ -838,33 +1186,54 @@ appid,name
 965200,Walking Zombie 2
 965580,Root
 967050,Pacify
+968250,King of Retail
+968970,Lumberjack's Dynasty
 970830,The Dungeon Of Naheulbeuk: The Amulet Of Chaos
 972660,Spiritfarer®: Farewell Edition
 973230,We Who Are About To Die
 975370,Dwarf Fortress
 976310,Mortal Kombat 11
+976590,Bus Simulator 21 Next Stop
 976800,九劫曲：诅咒之地 NINE TRIALS
+976890,Hidden Deep
 977400,Cell to Singularity - Evolution Never Ends
 977880,Eastward
+978520,Legend of Keepers: Career of a Dungeon Manager
+979110,Space Haven
 979120,Autonauts
 979640,Cepheus Protocol
 979690,The Ascent
+979920,Supremacy: 1914
 980610,Quaver
+981430,Gordian Quest
+981600,Eternium
+982290,Airborne Kingdom
 983870,FOUNDRY
 983970,Haven
 985810,GrandChase
+985830,SUCCUBUS
 985890,Streets of Rage 4
 986130,Shadows of Doubt
+989440,Phantom Abyss
+991170,Barn Finders
+991270,The Legend of Heroes: Trails of Cold Steel III
 991780,Notes of Soul
 992300,嗜血印 Bloody Spell
 993090,Lossless Scaling
+994220,NEOVERSE
 994280,Gujian3(古剑奇谭三)
+994730,Banner of the Maid
 995460,Miracle Snack Shop
 997010,Police Simulator: Patrol Officers
+997380,The Sapling
+998740,Ring of Pain
 1000360,Hellish Quart
 1000410,WRATH: Aeon of Ruin
+1001270,Kebab Chefs! - Restaurant Simulator
 1003590,Tetris® Effect: Connected
+1009290,SWORD ART ONLINE Alicization Lycoris
 1009560,The Tenants
+1012110,Military Conflict: Vietnam
 1012560,Snakeybus
 1012790,Into the Radius VR
 1012880,60 Seconds! Reatomized
@@ -873,46 +1242,76 @@ appid,name
 1016920,Unrailed!
 1016950,Blood Bowl 3
 1017900,Age of Empires: Definitive Edition
+1018830,Element TD 2 - Tower Defense
+1018850,Smile For Me
 1022450,War Selection
+1022980,Ostranauts
 1025250,Shadow Corridor
+1025600,Battle Realms: Zen Edition
 1028310,BOOK OF HOURS
+1029210,30XX
 1029550,Torque Drift
 1029690,Sniper Elite 5
+1029780,Going Medieval
 1030210,Torchlight III
+1031120,Bakery Simulator
 1032430,Blood Trail
+1037020,ScourgeBringer
+1038250,DIRT 5
+1038370,Trials of Fire
 1039880,Hellsplit: Arena
 1040200,Crime Scene Cleaner
+1040230,Curious Expedition 2
+1040420,Dreamscaper
+1041320,Lords Mobile: Kingdom Wars
 1042490,Call of the Sea
+1042800,"Warhammer 40,000: Inquisitor - Prophecy"
+1043260,Gladiator Guild Manager
+1043340,No Time
 1043810,Tactical Breach Wizards
+1044720,Farthest Frontier
 1046030,ISLANDERS
 1046930,Dota Underlords
+1048100,Peekaboo
 1049100,泡沫冬景
 1049590,Eternal Return
+1049800,BLOCKADE
 1049890,Little Witch Nobeta
 1051690,Nightmare Reaper
 1053680,Granny Simulator
 1054490,Wingspan
+1054510,Survivalist: Invisible Strain
+1055430,Swords and Sandals Classic Collection
 1056640,Phantasy Star Online 2 New Genesis
 1056960,Wolfenstein: Youngblood
 1057700,Battle Grounds III
+1058640,RED HOT VENGEANCE
 1058650,Beyond The Wire
 1058770,我来自江湖 From Jianghu
 1058830,Spin Rhythm XD
 1059990,Trombone Champ
+1060230,Sapiens
 1061090,Jump King
+1062090,Timberborn
 1062160,Poly Bridge 2
+1062520,Dinkum
 1062810,Inkbound
 1063420,Void Crew
 1066890,Automobilista 2
 1067850,Kindergarten 2
 1069640,This Land Is My Land
+1069650,Ultimate Admiral: Age of Sail
 1069660,Ultimate Admiral: Dreadnoughts
 1069740,Seen
 1070710,Kind Words (lo fi chill beats to write to)
+1071870,Biped
+1072040,Panzer Corps 2
+1075740,Banners of Ruin
 1076200,Roguebook
 1079260,Fireworks Mania - An Explosive Simulator
 1079800,Pistol Whip
 1082710,Bug Fables: The Everlasting Sapling
+1084020,TheoTown
 1084160,Jagged Alliance 3
 1084520,雀姬/姫麻雀
 1084600,My Time at Sandrock
@@ -924,40 +1323,71 @@ appid,name
 1092660,Blair Witch
 1092790,Inscryption
 1094520,Sands of Salzaar
+1094780,Fisher Online
 1096530,Solasta: Crown of the Magister
+1097130,Circuit Superstars
+1097350,Weird West: Definitive Edition
+1097430,Book of Yog Idle RPG
+1100990,Aimbeast
+1101120,Gunsmith Simulator
 1101190,Dungeon Defenders: Awakened
 1102190,Monster Train
+1104280,The Slormancer
 1104450,Bombergrounds: Reborn
+1104660,MO:Astray
 1105670,The Last Spell
 1106840,Hydroneer
 1107320,OUTBRK
 1108320,妄想破绽 Broken Delusion
+1108370,Ratropolis
+1109680,Regiments
 1111460,小白兔电商~Bunny e-Shop
+1112400,Project Torque - Free 2 Play MMO Racing Game
 1112890,Calico
 1113120,IXION
 1114220,Gedonia
+1114940,I Wanna Maker
 1118240,Lake
 1118310,RetroArch
 1119730,"Ranch Simulator: Build, Hunt, Farm"
+1121640,The Wandering Village
+1122340,Chef Life: A Restaurant Simulator
 1123050,GRIME
 1123770,Curse of the Dead Gods
+1123830,Farm Manager 2021
+1124180,Rail Route
 1124300,HUMANKIND™
 1126310,风信楼
 1127400,Mindustry
 1127500,Mini Motorways
+1127700,Reverse Collapse: Code Name Bakery
 1128810,RISK: Global Domination
 1128920,EVERSPACE™ 2
 1129190,Our Life: Beginnings & Always
 1129310,Receiver 2
 1129580,Medieval Dynasty
+1130410,Cyber Hook
+1131080,Deadswitch 3
+1131620,Dominion
+1134100,Frozenheim
+1134710,NIMBY Rails
 1135230,Ember Knights
 1135690,Unpacking
+1135810,Vault of the Void
 1136370,Bear and Breakfast
+1136380,Ultimate Fishing® Simulator 2
+1137460,ALTF4
+1137750,Farmer's Life
+1138660,Black Book
 1138850,Heavenly Bodies
 1139900,Ghostrunner
+1139940,ATOM RPG Trudograd
 1139980,Travellers Rest
+1140150,Touhou: Lost Branch of Legend
 1142710,Total War: WARHAMMER III
+1143810,Black Skylands
 1144110,Open World Game: the Open World Game
+1145350,Hades II
 1147550,Not For Broadcast
 1147560,Skul: The Hero Slayer
 1147860,UFO 50
@@ -965,6 +1395,8 @@ appid,name
 1148650,The Legend of Bum-Bo
 1149460,ICARUS
 1149620,Gas Station Simulator
+1150080,Azur Lane Crosswave
+1150530,Wizard with a Gun
 1150760,Gloomwood
 1151340,Fallout 76
 1151640,Horizon Zero Dawn™ Complete Edition
@@ -972,86 +1404,150 @@ appid,name
 1157390,King Arthur: Knight's Tale
 1158160,Coral Island
 1158310,Crusader Kings III
+1158370,Aragami 2
+1158940,Blazing Sails
 1159290,The Bloodline
+1159690,Voidtrain
+1160490,Master Of Pottery
+1160750,Grim Clicker
 1161580,Hardspace: Shipbreaker
+1161590,Punch Club 2: Fast Forward
+1161830,Age of Reforging: The Freelands
 1162750,Songs of Syx
+1163550,Captain Tsubasa: Rise of New Champions
 1166860,Rival Stars Horse Racing: Desktop Edition
+1169040,Necesse
 1170950,Mortal Online 2
+1170970,Marbles on Stream
 1171690,Wayfinder
 1173010,Flowers Blooming at the End of Summer
+1173200,Metal Unit
+1173220,Bleak Faith: Forsaken
 1173370,Slapshot: Rebound
 1173770,FINAL FANTASY
 1173780,FINAL FANTASY II
+1173790,FINAL FANTASY III
 1173800,FINAL FANTASY IV
+1173810,FINAL FANTASY V
 1173820,FINAL FANTASY VI
+1175140,Vecter
+1176470,Terra Invicta
 1177980,"Little Kitty, Big City"
 1178830,Bright Memory: Infinite
+1179580,KAKU: Ancient Seal
+1179680,Wurm Online
 1180380,Stay Out
 1182020,WGT Golf
 1182110,Weed Shop 3
 1182310,The Excavation of Hob's Barrow
 1182620,Impostor Factory
 1184370,Pathfinder: Wrath of the Righteous - Enhanced Edition
+1184770,The Political Process
 1188930,Chrono Ark
 1189490,觅长生
 1189630,Path Of Wuxia
 1190000,Car Mechanic Simulator 2021
+1190150,Paint Warfare
 1191840,Legend Creatures(传奇生物)
 1194810,Meet Your Maker
+1194930,Blackthorn Arena
 1195460,Last Year
 1196590,Resident Evil Village
+1197260,The Perfect Tower II
+1197570,Until We Die
 1199030,Tainted Grail: Conquest
+1201230,Immortal Life
+1201540,HELLCARD
 1202130,Starship Troopers: Terran Command
+1202200,Paleo Pines
+1203620,Enshrouded
 1203630,Record of Lodoss War-Deedlit in Wonder Labyrinth-
+1203710,UnMetal
+1203930,The Last Haven
 1205520,Pentiment
 1205970,MX vs ATV Legends
 1206560,WorldBox - God Simulator
+1206610,Rubber Bandits
 1207650,Suzerain
+1209490,Exit the Gungeon
 1210320,Potion Craft: Alchemist Simulator
+1211020,Wobbly Life
+1211600,ZED ZONE
 1215390,Animal Revolt Battle Simulator
 1216060,DNF Duel
+1216200,Coloring Game 2
 1216710,Cyber Manhunt
 1217060,Gunfire Reborn
 1217390,Some Some Convenience Store
 1218210,Coromon
 1218250,We Went Back
+1218740,Rakion Chaos Force
+1220140,Cartel Tycoon
+1221250,NORCO
 1222730,STAR WARS™: Squadrons
+1227280,Despot's Game: Dystopian Battle Simulator
+1227650,Bang-On Balls: Chronicles
 1227690,Severed Steel
 1229240,Chained Echoes
 1229380,Everhood
 1230410,Chaos
+1231880,"Haiku, the Robot"
+1232580,Knock on the Coffin Lid
+1233410,MicroWorks
 1235140,Yakuza: Like a Dragon
+1239080,Door Kickers 2: Task Force North
 1239320,Animal Shelter
 1240210,There Is No Game: Wrong Dimension
 1241100,POLYGON
+1243830,Overcooked! All You Can Eat
 1243850,This Bed We Made
 1244090,Sea of Stars: Sunset Edition
 1244460,Jurassic World Evolution 2
+1244630,House Builder
+1244800,Terraformers
+1245430,Golden Light
 1245560,Roots of Pacha
+1250410,Microsoft Flight Simulator (2020) 40th Anniversary Edition
 1250760,Far Away
 1252330,DEATHLOOP
 1253920,Rogue Legacy 2
 1254120,Bless Unleashed
+1254370,No one lives under the lighthouse Director's cut
+1255560,Myst
 1256670,Library Of Ruina
 1258080,Shop Titans
 1259420,Days Gone
 1260320,Party Animals
+1262460,Zompiercer
+1263550,Combat Arms: the Classic
+1264250,Fishing: North Atlantic - Enhanced Edition
+1264280,Slipways
 1265820,Fights in Tight Spaces
+1266540,Ships At Sea
+1266690,Dark Deception: Monsters & Mortals
+1266700,Destroy All Humans! 2 - Reprobed
 1267910,Melvor Idle
+1268590,Millennia
 1268750,Starship Troopers: Extermination
+1270580,Mind Over Magic
 1272080,PAYDAY 3
 1272320,Diplomacy is Not an Option
 1273400,Construction Simulator
 1274570,DEVOUR
+1274600,The Last Faith
 1275670,Outcore: Desktop Adventure
 1275890,Baldi's Basics Plus
 1276390,Bloons TD Battles 2
 1276790,Ruined King: A League of Legends Story™
+1278060,FPV SkyDive : FPV Drone Simulator
+1278540,Esports Godfather
 1280770,Redmatch 2
 1280780,War on the Sea
+1280930,Astral Ascent
 1282100,REMNANT II®
 1282270,Strinova
 1282730,Loop Hero
+1283130,Micro Platformer
 1283410,Tails of Iron
 1284190,The Planet Crafter
 1284210,Guild Wars 2®
@@ -1060,48 +1556,69 @@ appid,name
 1286350,BPM: BULLETS PER MINUTE
 1286580,Ship of Fools
 1286830,STAR WARS™: The Old Republic™
+1286990,CONSCRIPT: Director’s Cut
 1288320,Way of the Hunter
+1289380,Sheltered 2
+1289810,Siralim Ultimate
 1290000,PowerWash Simulator
 1290490,UNBEATABLE [white label]
 1291340,Townscaper
+1292040,STRIDE
 1292630,3on3 FreeStyle: Rebound
 1293180,SuchArt: Genius Artist Simulator
+1293860,The Riftbreaker: Prologue
 1294760,HARD BULLET
 1295500,"Warhammer 40,000: Battlesector"
 1295920,The Mortuary Assistant
 1296610,Peglin
+1299120,Mosaique Neko Waifus 2
 1301720,Escape Room - Der kranke Kollege
 1302240,Labyrinthine
 1304930,The Outlast Trials
+1306630,Lost Ruins
 1307550,Craftopia
 1307580,TOEM: A Photo Adventure
 1313140,Cult of the Lamb
+1316230,Force of Nature 2: Ghost Keeper
 1321440,Cassette Beasts
+1321680,Hello Neighbor 2
 1324130,Stranded: Alien Dawn
 1324780,Easy Red 2
 1325200,Nioh 2 – The Complete Edition
 1328350,Turbo Overkill
 1330000,Stolen Realm
+1330460,Becastled
+1331550,Big Ambitions
 1332720,Thief Simulator 2
+1333910,Sizeable
 1335200,Action Taimanin
 1335790,Operation: Tango
+1335830,Len's Island
 1336490,Against the Storm
 1337520,Risk of Rain Returns
 1337760,Potion Permit
 1342330,Mad Games Tycoon 2
 1343370,Old School RuneScape
 1345740,恋爱绮谭~不存在的夏天~
+1345820,Ragnarock
+1347970,Patch Quest
 1348300,大千世界
 1351080,Pharaoh™: A New Era
 1352080,SMASH LEGENDS
+1354830,Cat Cafe Manager
+1356670,Sakuna: Of Rice and Ruin
+1358710,Battle Cry of Freedom
 1359090,Zero Hour
 1359980,POSTAL: Brain Damaged
 1360000,The Infected
 1361210,"Warhammer 40,000: Darktide"
+1364210,City Bus Manager
+1364290,Animalia Survival
 1366540,Dyson Sphere Program
 1366800,Crosshair X
 1367550,Kingdom Rush Vengeance - Tower Defense
 1367590,Tormented Souls
+1368030,ANNO: Mutationem
 1369320,Virtual Cottage
 1369340,Cats Organized Neatly
 1369630,ENDER LILIES: Quietus of the Knights
@@ -1109,13 +1626,21 @@ appid,name
 1371980,No Rest for the Wicked
 1372110,JoJo's Bizarre Adventure: All-Star Battle R
 1372280,MELTY BLOOD: TYPE LUMINA
+1372320,Cloud Gardens
+1372530,Fly Corp
+1372810,Teamfight Manager
+1374840,Dark Deity
+1377150,Operation: Tango - Friend Pass
 1377380,Night of the Dead
 1377580,Soulworker
+1378290,The Citadel
 1384160,GUILTY GEAR -STRIVE-
 1385380,Across the Obelisk
 1388590,Yakuza 6: The Song of Life
 1388770,Cruelty Squad
 1388880,Doki Doki Literature Club Plus!
+1394270,SCP: Escape Together
+1397390,The Break-In
 1397920,Mr.Mine
 1401590,Disney Dreamlight Valley
 1402020,SCP: Labrat
@@ -1123,17 +1648,26 @@ appid,name
 1408230,Walkabout Mini Golf VR
 1408610,Call of the Wild: The Angler™
 1410710,Democracy 4
+1412190,BEACHED
 1414850,Nickelodeon All-Star Brawl
+1416230,Panzer Knights
 1416920,Chinese Online Game
 1417930,Lorn's Lure
 1419170,My Singing Monsters
+1419850,Saleblazers
+1420290,No More Heroes
+1422130,SimRail - The Railway Simulator
 1424330,Wobbledogs
+1426450,Age of Darkness: Final Stand
+1429500,Frontier Hunter: Erza’s Wheel of Fortune
 1432050,Nobody Saves the World
 1432100,The Bookwalker: Thief of Tales
 1432860,Sun Haven
 1434950,HighFleet
 1435790,Escape Simulator
 1436590,Phoenotopia: Awakening
+1436990,Feign
+1442430,Storage Hunter Simulator
 1444350,House
 1444480,Turing Complete
 1446780,MONSTER HUNTER RISE
@@ -1141,11 +1675,13 @@ appid,name
 1450830,At Dead Of Night
 1451090,Tactics Ogre: Reborn
 1451190,Undisputed
+1451480,The Greatest Penguin Heist of All Time
 1451940,NEEDY STREAMER OVERLOAD
 1453490,Deducto
 1455630,THE GAME OF LIFE 2
 1455840,Dorfromantik
 1456820,Marfusha:Sentinel Girls
+1456940,Level Zero: Extraction
 1458100,Cozy Grove
 1458140,Pacific Drive
 1461810,《蜀山：初章》买断版
@@ -1153,63 +1689,92 @@ appid,name
 1465070,Legendary Tales
 1465360,SnowRunner
 1465460,Infection Free Zone
+1465470,The Crust
 1465860,*NEW* SCUFFED EPIC BHOP SIMULATOR 2023 (POG CHAMP)
+1466060,Tainted Grail: The Fall of Avalon
 1466860,Age of Empires IV: Anniversary Edition
 1468260,Leaf Blower Revolution - Idle Game
 1468720,Ultimate Epic Battle Simulator 2
 1469280,SuchArt: Creative Space
 1471410,SYNTHETIK 2
+1472560,I Am Fish
 1472660,No Place Like Home
 1473350,(the) Gnorp Apologue
+1473480,A.V.A Global
 1475810,Ghostwire: Tokyo
 1478220,Puzzle Together Multiplayer Jigsaw Puzzles
 1482620,Slappyball
+1482860,Idle Research
 1483870,Draw & Guess
 1484720,Dead Estate
 1485080,Just Act Natural
 1485590,ENDLESS Dungeon™ - Definitive Edition
+1486630,Intravenous
+1487390,ANVIL
 1488200,Symphony of War: The Nephilim Saga
 1489630,Carrier Command 2
+1491000,War Robots: Frontiers
+1493760,Youtubers Life 2
+1494420,Silica
+1494810,Mortal Sin
 1496790,Gotham Knights
 1498570,THE KING OF FIGHTERS XV
+1501610,Nova Lands
 1501750,Lords of the Fallen
 1506980,Lay a Beauty to Rest: The Darkness Peach Blossom Spring
 1509510,Settlement Survival
 1509960,PICO PARK
 1510460,Chicken Invaders Universe
+1511630,TrackDayR
 1515210,The Past Within
+1520370,Mon Bazou
 1520470,Soul Dossier
 1521580,Perfect Heist 2
 1522820,Orcs Must Die! 3
+1522870,Supraland Six Inches Under
 1525700,Tavern Master
 1526490,Fear Surrounds
 1527950,Wartales
 1531540,Distant Worlds 2
+1532200,Mars First Logistics
 1533390,Gorilla Tag
+1534980,Terminus: Zombie Survivors
 1535560,Farmer Against Potatoes Idle
+1536090,Echoes of the Plum Grove
 1537830,Disney Speedstorm
+1538570,Patron
+1539140,STONKS-9800: Stock Market Simulator
 1544020,The Callisto Protocol™
 1545450,Incredibox
+1546320,Your Chronicle
+1546400,GigaBash
+1546860,Saiko no sutoka
 1547890,Let's Build a Zoo
 1548850,Six Days in Fallujah
 1549250,UNDECEMBER: The Farside
 1549970,Aliens: Fireteam Elite
 1550710,Warbox
+1555110,Chasing Tails ~A Promise in the Snow~
 1556100,Killer Klowns From Outer Space: The Game
 1556200,Predator: Hunting Grounds
 1556790,Isonzo
 1557740,ROUNDS
 1559390,Fate Seeker II
+1559600,The Ranch of Rivershine
 1562420,FOREWARNED
 1562430,DREDGE
 1562700,SANABI
+1566200,Tape to Tape
 1566690,Outpost: Infinity Siege
 1568590,Goose Goose Duck
 1571440,Lunch Lady
 1574240,Dread Delusion
+1574900,Salt 2: Shores of Gold
 1575870,UpGun
 1575940,Sins of a Solar Empire II
+1578390,My Garage
 1578650,Citizen Sleeper
+1583320,Pro Soccer Online
 1584090,Touhou Mystia's Izakaya
 1585180,Drova - Forsaken Kin
 1585220,Melatonin
@@ -1220,17 +1785,26 @@ appid,name
 1593310,NEKOPARA - Catboys Paradise
 1593500,God of War
 1594320,Captain of Industry
+1594940,Little Witch in the Woods
+1597480,Zombie Gunship Survival
 1599600,PlateUp!
+1599660,Sackboy™: A Big Adventure
+1600530,3D Aim Trainer
 1601580,Frostpunk 2
+1603180,Mining Mechs
 1604030,V Rising
 1605220,Dune: Spice Wars
 1606180,下一站江湖Ⅱ
 1607680,Bread & Fred
+1608640,OTXO
 1609230,Scarlet Hollow
+1610440,Minds Beneath Us
 1610900,The Genesis Project
 1611430,The Bridge Curse Road to Salvation
 1611600,WARNO
 1611910,"Warhammer 40,000: Chaos Gate - Daemonhunters"
+1612420,Suit for Hire
+1614550,Astro Colony
 1618540,Ghost Exorcism INC.
 1620340,Wrestling Empire
 1621070,DeadPoly
@@ -1238,67 +1812,116 @@ appid,name
 1622900,Star Trek: Infinite
 1627720,Lies of P
 1629520,A Little to the Left
+1635450,Longvinter
 1637320,Dome Keeper
 1637730,Crystal Project
 1639790,Northern Journey
+1641650,Airline Manager
+1641960,Forever Skies
+1643310,Dungeons 4
 1643320,S.T.A.L.K.E.R. 2: Heart of Chornobyl
+1644320,Railway Empire 2
 1645820,SurrounDead
+1646850,SpaceBourne 2
+1648390,ScooterFlow
 1649080,Two Point Campus
+1649730,xiuzhen idle
+1649950,News Tower
+1650010,RIDE 5
 1651560,Fabledom
 1656780,Hero's Hour
+1657630,Slime Rancher 2
 1658040,I Am Future: Cozy Apocalypse Survival
 1658150,Moonstone Island
+1661260,Animal Shelter: Prologue
+1664220,TRAIL OUT
+1668690,Alina of the Arena
 1669000,Age of Wonders 4
 1669980,Volcano Princess
 1672670,彷徨之街 The Street of Adrift
 1674170,Sprocket
+1676130,Deadlink
 1676840,For The King II
+1677110,Lightyear Frontier
 1677280,Company of Heroes 3
 1677310,In Stars And Time
 1677740,Stumble Guys
 1677770,The Case of the Golden Idol
+1680550,Impact Point
 1680880,Forspoken
 1681430,RoboCop: Rogue City
 1682970,Uncrashed : FPV Drone Simulator
 1683150,Railroader
+1684350,The Thaumaturge
 1684930,CULTIC
 1686940,Bopl Battle
 1689500,Dune: Imperium
+1690710,Incremental Epic Hero 2
+1694420,Card Survival: Tropical Island
+1695840,Fear Therapy
+1696440,The Matchless Kungfu
 1696810,Railroads Online
+1697700,Who's Lila?
 1698960,Project Kat - Paper Lily Prologue
+1699480,KLETKA
+1700270,Lucky Tower Ultimate
 1700870,Clanfolk
 1702010,Sengoku Dynasty
 1705180,"Gunner, HEAT, PC!"
 1710100,Bing in Wonderland
+1710170,Blade of Darkness
 1712350,Riven
 1714040,Super Auto Pets
+1715730,Boo Men
 1716740,Starfield
 1717770,The Upturned
 1718570,ASTLIBRA Revision
 1718870,Spaceflight Simulator
 1721470,Poppy Playtime
 1723260,CaseCracker
+1723780,Finnish Cottage Simulator
+1726400,The Death | Thần Trùng
 1727650,死寂（Deathly Stillness）
+1734320,Brutal Orchestra
+1735700,Back to the Dawn
+1737870,REKA
+1740300,Smushi Come Home
 1740720,Have a Nice Death
 1742020,Idol Showdown
+1742930,Looking Up I See Only A Ceiling
 1745510,Lunacid
 1746030,Murders on the Yangtze River
+1747760,Momodora: Moonlit Farewell
 1750770,Starcom: Unknown Space
 1754720,英雄黄昏-文字三国志&曹贼模拟器
+1755830,Astrea: Six-Sided Oracles
+1761380,Otherworld Legends
+1764530,Sailwind
+1766060,HumanitZ
+1769170,Shattered Pixel Dungeon
 1771980,The Operator
 1774580,STAR WARS Jedi: Survivor™
+1775490,Slice & Dice
 1776970,月に寄りそう乙女の作法
+1777430,恋爱绮谭 不存在的真相
 1782120,ZERO Sievert
 1782380,SCP: Containment Breach Multiplayer
 1785150,Friends vs Friends
 1789480,Marauders
 1790600,DRAGON BALL: Sparking! ZERO
+1792010,The Timeless Child - Prologue
+1792250,Serious Sam: Siberian Mayhem
 1796790,Chef RPG
+1799370,Flash Party
 1805480,Like a Dragon: Ishin!
+1806040,Snake Force
+1807080,Ghost Exile
+1808680,Snufkin: Melody of Moominvalley
 1808800,Duck Simulator 2
 1809540,Nine Sols
 1812450,Bellwright
 1812820,Bitburner
+1815570,Aces & Adventures
 1815780,Asphalt Legends
 1816570,江湖十一
 1817070,Marvel’s Spider-Man Remastered
@@ -1309,14 +1932,20 @@ appid,name
 1820170,The Two of Us
 1824220,Chivalry 2
 1827180,Toram Online
+1827980,Idle Spiral
 1832640,Mirror 2: Project X
 1836730,Echo Point Nova
 1839950,Terminator: Dark Fate - Defiance
 1840080,Homeworld 3
+1843090,[Chilla's Art] The Closing Shift | 閉店事件
 1843760,Rogue Tower
 1846170,Iron Lung
 1848450,Nightmare of Decay
+1849900,Among Us 3D: VR
+1850160,Poly Bridge 3
+1850740,Ghost Watchers
 1857090,Norland
+1859280,7 Days to End with You
 1859910,Legend of Mortal
 1861610,Endorphin Vice
 1868140,DAVE THE DIVER
@@ -1325,10 +1954,13 @@ appid,name
 1874170,Shredders
 1874490,Potionomics
 1874880,Arma Reforger
+1875060,Reus 2
 1876590,I Am Your Beast
 1876890,Wandering Sword
 1877020,Jujutsu Kaisen Cursed Clash
+1881200,TRYP FPV: Drone Racer Simulator
 1881610,江湖客栈-The Jianghu
+1883260,Little Noah: Scion of Paradise
 1887400,ANTONBLAST
 1887840,Another Crab's Treasure
 1888160,ARMORED CORE™ VI FIRES OF RUBICON™
@@ -1336,69 +1968,119 @@ appid,name
 1891700,Tap Ninja - Idle game
 1892030,Dummynation
 1895350,I Wani Hug that Gator!
+1896390,Stickman Trenches
 1898300,ASKA
+1901370,Ib
+1904820,Prison Life
+1909840,JIANGHU CHRONICLES
+1910680,Orb of Creation
 1911390,Knightfall: A Daring Journey
 1911610,Windblown
 1913370,OPERATOR
+1915510,Yao-Guai Hunter
+1918040,Army of Ruin
 1918680,Sword and Fairy Inn 2
 1920960,VPet-Simulator
 1924490,Gigantic: Rampage Edition
 1927780,Galaxy Life
 1928420,Farlight 84
+1928870,Minecraft Legends
 1928980,Nightingale
 1929610,Demonologist
 1934680,Age of Mythology: Retold
 1935660,Chop Goblins
+1937500,Let's School
 1939160,Shadows Over Loathing
 1940340,Darkest Dungeon® II
 1941780,Zumbi Blocks 2 Open Alpha
 1942280,Brotato
+1943950,Escape the Backrooms
 1944570,Boneraiser Minions
+1944790,Train Sim World® 3
 1948280,Stacklands
+1948430,Planet S
+1948800,Yi Xian: The Cultivation Card Game
 1948980,Hero's Adventure: Road to Passion
 1949740,Banana Shooter
+1955830,Touhou Hero of Ice Fairy
 1956800,Thriving City: Song
 1957780,Ghosts of Tabor
 1958220,WitchSpring R
+1963370,No One Survived
 1966900,20 Minutes Till Dawn
+1967630,Survival: Fountain of Youth
+1968730,Bounty of One
+1969870,Battle Teams 2
+1970460,Garden Galaxy
 1970580,Backpack Hero
+1970980,Warlord: Britannia
 1971870,Mortal Kombat 1
 1972440,Shotgun King: The Final Checkmate
 1973530,Limbus Company
+1974090,Slava Ukraini!
+1981570,Land of the Vikings
+1981820,Strike Force Heroes
 1987080,Inside the Backrooms
 1989270,Slay the Princess — The Pristine Cut
 1993150,轮回修仙路
+1995520,Pax Dei
 1996010,Crow Country
 1997040,MARVEL SNAP
 2000890,MechWarrior 5: Clans
+2009100,Immortals of Aveum™
 2009350,Out of Ore
+2012510,Stormgate
+2013730,Gourdlets
 2014780,X-Plane 12
 2015240,Dwarven Realms
+2015270,Rotwood
 2016590,Dark and Darker
+2019810,Boxes: Lost Fragments
+2021880,Ara History Untold: Anniversary Edition
 2021910,FPS Chess
+2026000,Our Adventurer Guild
 2027330,GoreBox
 2051620,Enlisted
+2055050,Cavalry Girls
+2056210,LONESTAR
+2056560,Rock Life: The Rock Simulator
 2058180,Judgment
 2058190,Lost Judgment
+2059170,Quasimorph
 2059790,再刷一把 PlayAgain
+2060160,The Farmer Was Replaced
 2064870,Deceit 2
+2066020,Soulstone Survivors
 2066550,ERROR143
+2067920,Rogue: Genesia
+2068280,Nordic Ashes: Survivors of Ragnarok
+2069040,Unboxing the Cryptic Killer
+2069900,Maurice: In The Predator's Nest
 2071280,Ravenswatch
 2074920,The First Descendant
 2075070,KinitoPET
+2075720,9 Days
+2076010,UNDER NIGHT IN-BIRTH II Sys:Celes
 2080690,Sunkenland
 2084000,Shogun Showdown
 2084050,Unsolved Case
+2084940,Mysterious School
 2088160,天外武林 (Traveler of Wuxia)
 2088570,Tiny Rogues
 2088840,Picayune Dreams
+2093940,vivid/stasis
 2098350,Escape Memoirs: Mini Stories
+2099110,The Classrooms
 2103140,Magicraft
+2106670,Gatekeeper
+2109370,The Great War: Western Front™
 2111190,MULLET MADJACK
 2113850,Spirit City: Lofi Sessions
 2116120,Incursion Red River
 2121360,东北之夏
 2121980,Void Stranger
+2124120,SULFUR
+2124780,Endoparasitic
 2128270,Path of Achra
 2128940,THE 4 SINS
 2131640,METAL GEAR SOLID 2: Sons of Liberty - Master Collection Version
@@ -1407,37 +2089,71 @@ appid,name
 2140020,Stronghold: Definitive Edition
 2140510,Town of Salem 2
 2141730,Backrooms: Escape Together
+2142790,Fields of Mistria
 2143030,Cave Crawlers
 2143680,Noctuary
+2155180,Pioneers of Pagonia
 2160220,Shipwrecked 64
+2163330,Yet Another Zombie Survivors
 2166060,Amanda the Adventurer
 2168680,Nuclear Option
+2171690,Handshakes
+2173600,Beer Factory - Prologue
 2179850,Cobalt Core
+2181610,Heretic's Fork
 2183900,"Warhammer 40,000: Space Marine 2"
 2186320,Ages of Conflict: World War Simulator
 2186680,"Warhammer 40,000: Rogue Trader"
 2187290,Wall World
+2193490,First Cut: Samurai Duel
+2193540,Wizard of Legend 2
+2195120,Go-Go Town!
+2195410,Songs of Silence
+2198070,Cardboard Town
 2198150,Tiny Glade
+2198510,New Cycle
 2200780,My Dream Setup
 2201710,Three Kingdoms Zhao Yun
 2201940,Ship Graveyard Simulator 2
+2205850,"Dwarves: Glory, Death and Loot"
+2206270,Vampire Hunters
+2208570,Dark Hours
+2211170,Unrailed 2: Back on Track
 2212330,Your Only Move Is HUSTLE
 2215430,Ghost of Tsushima DIRECTOR'S CUT
 2217000,Rivals of Aether II
+2218400,Greedland
 2218750,Halls of Torment
 2220360,Paper Lily - Chapter 1
 2221490,Tom Clancy’s The Division® 2
+2230110,Fae Farm
+2230980,Caribbean Legend
 2231450,Pizza Tower
 2236070,Peaks of Yore
+2237970,Outpath
+2237980,Outpath: First Journey
+2239140,Grapples Galore
 2239150,Thronefall
 2240530,BABBDI
+2242760,The Escape: Together
+2244130,Ratopia
 2246880,STANDBOX
 2248760,Car For Sale Simulator
 2254890,The Killing Antidote
+2271930,IfSunSets
+2272900,Mirthwood
 2273430,BlazBlue Entropy Effect
 2276930,Chillquarium
+2285150,The Front
+2290000,TerraScape
+2291340,The Baby In Yellow
+2291850,Underground Blossom
+2305840,Cat Quest III
+2307350,Into the Radius 2
 2313250,Travellin Cats in Paris
+2313330,TerraTech Worlds
 2314160,Tactical Assault VR
+2321470,Deep Rock Galactic: Survivor
 2322010,God of War Ragnarök
 2322560,Love Is All Around
 2325290,Sky: Children of the Light
@@ -1445,91 +2161,177 @@ appid,name
 2334730,Death Must Die
 2336720,Greed of Man
 2342950,God Of Weapons
+2343650,Waven
+2348120,Kagura Survivors: Endless Night
+2349820,Hero's Land
+2353250,Astrometica
+2354000,Slackers - Carts of Glory
+2356780,Dungeon Clawler
 2358260,Cricket 24
+2361680,Path of Kung Fu
+2362300,Train Sim World® 4
 2373630,Moonring
+2378620,Anomaly Agent
 2378900,The Coffin of Andy and Leyley
 2379780,Balatro
 2379910,Dystopika
 2380050,Star Trucker
 2381620,Steam Engine Simulator
 2386720,STRAFTAT
+2399160,Soulash 2
+2399420,Le Mans Ultimate
+2400160,Glyphica: Typing Survival
 2400510,Dungeons & Degenerate Gamblers
 2406770,Bodycam
 2408820,Luma Island
 2410170,The Nameless: Slay Dragon
+2410490,Sneak Out
+2418520,Farm Together 2
 2420510,HoloCure - Save the Fans!
 2422870,Bronzebeard's Tavern
 2426960,Summoners War
 2429640,Throne and Liberty
 2437170,SMITE 2
+2440380,Megaloot
 2440510,Forza Motorsport
+2441270,Kill The Crows
 2441700,UNDERDOGS
+2445690,Lost Castle 2
 2453360,Cluckmech Oasis
+2459550,Emberward
 2471100,Unnamed Space Idle
+2475460,SOS OPS!
+2477090,Mosa Lina
+2477340,Expeditions: A MudRunner Game
 2478970,Tomb Raider I-III Remastered Starring Lara Croft
 2479810,Gray Zone Warfare
+2486740,Sledders
+2495980,Arrow a Row
+2497900,DON'T SCREAM
 2497920,A Difficult Game About Climbing
+2499520,Be My Horde
+2501600,DICEOMANCER
+2507640,Pyroworks
+2514960,Refind Self: The Personality Test Game
 2515020,FINAL FANTASY XVI
 2524890,Pixel Gun 3D: PC Edition
 2537590,Microsoft Flight Simulator 2024
 2551020,One-armed robber
+2559270,Gym Simulator 24
 2567870,Chained Together
+2570210,Eden Crafters
 2570630,20 Small Mazes
 2591280,F1® Manager 2024
 2593370,The Hungry Lamb: Traveling in the Late Ming Dynasty
 2600140,"Please, Touch The Artwork 2"
 2608270,Intravenous 2
+2608350,Snezhinka:Sentinel Girls2
+2609610,CONVRGENCE
+2644470,PICO PARK 2
+2644610,Menace from the Deep
+2646460,Soulmask
 2653790,The Exit 8
 2656540,Ballads of Hongye: REBORN
+2658450,LOLLIPOP CHAINSAW RePOP
 2663530,POOLS
 2666510,Rusty's Retirement
 2669320,EA SPORTS FC™ 25
+2669380,BRUTALISTICK VR
+2669410,Metro Awakening
+2670630,Supermarket Simulator
+2674590,Beltmatic
 2677660,Indiana Jones and the Great Circle
 2678990,Minami Lane
 2679460,Metaphor: ReFantazio
+2682580,DUCKSIDE
 2683150,Ale & Tale Tavern
+2687190,100 Christmas Cats
 2688950,Planet Coaster 2
+2693930,Dice & Fold
+2695490,Age of Water
 2695940,PANICORE
+2698780,ContractVille
+2703850,Rooftops & Alleys: The Parkour Game
 2706170,Get To Work
 2707900,NIGHT-RUNNERS™ PROLOGUE
 2707940,FPV Kamikaze Drone
+2708450,Oh Deer
 2709570,Supermarket Together
 2716400,The Rise of the Golden Idol
+2717880,The Rogue Prince of Persia
+2719060,Mirage Feathers
 2719160,Contractors Showdown : ExfilZone
+2719290,Night Raider
+2725560,Idle Fishing
 2726450,Windowkill
 2726490,Hamster Hunter
+2735630,Frostrain
 2739600,Kalpa of Sword
+2749770,Galaxy Burger
 2755330,Chushpan Simulator
+2756770,Tavern Manager Simulator 🍻
+2764370,Starward
 2768430,ATLYSS
 2771670,Psychopomp
 2772750,Age of History 3
+2780980,LOCKDOWN Protocol
+2788630,Nothing Together
 2791440,Brighter Shores
+2793710,Dollmare
 2796340,Illusion Carnival
 2811830,Ocean World: Eden Crafters Prologue
 2818260,Vigor
+2821800,Drill Core
+2824660,Old School Rally
+2826180,Chill Pulse
 2828860,The Forever Winter
+2834910,Rocksmith+
 2835570,Buckshot Roulette
+2849080,Kingdom Rush 5: Alliance TD
 2853730,Skull and Bones
+2873080,The NOexistenceN of you AND me
 2875140,失业了，我获得了亿万游戏财产！
+2878420,Old Market Simulator
+2878600,Harry Potter: Quidditch Champions
 2881650,Content Warning
+2892880,修仙小屋
+2903560,Platform 8
+2904000,The Spell Brigade
 2909110,Nuclear Nightmare
 2915460,OneShot: World Machine Edition
 2916430,Fast Food Simulator
+2919650,Cookard
 2920570,Dale & Dawson Stationery Supplies
 2923300,Banana
+2928520,Recycling Center Simulator
 2930160,Nightmare Kart
 2933080,Crime Boss: Rockay City
 2933130,The Lord of the Rings: Return to Moria™
 2933290,[Nightmare Files] Clap Clap
+2951770,Leap Year
 2961880,Grocery Store Simulator
+2962300,Royal Quest Online
 2965660,PILGRIM
+2967990,Train Sim World® 5
 2971610,HOLE
+2977660,Cats
 2985610,The Big Catch: Tacklebox
+2992240,Banebush
+2994430,Sarah's Adventure: Time Travel
+3035500,Fantasy Map Simulator
+3036080,Shawarma Legend
+3064370,Dark Hours: Prologue
+3070070,TCG Card Shop Simulator
 3097560,Liar's Bar
 3103840,TCG Card Shop Simulator: Prologue
 3107230,Pantheon: Rise of the Fallen
+3114410,Skill Legends Royale
 3121110,Zort
 3146520,WEBFISHING
 3156770,Witchfire
+3191050,BRAZILIAN DRUG DEALER 3: I OPENED A PORTAL TO HELL IN THE FAVELA TRYING TO REVIVE MIT AIA I NEED TO CLOSE IT
+3217240,Soccer Manager 2027
+3263320,Carry The Glass
 3279120,Arisen Force: Life Devotee - Initial Ver.
 3290710,RATSHAKER™
+3339420,your wife

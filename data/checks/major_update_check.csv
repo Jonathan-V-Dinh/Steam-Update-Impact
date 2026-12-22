@@ -5,9 +5,9 @@ round,gid,game,title,rule_said_major,is_major,note,stratum_size,stratum
 1,5556851879153449617,Age of Empires III: Definitive Edition,Age of Empires III: Definitive Edition — Update 20322,True,True,,8140,rules said major
 1,5759616966664770475,Soundpad,Soundpad Update 4.0.0,True,True,,8140,rules said major
 1,6341720536517206518,"Warhammer 40,000: Darktide",Itemization Overview - Dev Blog,True,False,dev blog about a coming update,8140,rules said major
-1,4249665521684602713,Planet Coaster,Planet Coaster 1.4 Anniversary Update,True,False,update 2 weeks away,8140,rules said major
+1,2140760316593749616,Planet Coaster,Planet Coaster 1.4 Anniversary Update,True,False,update 2 weeks away,8140,rules said major
 1,4979322040016278813,Arma Reforger,Ground Support,True,True,,8140,rules said major
-1,517122602976353149,Mordheim: City of the Damned,Release Notes Early Access Content Update 2 Patch 1,True,False,patch 1 for a content update,8140,rules said major
+1,3819571572131137037,Mordheim: City of the Damned,Release Notes Early Access Content Update 2 Patch 1,True,False,patch 1 for a content update,8140,rules said major
 1,4789043687478538695,House Party,"Weekly News: Winter Update, The Next DLC, Game Night with Lety and More!",True,False,weekly news,8140,rules said major
 1,6079346804889261416,死寂（Deathly Stillness）,"[Major update] New map Mist, new gameplay, new BOSS",True,True,,8140,rules said major
 1,4235075565595916747,Roboquest,Roboquest - Update v0.8.3 Deployed,True,False,small 'tweak & balance' update,8140,rules said major
@@ -29,7 +29,7 @@ round,gid,game,title,rule_said_major,is_major,note,stratum_size,stratum
 1,4249665521683039821,Empyrion - Galactic Survival,"Alpha 7.5: Solar Panels, Sell-to-Trader, Modding Support",True,True,,8140,rules said major
 1,5963413728332153169,Dune: Imperium,Dune: Imperium Digital 2.0 Release Notes,True,True,,8140,rules said major
 1,6474562312185429184,Deceit 2,Season 1 - Mid-season Update,True,False,mid-season QoL patch,8140,rules said major
-1,2139632606732264472,The First Tree,"Huge update! Now on Linux, most gamepads supported, and more!",True,True,,8140,rules said major
+1,4249665521686976766,The First Tree,"Huge update! Now on Linux, most gamepads supported, and more!",True,True,,8140,rules said major
 1,243581103969195125,Party Hard,Announcing a major update for Party Hard!,True,True,,8140,rules said major
 1,4224936215402693812,The Long Dark,Dev Diary - December 2021,True,True,,8140,rules said major
 1,4186653626162671705,Roboquest,Roboquest Devblog #5 - About the Autumn Update,True,False,dev blog,8140,rules said major
@@ -37,7 +37,7 @@ round,gid,game,title,rule_said_major,is_major,note,stratum_size,stratum
 1,3142896212087264833,Age of Empires II: Definitive Edition,Age of Empires II: Definitive Edition — Update 37650,True,True,,8140,rules said major
 1,1813674389100471,Way of the Hunter,Update 1.29: Christensen Arms Pack DLC,True,False,small 2-rifle DLC,8140,rules said major
 1,2499943313653613905,Elsword,Character Balance Update: Aisha - Ara,True,False,balance changes,8140,rules said major
-1,341512023080941934,Tabletop Simulator,"Update v6.3 - Darkest Night DLC, Blindfolds, Poker Chip Adding & much more!",True,True,,8140,rules said major
+1,3819571572131195400,Tabletop Simulator,"Update v6.3 - Darkest Night DLC, Blindfolds, Poker Chip Adding & much more!",True,True,,8140,rules said major
 1,1809235871754734,Rivals of Aether II,Patch 1.3.4 Notes & Pirate's Tide Event LIVE,True,False,patch + event,8140,rules said major
 1,4032392655089974732,FOR HONOR™,Year 5 Season 2 Testing Grounds: Improvements Overview,True,False,test server,8140,rules said major
 1,3788045105524216755,Last Oasis,Community Update #2,True,False,community update,8140,rules said major
@@ -50,7 +50,7 @@ round,gid,game,title,rule_said_major,is_major,note,stratum_size,stratum
 1,1790214123206785,Gray Zone Warfare,Patch 0.2.2.0 Now Live - Changelog,True,False,routine patch,8140,rules said major
 1,5749481331454089737,GrandChase,[Maintenance] (Completed) Scheduled Maintenance Announcement,True,False,maintenance notice,8140,rules said major
 1,4570566565010734997,TaleSpire,Early Access Patch 02,False,False,,109312,rules said not major
-1,75840229401529084,Crossout Remastered,Crossout 0.3.18,False,False,,109312,rules said not major
+1,4249665521683177397,Crossout Remastered,Crossout 0.3.18,False,False,,109312,rules said not major
 1,2411028931136301598,Steel Division 2,Steel Division 2 Beta Update: Celebrating Operation Overlord 75th Anniversary,False,False,,109312,rules said not major
 1,5127964289178426040,Impostor Factory,RICEBOT added as reward for To the Moon: Bestest Memories! + Beachsode Update,False,False,,109312,rules said not major
 1,2609208878399598196,ATOM RPG: Post-apocalyptic indie game,1.112,False,False,,109312,rules said not major
@@ -59,7 +59,7 @@ round,gid,game,title,rule_said_major,is_major,note,stratum_size,stratum
 1,341512023094170965,Dungeon Defenders II,Patch 9.5,False,False,,109312,rules said not major
 1,4249665521684049661,Project Highrise,Version 1.3.0 is live!,False,True,"Version 1.3.0: rooftop restaurants, unlimited mode",109312,rules said not major
 1,1793384379490847,Nine Sols,[6594b9f] Patch Notes,False,False,,109312,rules said not major
-1,255955672053873094,The Four Kings Casino and Slots,Update 1.068,False,False,,109312,rules said not major
+1,3819571572130865485,The Four Kings Casino and Slots,Update 1.068,False,False,,109312,rules said not major
 1,5418383147734923429,ENDER LILIES: Quietus of the Knights,1.1.2 Patch notes,False,False,,109312,rules said not major
 1,3444639924497839073,Chernobylite Complete Edition,Chernobylite Rev 28968 Hotfix,False,False,,109312,rules said not major
 1,2394106369057678320,Battle for Wesnoth,Version 1.14.2 is out,False,False,,109312,rules said not major
@@ -82,7 +82,7 @@ round,gid,game,title,rule_said_major,is_major,note,stratum_size,stratum
 1,1823825466493436,Dragon Nest,"[Completed] February 4th, 2026 Update Patch",False,False,,109312,rules said not major
 1,4258723269508394581,Dungeon Defenders II,March 24th Patch Notes,False,False,,109312,rules said not major
 1,4103335143123636701,SCP: Containment Breach Multiplayer,v1.1.1 - Major patch,False,False,,109312,rules said not major
-1,2078825132646364903,Golf With Your Friends,Update 1.101.0 | Hats and Offline Singleplayer,False,False,,109312,rules said not major
+1,4249665521684105022,Golf With Your Friends,Update 1.101.0 | Hats and Offline Singleplayer,False,False,,109312,rules said not major
 1,4249665521684147987,Lost Castle / 失落城堡,Patch v1.31 live now,False,False,,109312,rules said not major
 1,7585814657461316884,Mabinogi,Arcana: Dark Arts Update - Patch Notes - December 14th,False,True,Arcana: Dark Arts content update,109312,rules said not major
 1,4249665521687149130,Black Desert,Patch Notes - 7th March 2018,False,False,,109312,rules said not major
@@ -90,9 +90,9 @@ round,gid,game,title,rule_said_major,is_major,note,stratum_size,stratum
 1,3819571572130486728,MARVEL Puzzle Quest,"R81 Has Arrived! (Aug. 10, 2015)",False,False,,109312,rules said not major
 1,4048146376705791765,Library Of Ruina,Notice Regarding the Update Schedule,False,False,,109312,rules said not major
 1,6148070194801602519,Creeper World 4,Creeper World IXE Status Update,False,False,,109312,rules said not major
-1,2094592080064029312,Brick Rigs,Colors Update,False,False,,109312,rules said not major
+1,4249665521686945965,Brick Rigs,Colors Update,False,False,,109312,rules said not major
 1,3819571572127277781,Train Simulator Classic,"North London Line, Class 378 & Class 59/2 Updates Released",False,False,,109312,rules said not major
-1,371904442470143929,Distance,Survive the Editor Winners Announced! 3967 Changelog,False,False,,109312,rules said not major
+1,3819571572130477660,Distance,Survive the Editor Winners Announced! 3967 Changelog,False,False,,109312,rules said not major
 1,4204657340179120179,Conqueror's Blade,"Competing for the King of the Season"" (Delay)",False,False,,109312,rules said not major
 1,4937651144691355831,Cepheus Protocol,Patch - 1.1.14 [Experimental only],False,False,,109312,rules said not major
 1,3763229740649183467,ΔV: Rings of Saturn,0.62.1 - The Paint Job,False,False,,109312,rules said not major
@@ -107,10 +107,10 @@ round,gid,game,title,rule_said_major,is_major,note,stratum_size,stratum
 2,5688680204374479276,Legion TD 2 - Multiplayer Tower Defense,v11.02 Major Update,True,True,,5404,rules said major
 2,2504491307421815809,Empyrion - Galactic Survival,"Alpha EXP 10.6: CPU, Flight model, HV>SV docking",True,False,experimental branch,5404,rules said major
 2,378661646687053265,Empyrion - Galactic Survival,Who wants to offer Dedicated Servers for Empyrion’s Pre-Alpha 4.0 release?,True,False,asking for server hosts,5404,rules said major
-2,75838332275419981,Infestation: The New Z,Patch Notes - 2017/03/16,True,True,,5404,rules said major
+2,4249665521686993553,Infestation: The New Z,Patch Notes - 2017/03/16,True,True,,5404,rules said major
 2,5124584051988445456,Company of Heroes 3,Emerald Bear 1.2.0 - Patch Notes 2/2,True,True,,5404,rules said major
 2,5969041959978883917,Albion Online,Changelog: Paths to Glory Update,True,True,,5404,rules said major
-2,3819571572130495623,Starpoint Gemini 2,Big update and price increase coming on November 19,True,False,update a week away,5404,rules said major
+2,1027114127633543678,Starpoint Gemini 2,Big update and price increase coming on November 19,True,False,update a week away,5404,rules said major
 2,3819571572130126963,Vindictus,Rise: Revolution Update,True,True,,5404,rules said major
 2,1792116353200950,Picayune Dreams,Picayune Dreams: Contamination,True,True,,5404,rules said major
 2,1784506359206530,Vigor,Vigor - Bloodline Update 21.0,True,True,,5404,rules said major
@@ -130,13 +130,13 @@ round,gid,game,title,rule_said_major,is_major,note,stratum_size,stratum
 2,5766372999940387655,Stormworks: Build and Rescue,One Week to Commercial Fishing Major Update!,True,False,update a week away,5404,rules said major
 2,2394104285100030205,The Four Kings Casino and Slots,Our Biggest Update Ever - All New Lobby!,True,True,,5404,rules said major
 2,5742731639347892982,Realm of the Mad God Exalt,Update: 4.2.3.0.0 - Season 15,True,True,,5404,rules said major
-2,4249665521680722667,FOR HONOR™,Patch Notes – For Honor – V1.07,True,False,balance patch,5404,rules said major
+2,2423345440408914314,FOR HONOR™,Patch Notes – For Honor – V1.07,True,False,balance patch,5404,rules said major
 2,3715990047705389502,MINDNIGHT,"New Content Update - 2.9.0 - Improved Proposals, Chat Readability and more",True,True,,5404,rules said major
 2,5133583099810783011,We Who Are About To Die,CONTENT UPDATE - v0.17 is OUT!,True,False,stability update,5404,rules said major
 2,3819571572131190324,Tabletop Simulator,"Update v8.4 Tiny Epic Western DLC, UI Overhaul, In-Game Screenshots & More!",True,True,,5404,rules said major
 2,6079346804889741519,Ember Knights,Ember Knights 1.0 - AVAILABLE NOW!,True,True,,5404,rules said major
 2,4828375451932942655,Warhammer: Vermintide 2,Patch 3.1 - Balance Update,True,False,balance update,5404,rules said major
-2,75840229377045895,Zombie Panic! Source,"v3.0 Info, Release Window, & Now Accepting Team Applications!",True,False,release window info,5404,rules said major
+2,3819571572127246371,Zombie Panic! Source,"v3.0 Info, Release Window, & Now Accepting Team Applications!",True,False,release window info,5404,rules said major
 2,6474562312196388770,Project Warlock,Project Warlock II: Reworked Chapter 1 Playtest is Now Live!,True,False,playtest of the sequel,5404,rules said major
 2,1847286114032125,Norland,"Patches 57–59 (MAIN): Optimization, Intrigues, and Dark Politics",True,True,,5404,rules said major
 2,4714731755430956497,Age of Empires IV: Anniversary Edition,Age of Empires IV - Anniversary Update is Live,True,True,,5404,rules said major
@@ -149,14 +149,14 @@ round,gid,game,title,rule_said_major,is_major,note,stratum_size,stratum
 2,4022264629331184948,Rolling Line,Major Optimizations! v4.0,True,True,,5404,rules said major
 2,1814309641441414,House Flipper,📢 House Flipper 2 - Scooby-Doo DLC - OUT NOW! 🦴,True,False,"DLC for House Flipper 2, another game",5404,rules said major
 2,2411028931140578704,Squad,Alpha 14 Released,True,True,,5404,rules said major
-2,920165049539803967,POSTAL 2,POSTAL 2 1413 Hotfix 2b released,False,False,,112048,rules said not major
+2,3819571572130273062,POSTAL 2,POSTAL 2 1413 Hotfix 2b released,False,False,,112048,rules said not major
 2,4789043687484897084,Call to Arms - Gates of Hell: Ostfront,Update 30: V 1.026.1,False,False,,112048,rules said not major
 2,5000716037472116288,Wolcen: Lords of Mayhem,Monthly Development Update - December 2022,False,False,,112048,rules said not major
-2,2149769425928174531,Nioh: Complete Edition,Update Information 1.21.03 (11/30/2017)　※Patch 1.21.03 has been released.,False,False,,112048,rules said not major
-2,405677533508395968,Galactic Civilizations III,Galactic Civilizations III v1.3 update released,False,True,v1.3: planetary governors and new features,112048,rules said not major
+2,4249665521684557798,Nioh: Complete Edition,Update Information 1.21.03 (11/30/2017)　※Patch 1.21.03 has been released.,False,False,,112048,rules said not major
+2,3819571572130277216,Galactic Civilizations III,Galactic Civilizations III v1.3 update released,False,True,v1.3: planetary governors and new features,112048,rules said not major
 2,4186652357024433934,Encased: A Sci-Fi Post-Apocalyptic RPG,ENCASED — Patch 2: a number of bugfixes and the Horrors of the Dome,False,False,,112048,rules said not major
 2,4249665521681198728,Vagante,Version 26b Hotfix,False,False,,112048,rules said not major
-2,295355202051212564,Death Road to Canada,3/06 Changes,False,False,,112048,rules said not major
+2,3819571572130763006,Death Road to Canada,3/06 Changes,False,False,,112048,rules said not major
 2,4038025325467618538,MapleStory,"[Complete] Scheduled Minor Patch - July 29, 2021",False,False,,112048,rules said not major
 2,5582843074941980721,Tiny Rogues,0.2.3 Patch Notes,False,False,,112048,rules said not major
 2,6212244583193136732,Nuclear Nightmare,Nuclear Nightmare V1.0.5,False,False,,112048,rules said not major
@@ -164,12 +164,12 @@ round,gid,game,title,rule_said_major,is_major,note,stratum_size,stratum
 2,4980448574123336739,Way of the Hunter,(Fix) Dev branch update 1.20 (build 88370),False,False,,112048,rules said not major
 2,5000716037494456818,Dwarf Fortress,"Patch notes v50.05 (Jan 5, 2023)",False,False,,112048,rules said not major
 2,5395937983664222016,Limbus Company,2023.12.7 (KST) New Identity Target Extraction,False,False,,112048,rules said not major
-2,2442505391486948725,Door Kickers,"Coop ""fixing stuff"" updates",False,False,,112048,rules said not major
+2,3819571572130605439,Door Kickers,"Coop ""fixing stuff"" updates",False,False,,112048,rules said not major
 2,5125698536873055084,Melatonin,Bug fixes (Windows + Mac),False,False,,112048,rules said not major
-2,75839596806373731,Battlerite,Patch 0.11.2.0,False,False,,112048,rules said not major
+2,4249665521686640940,Battlerite,Patch 0.11.2.0,False,False,,112048,rules said not major
 2,1790214123068983,Sword With Sauce,Sword With Sauce 3.4.0,False,False,,112048,rules said not major
 2,1850460852989900,Bodycam,Bodycam PATCH NOTES · V0.9.2,False,False,,112048,rules said not major
-2,517127039058406609,Savage Lands,"Early Access Update #5: Version 0.4.0, Build 17082",False,False,,112048,rules said not major
+2,4249665521680752542,Savage Lands,"Early Access Update #5: Version 0.4.0, Build 17082",False,False,,112048,rules said not major
 2,4607764924147541802,KovaaK's,KovaaK's Release 3.1.4,False,False,,112048,rules said not major
 2,6242640076597894921,Dark and Darker,Early Access Season #4,False,True,'Season #4' with a reworked map,112048,rules said not major
 2,4937651144703173493,Vindictus,[UPDATE] Space Time Distortion: Usurper's Fortress,False,False,,112048,rules said not major
@@ -187,15 +187,15 @@ round,gid,game,title,rule_said_major,is_major,note,stratum_size,stratum
 2,5842939267330590911,Mortal Online 2,Patch Notes 2.0.6.20,False,False,,112048,rules said not major
 2,1801617199339454,POOLS,Update notes (4th June 2025),False,False,,112048,rules said not major
 2,4979322040019125733,Marvel's Midnight Suns,Marvel's Midnight Suns Out Now!,False,False,,112048,rules said not major
-2,3819571572130292634,Insurgency,"Patch September 30, 2015",False,False,,112048,rules said not major
-2,75841595749104095,Ultimate Epic Battle Simulator,Hot Fix (Crash bug & Load progress),False,False,,112048,rules said not major
+2,371902438121513780,Insurgency,"Patch September 30, 2015",False,False,,112048,rules said not major
+2,4249665521687424822,Ultimate Epic Battle Simulator,Hot Fix (Crash bug & Load progress),False,False,,112048,rules said not major
 2,5151601211226875894,Ages of Conflict: World War Simulator,v2.2.3,False,False,,112048,rules said not major
 2,4714731755412535859,PickCrafter,Spooky Event is now LIVE!,False,False,,112048,rules said not major
 2,1800357164539069,Sengoku Dynasty,Sengoku Dynasty – Test your Bushido,False,False,,112048,rules said not major
 2,2400895196203485592,Star Conflict,Star Conflict 1.6.2c Children's Day,False,False,,112048,rules said not major
 2,3819571572130744803,OMSI 2: Steam Edition,Update - OMSI 2 Add-on Busbetrieb-Simulator - V1.3.0,False,False,,112048,rules said not major
 2,3819571572130513886,Planet Explorers,Beta 0.9 Released,False,False,,112048,rules said not major
-2,378660375676637141,Interstellar Marines,Update 23: Coop in Hell Week,False,False,,112048,rules said not major
+2,3819571572130492201,Interstellar Marines,Update 23: Coop in Hell Week,False,False,,112048,rules said not major
 2,4249665521681214144,ShellShock Live,v0.9.8.9 Released!,False,False,,112048,rules said not major
 2,4474904295747984761,Overcooked! 2,Overcooked! 2 - Analytics Update,False,False,,112048,rules said not major
 2,2454914931416617930,Avorion,Combat Update II now live!,False,True,'Combat Update II now live!',112048,rules said not major
@@ -209,7 +209,7 @@ round,gid,game,title,rule_said_major,is_major,note,stratum_size,stratum
 3,4249665521681237120,Rise to Ruins,InDev 25 - The Hydration Update - Released!,False,True,"'InDev 25: The Hydration Update', a content patch",20931,"not major, content"
 3,4249665521686999425,Art of War: Red Tides,"Update: Bug fixes, Balance Adjustment and Optimization",False,False,,20931,"not major, content"
 3,2408777766637153987,Hell Let Loose,Patch #1 Notes,False,False,,20931,"not major, content"
-3,75839596805555724,Assetto Corsa,Assetto Corsa v1.13 update available!,False,True,"v1.13: free cars, VR support, new multiplayer features",20931,"not major, content"
+3,3819571572130571052,Assetto Corsa,Assetto Corsa v1.13 update available!,False,True,"v1.13: free cars, VR support, new multiplayer features",20931,"not major, content"
 3,4249665521682820760,Elite Dangerous,Beta: 1.6 and The Engineers (2.1) incoming,False,False,,20931,"not major, content"
 3,1833334318567915,The First Descendant,(Updated) The First Descendant Update 1.3.28,False,False,,20931,"not major, content"
 3,2578812118947190229,Them's Fightin' Herds,Soundtrack Quality of Life Update,False,False,,20931,"not major, content"
@@ -232,7 +232,7 @@ round,gid,game,title,rule_said_major,is_major,note,stratum_size,stratum
 3,2412160539854110206,"Warhammer 40,000: Inquisitor - Martyr",Update for Inquisitor - v2.1.1 - August 8,False,False,,20931,"not major, content"
 3,5229301621588874985,Dungeons & Degenerate Gamblers,Now live: v0.16 of the demo!,False,False,,20931,"not major, content"
 3,4249665521681196952,Vagante,Version 34 Released,False,False,,20931,"not major, content"
-3,499118981892308362,Elite Dangerous,Elite: Dangerous update 1.3.02 [10 June 2015],False,False,,20931,"not major, content"
+3,4249665521682823091,Elite Dangerous,Elite: Dangerous update 1.3.02 [10 June 2015],False,False,,20931,"not major, content"
 3,3819571572130110498,Chivalry: Medieval Warfare,Chivalry: Medieval Warfare - Patch 36,False,False,,20931,"not major, content"
 3,4259848535843071238,Zombie Panic! Source,v3.2.3a Hotfix Released,False,False,,20931,"not major, content"
 3,5741605105622658201,UBOAT,Beta testing begins,False,False,,20931,"not major, content"
@@ -240,28 +240,28 @@ round,gid,game,title,rule_said_major,is_major,note,stratum_size,stratum
 3,5302486388017558783,The Isle,Patch 0.12.51.02 Now Released!,False,True,'Gateway' update deployed,20931,"not major, content"
 3,6212245217911957650,Midnight Ghost Hunt,"UPDATE 1.3: 5 NEW COSMETICS, MAJOR BALANCE CHANGES, HALLOWEEN PROPS AND MORE!",False,False,,20931,"not major, content"
 3,1814309641459622,ICARUS,Icarus Week 203 Update | Workshop 5.56mm CHAC Ammo,False,False,,20931,"not major, content"
-3,251457560641343526,Hurtworld,Patch 0.3.6.4 Is Now Live!,False,False,,20931,"not major, content"
+3,4249665521683223134,Hurtworld,Patch 0.3.6.4 Is Now Live!,False,False,,20931,"not major, content"
 3,4703417046218434047,Duck Game,February 16 Patch,False,False,,20931,"not major, content"
 3,3822871998314976610,Eco,New vehicles are now available in 7.4 release!,False,True,7.4 release with the first vehicles,20931,"not major, content"
 3,5759616966682753832,Europa Universalis IV,Developer Diary - 1.37 'Inca' Changelog,False,False,,20931,"not major, content"
-3,3819571572130576665,Assetto Corsa,Early Access 0.2 Update,False,True,Early Access 0.2: new cars and tracks,20931,"not major, content"
+3,1028241116375312926,Assetto Corsa,Early Access 0.2 Update,False,True,Early Access 0.2: new cars and tracks,20931,"not major, content"
 3,4103335143106223234,Tainted Grail: Conquest,"Patch 1.2 — Chinese, Russian, Spanish + New Content + Soundtrack now available!",False,True,'HUGE patch': 3 languages and new content,20931,"not major, content"
-3,3819571572129991779,RaceRoom Racing Experience,R3E Open Beta 2.3 has been updated,False,False,,20931,"not major, content"
+3,1010228711606631708,RaceRoom Racing Experience,R3E Open Beta 2.3 has been updated,False,False,,20931,"not major, content"
 3,5129083846341498178,ICARUS,Icarus Week Seventy Nine Update | Galileo fixes and our next named update,False,False,,20931,"not major, content"
 3,5842939267309704968,Dying Light 2 Stay Human: Reloaded Edition,Update 1.17 - Tower Raid Open Beta,False,True,Update 1.17: new Tower Raid mode,20931,"not major, content"
-3,272839101166199252,Golf With Your Friends,Update 0.0.80 Small but Eggcellent,False,False,,90328,"not major, bug fix or balance"
+3,4249665521684110367,Golf With Your Friends,Update 0.0.80 Small but Eggcellent,False,False,,90328,"not major, bug fix or balance"
 3,2597949245051379039,Cultist Simulator,JAN #2: BRITOMART UPDATE,False,False,,90328,"not major, bug fix or balance"
 3,1807332909706779,Axiom Verge,1.59.0.0,False,False,,90328,"not major, bug fix or balance"
 3,3819571572130488954,Kenshi,Update 0.70.4 Experimental Version,False,False,,90328,"not major, bug fix or balance"
 3,1816849002023070,Dungeon Fighter Online,Notice Regarding Matching Mode,False,False,,90328,"not major, bug fix or balance"
-3,3819571572130522697,Europa Universalis IV,Development Diary - 21st of April 2016: Meet the Team + 1.17,False,False,,90328,"not major, bug fix or balance"
+3,255953140171626667,Europa Universalis IV,Development Diary - 21st of April 2016: Meet the Team + 1.17,False,False,,90328,"not major, bug fix or balance"
 3,3819571572131223621,Pit People®,Pit People Update 6a: Full Release Hotfix,False,False,,90328,"not major, bug fix or balance"
 3,4828375451920608319,There Is No Game: Wrong Dimension,Patch Notes - 14th August,False,False,,90328,"not major, bug fix or balance"
 3,2413284533096685800,Aimlabs,Patch Notes: Early Access Build 0.26 EB,False,False,,90328,"not major, bug fix or balance"
 3,6560117310264256826,Peaks of Yore,1.3.7 Hardcore Achievements,False,False,,90328,"not major, bug fix or balance"
 3,243582826903781931,Pillars of Eternity,Patch Beta 3.0.4 Is Live; Plus a Competition!,False,False,,90328,"not major, bug fix or balance"
 3,1824459501607068,Ostriv,Alpha 5 patch 9 hotfix 45,False,False,,90328,"not major, bug fix or balance"
-3,4249665521681223779,Shroud of the Avatar: Forsaken Virtues,Avatar’s Update #267: Vendor Variations and Improvements,False,False,,90328,"not major, bug fix or balance"
+3,3263292131056829261,Shroud of the Avatar: Forsaken Virtues,Avatar’s Update #267: Vendor Variations and Improvements,False,False,,90328,"not major, bug fix or balance"
 3,3819571572129981498,Starbound,Starbound 1.2.2 Changelog,False,False,,90328,"not major, bug fix or balance"
 3,2530366080592946496,MapleStory,v.203 - Arcade Adventures Patch Notes,False,True,v.203 'Arcade Adventures' content patch,90328,"not major, bug fix or balance"
 3,1811772772509779,Backrooms: Escape Together,BET 0.12.6,False,False,,90328,"not major, bug fix or balance"
@@ -281,21 +281,21 @@ round,gid,game,title,rule_said_major,is_major,note,stratum_size,stratum
 3,1783238125343640,Drug Dealer Simulator,Minor update is live,False,False,,90328,"not major, bug fix or balance"
 3,4539082035573200927,Democracy 4,"Balance changes, Updated abortion policy slider for US, plus some Brexit changes",False,False,,90328,"not major, bug fix or balance"
 3,2442505391472933007,Move or Die,Announcing the Green & Gold Update!,False,False,,90328,"not major, bug fix or balance"
-3,4249665521686950205,Black Squad,UPDATE PLAN – STEAM COMMUNITY MARKET,False,False,,90328,"not major, bug fix or balance"
+3,2394101748801359362,Black Squad,UPDATE PLAN – STEAM COMMUNITY MARKET,False,False,,90328,"not major, bug fix or balance"
 3,2415540140456365547,Train Simulator Classic,LMS Stanier Class 8F - Out Now!,False,False,,90328,"not major, bug fix or balance"
 3,6146943657173903575,Slay the Princess — The Pristine Cut,October 31 Notes. EDITED FOR FIX – PLEASE READ IF HAVING ISSUES,False,False,,90328,"not major, bug fix or balance"
 3,5320438099051407140,Eco,Update 9.4.4 - Happy Holidays!,False,False,,90328,"not major, bug fix or balance"
 3,3819571572130492907,Interstellar Marines,Hell Week: Hotfix 3,False,False,,90328,"not major, bug fix or balance"
-3,3111284858377513523,100% Orange Juice,Version 1.21 Brings New Cards and Halloween!,False,False,,90328,"not major, bug fix or balance"
+3,3819571572131164075,100% Orange Juice,Version 1.21 Brings New Cards and Halloween!,False,False,,90328,"not major, bug fix or balance"
 3,5510784213116870009,STAR WARS™: The Old Republic™,Game Update 7.4b Patch Notes,False,False,,90328,"not major, bug fix or balance"
 3,1783238125281421,Drova - Forsaken Kin,Hotfix 1.0.6.1 is live now,False,False,,90328,"not major, bug fix or balance"
-3,341513287003152085,Stonehearth,Steam Latest Updated to develop 2807,False,False,,90328,"not major, bug fix or balance"
+3,3819571572130782845,Stonehearth,Steam Latest Updated to develop 2807,False,False,,90328,"not major, bug fix or balance"
 3,2145261379802614671,Day of Infamy,Free Weekend Starts Thursday! Brittany Update Released!,False,True,'Brittany Update Released!' with new maps,90328,"not major, bug fix or balance"
 3,2508976515647113579,Car Mechanic Simulator 2018,[160beta] 1.6.0 OPEN BETA (PC version only!),False,False,,90328,"not major, bug fix or balance"
 3,5766372999962044025,Ghosts of Tabor,Hotfix Version 0.7.1.5104.25664,False,False,,90328,"not major, bug fix or balance"
 3,6242640076604487001,Intravenous 2,Version 1.1 BETA 3,False,False,,90328,"not major, bug fix or balance"
 3,295355202042551897,World of Guns: Gun Disassembly,WoG update,False,False,,90328,"not major, bug fix or balance"
-3,257086017101498981,Salt and Sanctuary,Patch Notes for 1.0.0.5,False,False,,90328,"not major, bug fix or balance"
+3,3819571572131165168,Salt and Sanctuary,Patch Notes for 1.0.0.5,False,False,,90328,"not major, bug fix or balance"
 3,6539831443778294801,Wall World,Update 1.0.5,False,False,,90328,"not major, bug fix or balance"
 3,1800991756476440,Travellers Rest,Patch 0.7.1.7,False,False,,90328,"not major, bug fix or balance"
-3,518257376273828760,Death Road to Canada,5/23/2015 Alpha Build,False,False,,90328,"not major, bug fix or balance"
+3,3819571572130767021,Death Road to Canada,5/23/2015 Alpha Build,False,False,,90328,"not major, bug fix or balance"

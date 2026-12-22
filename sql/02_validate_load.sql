@@ -6,7 +6,7 @@ SELECT 'games' AS table_name, COUNT(*) AS row_count FROM steam.games
 UNION ALL SELECT 'announcements', COUNT(*) FROM steam.announcements
 UNION ALL SELECT 'announcement_text', COUNT(*) FROM steam.announcement_text
 UNION ALL SELECT 'monthly_reviews', COUNT(*) FROM steam.monthly_reviews;
--- games 2,336 / announcements 350,433 / announcement_text 350,433 / monthly_reviews 201,405
+-- games 2,336 / announcements 303,306 / announcement_text 303,306 / monthly_reviews 201,405
 
 -- Every game should have review months and announcements
 SELECT
@@ -74,8 +74,8 @@ SELECT
     COUNT(*) FILTER (WHERE is_update AND mentions_major) AS big_words_in_first_1000_chars,
     COUNT(*) FILTER (WHERE is_update AND mentions_discount) AS updates_mentioning_discount
 FROM steam.announcements;
--- 350,433 announcements, 167,725 flagged as updates: 92,474 without Steam's patch notes tag,
--- 26,922 with big words near the top, 5,242 mentioning a discount
+-- 303,306 announcements, 145,018 flagged as updates: 69,768 without Steam's patch notes tag,
+-- 23,606 with big words near the top, 4,672 mentioning a discount
 
 -- Updates and events from src/classify_updates.py should all match an announcement
 SELECT
@@ -85,7 +85,7 @@ SELECT
     (SELECT COUNT(*) FROM steam.major_update_events WHERE usable) AS usable_events,
     (SELECT COUNT(*) FROM steam.updates AS u JOIN steam.announcements AS a USING (gid)
      WHERE NOT a.is_update) AS updates_not_flagged_as_update;
--- 166,743 updates, 7,259 major, 5,988 events, 1,541 usable, 0 not flagged as an update.
+-- 144,036 updates, 6,688 major, 5,971 events, 1,533 usable, 0 not flagged as an update.
 -- The other 982 flagged updates were posted in Dec 2026, after the review panel ends
 
 -- Announcement dates should fall in a sensible range

@@ -169,7 +169,15 @@ def main():
         if i % 100 == 0:
             print(f"  {i:,}/{len(games):,} games, {len(rows):,} posts")
 
-    posts = pd.DataFrame(rows).drop_duplicates("gid").sort_values(["appid", "date"])
+    posts = pd.DataFrame(rows).drop_duplicates("gid")
+    # Some games have every post twice under two different ids (same second, same title), so
+    # those copies go too. Otherwise an update counts as its own nearby sale post. Usually one copy
+    # is Steam's migrated one carrying the patch notes tag and the other has no tags, so the copy
+    # with the most information is the one kept
+    before = len(posts)
+    posts = (posts.sort_values(["tagged_patchnotes", "is_update", "n_words", "gid"], ascending=[False, False, False, True])
+             .drop_duplicates(["appid", "date", "title"]).sort_values(["appid", "date"]))
+    print(f"Dropped {before - len(posts):,} repeated posts (same game, time and title, different id)")
     OUT.mkdir(parents=True, exist_ok=True)
     # Full text goes in its own compressed file so the main table stays easy to open
     posts.drop(columns="text").to_csv(OUT / "announcements.csv", index=False)

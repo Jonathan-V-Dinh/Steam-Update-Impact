@@ -12,7 +12,7 @@ DROP TABLE IF EXISTS steam.announcement_text;
 DROP TABLE IF EXISTS steam.announcements;
 DROP TABLE IF EXISTS steam.games;
 
--- One row per study game (1,534 games with 2,000-200,000 all-language reviews)
+-- One row per study game (2,336 games with 2,000-200,000 all-language reviews)
 CREATE TABLE steam.games (
     appid               INTEGER PRIMARY KEY,
     name                TEXT NOT NULL,

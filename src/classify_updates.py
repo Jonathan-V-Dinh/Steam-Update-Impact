@@ -36,8 +36,8 @@ DATA = ROOT / "data" / "processed"
 MAJOR_TITLE = re.compile(
     r"major update|content update|big(?:gest)? update|huge update|massive update|free update|"
     r"\bnew season|\bseason \d|\bchapter \d|\bact \d|"  # \b so "Artifact 1.1" is not "act 1"
-    r"(?<![\d.])1\.0(?![\d.])|full release|out of early access|leaves? early access|"
-    r"anniversary update|overhaul",
+    r"(?<![\d.])1\.0(?:\.0)*(?![\d.])|(?<![\d.])1\.00(?![\d.])|full release|out of early access|"
+    r"leav(?:es?|ing) early access|anniversary update|overhaul",
     flags=re.I,
 )
 # A DLC or expansion title only counts when it's the release itself, not a later patch for it
@@ -77,8 +77,10 @@ TEST_TITLE = re.compile(
     flags=re.I,
 )
 FREE_TITLE = re.compile(r"\bfree\b", flags=re.I)
+# 1.0, 1.0.0 and 1.00 but not 1.0.1 or 11.0
 LAUNCH_TITLE = re.compile(
-    r"(?<![\d.])1\.0(?![\d.])|full release|out of early access|leaves? early access", flags=re.I)
+    r"(?<![\d.])1\.0(?:\.0)*(?![\d.])|(?<![\d.])1\.00(?![\d.])|full (?:release|version)|"
+    r"out of early access|leav(?:es?|ing) early access", flags=re.I)
 CONTENT_TITLE = re.compile(
     r"\bnew (?:maps?|levels?|characters?|heroes|hero|weapons?|modes?|areas?|zones?|quests?|missions?|"
     r"factions?|class(?:es)?|units?|ships?|vehicles?|cars?|tracks?|bosses|boss|enemies|enemy|items?|"
@@ -179,6 +181,11 @@ def build_events(updates, posts, reviews, games):
     # before it happened during Early Access
     store_release = pd.to_datetime(games.set_index("appid")["release_date"]).dt.to_period("M")
     events["before_store_release"] = events["month"] < events["appid"].map(store_release)
+    # A major update in the store release month of a game that already had reviews is the game
+    # leaving Early Access, even when the title doesn't say 1.0 ("Blood West Full Version is here!")
+    leaves_ea = (events["month"] == events["appid"].map(store_release)) & \
+                (events["first_month"] < events["appid"].map(store_release))
+    events["is_launch"] = events["is_launch"] | leaves_ea
 
     # A separate sale or discount post within 14 days of the update (risk R2). The update
     # post itself is left out here; its own sale mention is post_mentions_sale.
