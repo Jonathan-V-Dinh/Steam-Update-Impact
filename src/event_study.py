@@ -706,7 +706,7 @@ def baseline_choices(paths, clusters):
 
 def correction_interval(effect, se, k, n, sims=100_000, seed=SEED):
     """Effect of a real major update (effect / share really major), with a 95% interval that
-    carries both the effect's own uncertainty and the hand check's (Jeffreys prior on the share)."""
+    carries both the effect's own uncertainty and the label check's (Jeffreys prior on the share)."""
     rng = np.random.default_rng(seed)
     draws = rng.normal(effect, se, sims) / rng.beta(k + 0.5, n - k + 0.5, sims)
     return percent(effect / (k / n)), percent(np.percentile(draws, 2.5)), percent(np.percentile(draws, 97.5))

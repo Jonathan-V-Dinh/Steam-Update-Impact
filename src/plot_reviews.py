@@ -97,7 +97,7 @@ def example_timeline(panel, events):
     handles = [Line2D([], [], marker="o", linestyle="", markersize=7, color=ORANGE, markeredgecolor="white",
                       label="Major update found by the rules"),
                Line2D([], [], marker="o", linestyle="", markersize=7, color="white", markeredgecolor=TEXT_2,
-                      markeredgewidth=1.5, label="Big update the rules miss (found by hand)")]
+                      markeredgewidth=1.5, label="Big update the rules miss")]
     ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.42, 1.0), frameon=False, fontsize=8.5,
               borderaxespad=0)  # the empty space above 2023 to 2024
     ax.tick_params(axis="both", length=0)

@@ -79,7 +79,7 @@ CREATE TABLE steam.monthly_reviews (
 );
 
 -- One row per update post, with its type from src/classify_updates.py.
--- is_major is the definition the event study uses (checked by hand in notebook 02).
+-- is_major is the definition the event study uses (checked in notebook 02).
 CREATE TABLE steam.updates (
     gid                 TEXT PRIMARY KEY REFERENCES steam.announcements (gid),
     appid               INTEGER NOT NULL REFERENCES steam.games (appid),
