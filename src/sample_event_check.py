@@ -1,4 +1,6 @@
-"""Draw the hand check sample: 50 of the updates in the main event study test, with a fixed seed."""
+"""Draw the label check sample: 50 of the updates in the main event study test, with a fixed seed.
+The saved check was drawn from the plan's first sample (games picked by today's review count),
+before the sample fix and the wider 1.0 rule, so a fresh draw today won't give the same 50."""
 import sys
 from pathlib import Path
 
@@ -20,7 +22,7 @@ def main():
     reviews = pd.read_csv(DATA / "monthly_reviews.csv")
     updates = pd.read_csv(DATA / "updates.csv", dtype={"gid": str}, parse_dates=["date"])
     events = pd.read_csv(DATA / "major_update_events.csv", dtype={"gid": str})
-    main_events = build_event_sets(Panel(reviews, games, updates), events, updates, games)["main"]
+    main_events = build_event_sets(Panel(reviews, games, updates, corrected=False), events, updates, games)["main"]
     sample = main_events.sample(SAMPLE_SIZE, random_state=SEED)
 
     # every post the rules called major in that month, since the month is what gets tested

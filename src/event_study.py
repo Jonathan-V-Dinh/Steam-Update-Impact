@@ -1,4 +1,5 @@
 """Stacked event study: do major free updates bring a Steam game more new reviews? Follows ANALYSIS_PLAN.md."""
+import math
 import sys
 from pathlib import Path
 from statistics import NormalDist
@@ -22,6 +23,10 @@ BIG_FIX_WORDS = 1_500            # big bug fix / balance update: 1,500+ words
 BIG_FIX_MULTIPLE = 4             # and 4x the game's usual update post
 SMD_FLAG = 0.1                   # balance check: standardized difference that gets flagged
 SALES_PER_REVIEW = [20, 30, 50]
+# Added after the plan (see the notebook): games were picked by today's review count, which
+# includes the reviews after the update. The corrected sample only uses games, update and control
+# alike, that already had this many reviews by the baseline month, and measures size at that month
+MIN_REVIEWS_BEFORE = 2_000
 STUDIO_SHARE = 0.70              # Steam keeps 30%
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,9 +40,14 @@ NORMAL = NormalDist()
 
 
 class Panel:
-    """Every game's monthly reviews as game x month arrays, plus where its major updates are."""
+    """Every game's monthly reviews as game x month arrays, plus where its major updates are.
+    corrected=True is the sample used for the main results: a game only counts (as an update game
+    or a control) for an update month if it already had MIN_REVIEWS_BEFORE reviews by the baseline
+    month, and game size is its review count at that month. corrected=False is the plan as written:
+    any game in the study, sized by its review count today."""
 
-    def __init__(self, reviews, games, updates):
+    def __init__(self, reviews, games, updates, corrected=True):
+        self.corrected = corrected
         reviews = reviews.copy()
         reviews["m"] = pd.PeriodIndex(reviews["month"], freq="M").asi8
         self.appids = np.sort(reviews["appid"].unique())
@@ -55,6 +65,7 @@ class Panel:
         self.n = wide(reviews["reviews"], np.nan)
         self.up = wide(reviews["reviews_up"], np.nan)
         self.y = np.log1p(self.n)
+        self.cum = np.nancumsum(self.n, axis=1)        # reviews so far, through each month
         self.spike = wide(reviews["negative_spike"].astype(float), 0).astype(bool)
         has = ~np.isnan(self.n)
         self.first = has.argmax(axis=1)
@@ -83,9 +94,18 @@ class Panel:
         end = np.clip(end + 1, 0, self.major_cum.shape[1] - 1)
         return self.major_cum[rows, end] - self.major_cum[rows, start]
 
-    def covered(self, rows, c):
-        """The whole window has review data and starts after the game's first (partial) month."""
-        return (self.first[rows] < c - PRE) & (self.last[rows] >= c + POST)
+    def covered(self, rows, c, post=POST):
+        """The whole window has review data and starts after the game's first (partial) month.
+        In the corrected sample the game also needs enough reviews by the baseline month."""
+        ok = (self.first[rows] < c - PRE) & (self.last[rows] >= c + post)
+        if self.corrected:
+            ok &= self.cum[rows, np.clip(c + REF, 0, None)] >= MIN_REVIEWS_BEFORE
+        return ok
+
+    def size_at(self, rows, c):
+        """Game size for an update in column c: reviews by the baseline month (corrected sample),
+        or the review count today (the plan as written)."""
+        return self.cum[rows, c + REF] if self.corrected else self.size[rows]
 
     def controls(self, c):
         """Control games for an update in column c: data for the whole window, no major update nearby."""
@@ -94,6 +114,12 @@ class Panel:
             ok = self.covered(rows, c) & (self.majors_between(rows, c - CLEAN_MONTHS, c + CLEAN_MONTHS) == 0)
             self._controls[c] = rows[ok]
         return self._controls[c]
+
+    def others(self, row, c):
+        """Control games for one update, never the update game itself (a big bug fix or a fake
+        update isn't a major update, so its own game can be in that month's control pool)."""
+        ctrl = self.controls(c)
+        return ctrl[ctrl != row]
 
     def window(self, matrix, rows, c):
         """The 12 month window around column c (one c for all rows, or one c per row)."""
@@ -116,14 +142,18 @@ def finish_events(panel, events, label):
     events = events[events["appid"].isin(panel.row.index)].copy()
     events["row"] = panel.row[events["appid"]].to_numpy()
     events["c"] = panel.col(events["t"])
-    ok = panel.covered(events["row"].to_numpy(), events["c"].to_numpy())
-    if (~ok).sum():
-        print(f"  {label}: {(~ok).sum()} update(s) dropped, window starts in the game's first review month")
+    rows, c = events["row"].to_numpy(), events["c"].to_numpy()
+    ok = panel.covered(rows, c)
+    small = ~ok & (panel.first[rows] < c - PRE) & (panel.last[rows] >= c + POST)
+    if small.sum():
+        print(f"  {label}: {small.sum()} update(s) dropped, game had under {MIN_REVIEWS_BEFORE:,} reviews before it")
+    if (~ok & ~small).sum():
+        print(f"  {label}: {(~ok & ~small).sum()} update(s) dropped, window starts in the game's first review month")
     return events[ok].reset_index(drop=True)
 
 
 def first_per_game(events):
-    return events.sort_values("t").groupby("appid", as_index=False).head(1).reset_index(drop=True)
+    return events.sort_values(["t", "appid"], kind="stable").groupby("appid", as_index=False).head(1).reset_index(drop=True)
 
 
 def build_event_sets(panel, events, updates, games):
@@ -161,7 +191,7 @@ def build_event_sets(panel, events, updates, games):
 
 def segments(panel, main):
     rows, c = main["row"].to_numpy(), main["c"].to_numpy()
-    size = panel.size[rows]
+    size = panel.size_at(rows, c)
     age = c - panel.first[rows]
     return {
         "Free to play": panel.is_free[rows],
@@ -187,6 +217,7 @@ def stacked_ols(panel, events, y=None, matched=False):
     stacks = []
     for row, c in zip(events["row"].to_numpy(), events["c"].to_numpy()):
         ctrl = matched_controls(panel, row, c) if matched else panel.controls(c)
+        ctrl = ctrl[ctrl != row]
         if len(ctrl) < 10:
             continue
         units = np.concatenate([[row], ctrl])
@@ -224,25 +255,20 @@ def demeaned(Y, n_units):
 def matched_controls(panel, row, c):
     """Controls from the same size tier, price model and age band as the update game."""
     ctrl = panel.controls(c)
-    tier = np.digitize(panel.size, [10_000, 50_000])
+    tier = np.digitize(panel.size_at(np.arange(len(panel.appids)), c), [10_000, 50_000])
     young = (c - panel.first) < 24
     same = (tier[ctrl] == tier[row]) & (panel.is_free[ctrl] == panel.is_free[row]) & (young[ctrl] == young[row])
     return ctrl[same]
 
 
-def event_paths(panel, events, y=None, exclude_self=False):
+def event_paths(panel, events, y=None):
     """Simple version for checks: each update's difference in differences path against the average
     of its control games. Averaging these gives almost exactly the stacked regression's answer."""
     y = panel.y if y is None else y
     paths = []
     for row, c in zip(events["row"].to_numpy(), events["c"].to_numpy()):
-        ctrl = panel.controls(c)
         treated = panel.window(y, [row], c)[0]
-        ctrl_sum = panel.window(y, ctrl, c).sum(axis=0)
-        n = len(ctrl)
-        if exclude_self and row in set(ctrl):
-            ctrl_sum, n = ctrl_sum - treated, n - 1
-        ctrl_mean = ctrl_sum / n
+        ctrl_mean = panel.window(y, panel.others(row, c), c).mean(axis=0)
         paths.append((treated - treated[POS[REF]]) - (ctrl_mean - ctrl_mean[POS[REF]]))
     return np.array(paths)
 
@@ -261,7 +287,7 @@ def test_row(est, se):
     if not se > 0:  # the baseline month is 0 by definition, so it has no test
         return {"effect": est, "se": se, "z": np.nan, "p": np.nan, "ci_low": est, "ci_high": est}
     z = est / se
-    p = 2 * (1 - NORMAL.cdf(abs(z)))
+    p = math.erfc(abs(z) / math.sqrt(2))   # two sided; stays accurate for very large z
     return {"effect": est, "se": se, "z": z, "p": p, "ci_low": est - 1.96 * se, "ci_high": est + 1.96 * se}
 
 
@@ -297,11 +323,11 @@ def percent(log_effect):
 def balance(panel, events):
     """Did update games and control games look alike before the update? Standardized differences."""
     def features(rows, c):
-        pre = panel.window(panel.y, rows, c)[:, :PRE].mean(axis=1)
-        return pd.DataFrame({"log total reviews": np.log(panel.size[rows]),
+        pre = panel.window(panel.y, rows, c)[:, :POS[REF] + 1].mean(axis=1)   # months 6 to 2 before
+        return pd.DataFrame({"log game size (reviews)": np.log(panel.size_at(rows, c)),
                              "free to play": panel.is_free[rows].astype(float),
                              "game age (months)": c - panel.first[rows],
-                             "log reviews per month, 6 months before": pre})
+                             "log reviews per month, months 6 to 2 before": pre})
     treated = features(events["row"].to_numpy(), events["c"].to_numpy())
     ctrl_means, ctrl_all = [], []
     for c in events["c"].to_numpy():
@@ -345,7 +371,7 @@ def placebo(panel, events, runs=N_PLACEBO, effect=0.0, seed=SEED):
     out = []
     for _ in range(runs):
         fake = fake_updates(panel, events, rng)
-        paths = event_paths(panel, fake, exclude_self=True)
+        paths = event_paths(panel, fake)
         paths[:, [POS[k] for k in AFTER]] += effect
         res = clustered_mean(paths[:, [POS[k] for k in AFTER]].mean(axis=1), fake["appid"])
         out.append({"effect": res["effect"], "se": res["se"], "p": res["p"], "n": len(fake)})
@@ -365,10 +391,11 @@ def injected_effect_check(panel, events, effect=0.10, seed=SEED):
             "fake updates": len(fake), "estimate without the bump": without["effect"]}
 
 
-def detrended(panel, events):
+def detrended(panel, events, paths=None):
     """If the before-update test fails: take out each update's own straight line trend, fit on
-    months 6 to 2 before, then average the 6 months from the update on."""
-    paths = event_paths(panel, events)
+    months 6 to 2 before, then average the 6 months from the update on. Pass paths to detrend
+    something other than the main comparison (e.g. the balance adjusted paths)."""
+    paths = event_paths(panel, events) if paths is None else paths
     k = np.array([t for t in EVENT_TIMES if t <= REF])
     idx = [POS[t] for t in k]
     X = np.column_stack([np.ones(len(k)), k])
@@ -385,7 +412,7 @@ def share_positive(panel, events):
     after = [POS[k] for k in AFTER]
     d, w, clusters = [], [], []
     for row, c, appid in zip(events["row"], events["c"], events["appid"]):
-        ctrl = panel.controls(c)
+        ctrl = panel.others(row, c)
         n_t, up_t = panel.window(panel.n, [row], c)[0], panel.window(panel.up, [row], c)[0]
         n_c, up_c = panel.window(panel.n, ctrl, c).sum(axis=0), panel.window(panel.up, ctrl, c).sum(axis=0)
         n_ref, n_post = n_t[POS[REF]], n_t[after].sum()
@@ -420,23 +447,33 @@ def mde(panel, n_events, alpha=ALPHA, power=0.8):
     return {"sd": float(d.std()), "n_windows": len(d), "mde_log": mult * d.std() / np.sqrt(n_events)}
 
 
-def revenue(panel, events, effect_row):
-    """Extra reviews and studio revenue per update for paid games, at each sales per review ratio."""
+def extra_reviews(panel, events, log_effect):
+    """Extra reviews each update brought in its 6 months, built from what actually happened: if the
+    update raised log(reviews + 1) by log_effect, then without it each month would have had
+    (reviews + 1) / exp(log_effect) - 1."""
+    after = panel.window(panel.n, events["row"].to_numpy(), events["c"].to_numpy())[:, [POS[k] for k in AFTER]]
+    return ((after + 1) * -np.expm1(-log_effect)).sum(axis=1)
+
+
+def revenue(panel, events, effect_row, price_share=1.0):
+    """Extra reviews, sales and studio revenue per update for paid games, at each sales per review
+    ratio. price_share 1.0 is full price; 0.5 assumes the average sale happened at half price.
+    Each column is a median over games, so revenue isn't exactly sales x median price."""
     rows, c = events["row"].to_numpy(), events["c"].to_numpy()
     base = panel.window(panel.n, rows, c)[:, :POS[REF] + 1].mean(axis=1)   # months 6 to 2 before
-    price = panel.price[rows]
+    price = panel.price[rows] * price_share
     keep = ~np.isnan(price) & (price > 0)
     out = []
     for label, eff in [("estimate", effect_row["effect"]), ("95% CI low", effect_row["ci_low"]),
                        ("95% CI high", effect_row["ci_high"])]:
-        extra = len(AFTER) * (base[keep] + 1) * percent(eff)
+        extra = extra_reviews(panel, events, eff)[keep]
         for ratio in SALES_PER_REVIEW:
             out.append({"effect": label, "sales_per_review": ratio,
                         "median_extra_reviews": np.median(extra),
                         "median_extra_sales": np.median(extra * ratio),
                         "median_revenue_usd": np.median(extra * ratio * price[keep] * STUDIO_SHARE),
                         "games_with_price": int(keep.sum())})
-    return pd.DataFrame(out), float(np.median(price[keep])), float(np.median(base[keep]))
+    return pd.DataFrame(out), float(np.median(panel.price[rows][keep])), float(np.median(base[keep]))
 
 
 # Exploratory, not tests. Listed in the plan before any results so they can't be picked afterwards.
@@ -456,11 +493,11 @@ def long_run(panel, events, post=LONG_POST):
         if panel.last[row] < c + post or panel.majors_between(row, c + 1, c + post) > 0:
             continue
         if c not in cache:
-            ok = (panel.first < c - PRE) & (panel.last >= c + post) & \
+            ok = panel.covered(rows_all, c, post) & \
                  (panel.majors_between(rows_all, c - CLEAN_MONTHS, c + post) == 0)
             cache[c] = rows_all[ok]
         treated = panel.y[row, c + times]
-        ctrl = panel.y[cache[c][:, None], c + times].mean(axis=0)
+        ctrl = panel.y[cache[c][cache[c] != row][:, None], c + times].mean(axis=0)
         paths.append((treated - treated[ref]) - (ctrl - ctrl[ref]))
         clusters.append(appid)
     paths = np.array(paths)
@@ -499,7 +536,7 @@ def predictors(panel, events, updates):
     numeric = pd.DataFrame({
         "words in the post (log)": np.log(events["gid"].map(post["n_words"]).clip(lower=1)).to_numpy(),
         "added lines (log)": np.log1p(events["gid"].map(post["n_add_lines"]).fillna(0)).to_numpy(),
-        "total reviews (log)": np.log(panel.size[rows]),
+        "game size in reviews (log)": np.log(panel.size_at(rows, c)),
         "game age in months (log)": np.log(c - panel.first[rows]),
     })
     numeric = (numeric - numeric.mean()) / numeric.std()
@@ -531,32 +568,289 @@ def ols_clustered(X, y, clusters):
     return out
 
 
-# Figure
+# Added after the results. These answer questions the results raised, so the notebook marks them
+# as added after the plan. None of them changes the main test.
 
-def plot_event_study(fit):
-    """Month by month effect with its 95% CI. Title and subtitle are added by the notebook."""
-    import matplotlib.pyplot as plt
-    BLUE, TEXT_2, GRID = "#257de0", "#666666", "#e6e6e6"
-    k = np.array(EVENT_TIMES)
-    b = np.array([0.0 if t == REF else fit["beta"][t] for t in k])
-    se = np.array([0.0 if t == REF else np.sqrt(fit["vcov"][REGRESSORS.index(t), REGRESSORS.index(t)]) for t in k])
-    pct, low, high = percent(b) * 100, percent(b - 1.96 * se) * 100, percent(b + 1.96 * se) * 100
+PERIODS = {"2013 to 2019": (2013, 2019), "2020 to 2022": (2020, 2022), "2023 to 2026": (2023, 2026)}
+# Titles that read like a full launch the 1.0 rule missed ("Steam release!", "v1.0.0 released!"):
+# a 1.0 version on its own (not 1.0.4 or 1.0.15), or a Steam, PC, official or full release
+LAUNCH_LIKE = r"(?i)(?:steam|pc|official|full) release|(?<![\d.])1\.0(?:\.0)*(?![\d.])"
 
-    fig, ax = plt.subplots(figsize=(9, 5))
-    ax.axhline(0, color=TEXT_2, lw=1)
-    ax.axvline(-0.5, color=GRID, lw=1, ls="--")
-    ax.fill_between(k, low, high, color=BLUE, alpha=0.15, lw=0)
-    ax.plot(k, pct, color=BLUE, lw=2, marker="o", ms=8, mec="white", mew=2)
-    ax.annotate("baseline", (REF, 0), xytext=(0, -16), textcoords="offset points", ha="center",
-                color=TEXT_2, fontsize=9)
-    ax.set_xticks(k, [str(t) if t else "update\nmonth" for t in k])
-    ax.set_xlabel("Months from the update", color=TEXT_2)
-    ax.set_ylabel("New reviews vs control games (%)", color=TEXT_2)
+
+def summarize_paths(paths, clusters):
+    """Month by month average of per update paths with a covariance clustered by game. Returns the
+    same shape as stacked_ols, so average_after, pre_trend and the plot all work on it."""
+    P = np.asarray(paths)[:, [POS[k] for k in REGRESSORS]]
+    est = P.mean(axis=0)
+    by_game = pd.DataFrame(P - est).groupby(np.asarray(clusters)).sum().to_numpy()
+    g, n = len(by_game), len(P)
+    vcov = by_game.T @ by_game * g / (g - 1) / n ** 2
+    return {"beta": pd.Series(est, index=REGRESSORS), "vcov": vcov, "n_events": n, "n_games": g}
+
+
+def balance_features(panel, rows, c):
+    """The balance check's features, measured before the update: log total reviews, free to play,
+    log game age in months, and average log reviews in months 6 to 2 before (month 1 before is left
+    out because about half the updates were posted in it)."""
+    w = panel.window(panel.y, rows, c)
+    return np.column_stack([np.log(panel.size_at(rows, c)), panel.is_free[rows].astype(float),
+                            np.log(c - panel.first[rows]), w[:, :POS[REF] + 1].mean(axis=1)])
+
+
+def adjusted_paths(panel, events):
+    """The plan's balance rule: features off by more than 0.1 get added as controls. Done as an
+    outcome regression difference in differences. Every control game's change from the baseline
+    month is regressed on the balance features, pooled over all stacks with its own intercept per
+    stack. Each update game is then compared to what a control game with its own features would
+    have done in that same month. With about 1,300 control games per stack the regression part
+    is very precise, so the standard error comes from the update games, clustered by game."""
+    def change(rows, c):
+        w = panel.window(panel.y, rows, c)
+        return w - w[:, [POS[REF]]]
+
+    stacks = [(row, c, panel.others(row, c)) for row, c in zip(events["row"].to_numpy(), events["c"].to_numpy())]
+    xtx, xty = 0, 0
+    for _, c, ctrl in stacks:
+        X, D = balance_features(panel, ctrl, c), change(ctrl, c)
+        Xd, Dd = X - X.mean(axis=0), D - D.mean(axis=0)
+        xtx, xty = xtx + Xd.T @ Xd, xty + Xd.T @ Dd
+    beta = np.linalg.solve(xtx, xty)              # features x months
+    paths = []
+    for row, c, ctrl in stacks:
+        X, D = balance_features(panel, ctrl, c), change(ctrl, c)
+        expected = D.mean(axis=0) + (balance_features(panel, [row], c)[0] - X.mean(axis=0)) @ beta
+        paths.append(change([row], c)[0] - expected)
+    return np.array(paths)
+
+
+def update_effects(panel, events):
+    """Each update's own 6 month effect (simple per update version). One update alone is noisy."""
+    return event_paths(panel, events)[:, [POS[k] for k in AFTER]].mean(axis=1)
+
+
+def compare_sets(panel, first, second):
+    """Is the first set's 6 month effect different from the second's? Clustered by game, since
+    the same game can be in both sets."""
+    y = np.concatenate([update_effects(panel, first), update_effects(panel, second)])
+    X = pd.DataFrame({"difference": np.r_[np.ones(len(first)), np.zeros(len(second))]})
+    clusters = np.concatenate([first["appid"].to_numpy(), second["appid"].to_numpy()])
+    return ols_clustered(X, y, clusters).loc["difference"]
+
+
+def update_year(panel, events):
+    return pd.PeriodIndex.from_ordinals(events["c"].to_numpy() + panel.m_min, freq="M").year.to_numpy()
+
+
+def by_period(panel, events):
+    """Has the effect changed over time? The main model run on updates from each period."""
+    year = update_year(panel, events)
+    rows = {}
+    for label, (start, end) in PERIODS.items():
+        res = average_after(stacked_ols(panel, events[(year >= start) & (year <= end)]))
+        rows[label] = {"updates": int(((year >= start) & (year <= end)).sum()), "percent": percent(res["effect"]),
+                       "ci_low": percent(res["ci_low"]), "ci_high": percent(res["ci_high"]), "p": res["p"]}
+    return pd.DataFrame(rows).T
+
+
+def by_size_before(panel, events, edges=(0, 1_000, 2_000, 4_000, 10_000, np.inf)):
+    """Effect by how many reviews the game had by the baseline month (simple per update version).
+    Used to show the selection problem in the plan's sample."""
+    rows, c = events["row"].to_numpy(), events["c"].to_numpy()
+    before = panel.cum[rows, c + REF]
+    effects = update_effects(panel, events)
+    out = {}
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        k = (before >= lo) & (before < hi)
+        res = clustered_mean(effects[k], events["appid"].to_numpy()[k])
+        label = f"{lo:,.0f} to {hi:,.0f}" if np.isfinite(hi) else f"{lo:,.0f} or more"
+        out[label] = {"updates": int(k.sum()), "percent": percent(res["effect"]),
+                      "ci_low": percent(res["ci_low"]), "ci_high": percent(res["ci_high"]), "p": res["p"]}
+    return pd.DataFrame(out).T
+
+
+def placebo_by_growth(panel, events, runs=50, seed=SEED):
+    """The selection problem in the A/A test: fake updates in the plan's sample, split by whether
+    the fake update game already had MIN_REVIEWS_BEFORE reviews by the baseline month. If picking
+    games by today's count is harmless, both groups should show about 0."""
+    rng = np.random.default_rng(seed)
+    effects, small, clusters = [], [], []
+    for _ in range(runs):
+        fake = fake_updates(panel, events, rng)
+        paths = event_paths(panel, fake)
+        effects.append(paths[:, [POS[k] for k in AFTER]].mean(axis=1))
+        small.append(panel.cum[fake["row"].to_numpy(), fake["c"].to_numpy() + REF] < MIN_REVIEWS_BEFORE)
+        clusters.append(fake["appid"].to_numpy())
+    effects, small, clusters = map(np.concatenate, (effects, small, clusters))
+    out = {}
+    for label, k in [(f"under {MIN_REVIEWS_BEFORE:,} reviews before (got in by growing later)", small),
+                     (f"{MIN_REVIEWS_BEFORE:,}+ reviews before", ~small)]:
+        res = clustered_mean(effects[k], clusters[k])
+        out[label] = {"fake updates": int(k.sum()), "percent": percent(res["effect"]),
+                      "ci_low": percent(res["ci_low"]), "ci_high": percent(res["ci_high"]), "p": res["p"]}
+    return pd.DataFrame(out).T
+
+
+def baseline_choices(paths, clusters):
+    """How much the answer depends on the baseline month: the 6 month average measured against
+    month 2 before (the plan), month 3 before, and the average of months 6 to 3 before."""
+    after = paths[:, [POS[k] for k in AFTER]].mean(axis=1)
+    rows = {
+        "2 months before (the plan)": after - paths[:, POS[REF]],
+        "3 months before": after - paths[:, POS[-3]],
+        "average of 6 to 3 months before": after - paths[:, [POS[k] for k in PRE_TREND_TIMES]].mean(axis=1),
+    }
+    out = pd.DataFrame({k: clustered_mean(v, clusters) for k, v in rows.items()}).T
+    out["percent"] = percent(out["effect"])
+    return out
+
+
+def correction_interval(effect, se, k, n, sims=100_000, seed=SEED):
+    """Effect of a real major update (effect / share really major), with a 95% interval that
+    carries both the effect's own uncertainty and the hand check's (Jeffreys prior on the share)."""
+    rng = np.random.default_rng(seed)
+    draws = rng.normal(effect, se, sims) / rng.beta(k + 0.5, n - k + 0.5, sims)
+    return percent(effect / (k / n)), percent(np.percentile(draws, 2.5)), percent(np.percentile(draws, 97.5))
+
+
+def volume_weighted(panel, events):
+    """Effect on the total number of reviews, so big games count for more: extra reviews over all
+    updates divided by what they'd have had, where each update game's baseline month is grown at
+    the same rate as its control games. Standard error clustered by game."""
+    d, cf, clusters = [], [], []
+    for row, c, appid in zip(events["row"].to_numpy(), events["c"].to_numpy(), events["appid"].to_numpy()):
+        ctrl = panel.window(panel.n, panel.others(row, c), c).mean(axis=0)
+        mine = panel.window(panel.n, [row], c)[0]
+        expected = mine[POS[REF]] * ctrl[[POS[k] for k in AFTER]] / ctrl[POS[REF]]
+        d.append(mine[[POS[k] for k in AFTER]].sum() - expected.sum())
+        cf.append(expected.sum())
+        clusters.append(appid)
+    d, cf = np.array(d), np.array(cf)
+    ratio = d.sum() / cf.sum()
+    by_game = pd.Series(d - ratio * cf).groupby(np.array(clusters)).sum()
+    g = len(by_game)
+    se = np.sqrt((by_game ** 2).sum() * g / (g - 1)) / cf.sum()
+    out = test_row(ratio, se)
+    out["extra_reviews"] = float(d.sum())
+    return out
+
+
+def compare_to_rest(panel, events, masks):
+    """Is each segment's effect different from the other updates'? Clustered by game."""
+    out = {}
+    for name, k in masks.items():
+        k = np.asarray(k, dtype=bool)
+        if k.all() or not k.any():
+            continue
+        r = compare_sets(panel, events[k], events[~k])
+        out[name] = {"difference (log)": r["effect"], "p": r["p"]}
+    return pd.DataFrame(out).T
+
+
+def randomization_p(real, placebo_effects):
+    """Share of fake update runs with an effect at least as far from 0 as the real one (counting
+    the real one, so the smallest possible answer is 1 / (runs + 1))."""
+    far = (np.abs(placebo_effects) >= abs(real)).sum()
+    return (far + 1) / (len(placebo_effects) + 1)
+
+
+# Figures. Same look as src/plot_reviews.py
+
+BLUE, ORANGE = "#257de0", "#f47230"
+TEXT, TEXT_2, GRID = "#191919", "#666666", "#e6e6e6"
+
+
+def _clean(ax):
     ax.grid(axis="y", color=GRID, lw=1)
     for side in ["top", "right", "left"]:
         ax.spines[side].set_visible(False)
     ax.spines["bottom"].set_color(GRID)
     ax.tick_params(colors=TEXT_2, length=0)
+
+
+def path_arrays(fit, times=EVENT_TIMES):
+    """Percent effect and 95% CI for each month of a fit, with the baseline month at 0."""
+    regs = list(fit["beta"].index)
+    b = np.array([0.0 if t == REF else fit["beta"][t] for t in times])
+    se = np.array([0.0 if t == REF else np.sqrt(fit["vcov"][regs.index(t), regs.index(t)]) for t in times])
+    return percent(b) * 100, percent(b - 1.96 * se) * 100, percent(b + 1.96 * se) * 100
+
+
+def plot_event_study(fit, ax=None, color=BLUE, label=None, times=EVENT_TIMES):
+    """Month by month effect with its 95% CI. Title and subtitle are added by the notebook.
+    Pass ax to draw a second line on the same chart."""
+    import matplotlib.pyplot as plt
+    times = np.asarray(times)
+    pct, low, high = path_arrays(fit, times)
+    new = ax is None
+    if new:
+        fig, ax = plt.subplots(figsize=(9, 5))
+        ax.axhline(0, color=TEXT_2, lw=1)
+        ax.axvline(-0.5, color=GRID, lw=1, ls="--")
+        ax.annotate("baseline", (REF, 0), xytext=(0, -16), textcoords="offset points", ha="center",
+                    color=TEXT_2, fontsize=9)
+        ax.set_xticks(times, [str(t) if t else "update\nmonth" for t in times])
+        ax.set_xlabel("Months from the update", color=TEXT_2)
+        ax.set_ylabel("New reviews vs control games (%)", color=TEXT_2)
+        _clean(ax)
+    ax.fill_between(times, low, high, color=color, alpha=0.15, lw=0)
+    ax.plot(times, pct, color=color, lw=2, marker="o", ms=8, mec="white", mew=2, label=label)
+    return (ax.figure, ax)
+
+
+def plot_forest(table, title, subtitle, xlabel="Change in new reviews per month, update month and 5 after (%)"):
+    """One row per result: estimate and 95% CI in percent. table needs percent, ci_low, ci_high
+    (as fractions) and a group column; groups are drawn top to bottom with a gap between them."""
+    import matplotlib.pyplot as plt
+    rows, y, ticks, labels = [], 0, [], []
+    for group, part in table.groupby("group", sort=False):
+        y -= 0.6
+        ticks.append(y)
+        labels.append(group)
+        for name, r in part.iterrows():
+            y -= 1
+            rows.append((y, r))
+            ticks.append(y)
+            labels.append(f"   {name}")
+        y -= 0.4
+    height = 0.36 * len(ticks) + 1.6
+    fig, ax = plt.subplots(figsize=(9, height))
+    ax.axvline(0, color=TEXT_2, lw=1)
+    for yy, r in rows:
+        lo, mid, hi = r["ci_low"] * 100, r["percent"] * 100, r["ci_high"] * 100
+        ax.plot([lo, hi], [yy, yy], color=BLUE, lw=2, solid_capstyle="round")
+        ax.plot(mid, yy, "o", color=BLUE, ms=8, mec="white", mew=2)
+        ax.annotate(f"{mid:+.1f}%", (hi, yy), xytext=(6, 0), textcoords="offset points", va="center",
+                    fontsize=8.5, color=TEXT)
+    ax.set_yticks(ticks, labels)
+    ax.tick_params(colors=TEXT_2, length=0)
+    for t in ax.get_yticklabels():
+        if not t.get_text().startswith("   "):
+            t.set_fontweight("bold")
+            t.set_color(TEXT)
+    ax.set_xlabel(xlabel, color=TEXT_2)
+    ax.grid(axis="x", color=GRID, lw=1)
+    ax.grid(axis="y", visible=False)
+    for side in ["top", "right", "left"]:
+        ax.spines[side].set_visible(False)
+    ax.spines["bottom"].set_color(GRID)
+    # Title and subtitle both start at the left edge of the figure, above the row labels
+    fig.text(0.02, 1 - 0.15 / height, title, ha="left", va="top", fontsize=13, color=TEXT, fontweight="bold")
+    fig.text(0.02, 1 - 0.48 / height, subtitle, ha="left", va="top", fontsize=10, color=TEXT_2)
+    fig.tight_layout(rect=[0, 0, 1, 1 - 0.75 / height])
+    return fig, ax
+
+
+def plot_placebo(placebo_effects, real):
+    """The fake update effects as a histogram, with the real effect marked."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(9, 4))
+    ax.hist(percent(np.asarray(placebo_effects)) * 100, bins=25, color="#b3b3b3", edgecolor="white", lw=1)
+    ax.axvline(percent(real) * 100, color=BLUE, lw=2)
+    ax.annotate(f"real updates\n{percent(real):+.1%}", (percent(real) * 100, ax.get_ylim()[1] * 0.9),
+                xytext=(-8, 0), textcoords="offset points", ha="right", va="top", color=TEXT, fontsize=9)
+    ax.set_xlabel("Effect found (%)", color=TEXT_2)
+    ax.set_ylabel("Fake update runs", color=TEXT_2)
+    _clean(ax)
     return fig, ax
 
 
