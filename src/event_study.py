@@ -317,16 +317,20 @@ def balance(panel, events):
     return out
 
 
-def fake_updates(panel, events, rng, tries=50):
-    """One fake update per real one, in the same calendar month, on a game with no major update
-    nearby. Each game is used once (a repeat pick is drawn again)."""
+def fake_updates(panel, events, rng, unique=False, tries=50):
+    """One fake update per real one, in the same calendar month, picked at random from that month's
+    control games. A game can be picked more than once; standard errors are clustered by game so
+    that's fine. Making each game unique skews the picks toward younger games (older games are
+    eligible in more months, so they get used up), which put game age off by about 0.1 standardized
+    difference. unique=True is only for the injected effect check, where a repeat would stack bumps."""
     rows, cs, seen = [], [], set()
     for c in rng.permutation(events["c"].to_numpy()):
         pool = panel.controls(c)
-        for _ in range(tries):
+        for _ in range(tries if unique else 1):
             pick = pool[rng.integers(len(pool))]
             if pick not in seen:
-                seen.add(pick)
+                if unique:
+                    seen.add(pick)
                 rows.append(pick)
                 cs.append(c)
                 break
@@ -351,7 +355,7 @@ def placebo(panel, events, runs=N_PLACEBO, effect=0.0, seed=SEED):
 def injected_effect_check(panel, events, effect=0.10, seed=SEED):
     """Put a known bump (log 0.10, about +10%) into fake updates in the review data itself, then run
     the full stacked regression with and without it. The difference should be about 0.10."""
-    fake = fake_updates(panel, events, np.random.default_rng(seed))
+    fake = fake_updates(panel, events, np.random.default_rng(seed), unique=True)
     y = panel.y.copy()
     for row, c in zip(fake["row"], fake["c"]):
         y[row, c:c + POST + 1] += effect
@@ -468,15 +472,17 @@ def long_run(panel, events, post=LONG_POST):
 
 
 def by_update_size(panel, events, updates):
-    """Does a bigger update bring more? Updates split into thirds by how many "Added/New" lines
-    the post lists, each third run through the main model."""
+    """Does a bigger update bring more? Updates split by how many "Added/New" lines the post
+    lists, each group run through the main model. About a third list none (often the post is
+    written as paragraphs), so that's its own group and the rest split at 6, about their median,
+    instead of equal thirds that would cut through a pile of ties at 0."""
     added = events["gid"].map(updates.drop_duplicates("gid").set_index("gid")["n_add_lines"]).fillna(0)
-    third = pd.qcut(added.rank(method="first"), 3, labels=["smallest third", "middle third", "biggest third"])
+    group = pd.cut(added, [-1, 0, 5, np.inf], labels=["no added lines", "1 to 5 added lines", "6+ added lines"])
     rows = {}
-    for label in third.cat.categories:
-        sub = events[(third == label).to_numpy()]
+    for label in group.cat.categories:
+        sub = events[(group == label).to_numpy()]
         res = average_after(stacked_ols(panel, sub))
-        rows[label] = {"updates": len(sub), "median added lines": added[third == label].median(),
+        rows[label] = {"updates": len(sub), "median added lines": added[group == label].median(),
                        "percent": percent(res["effect"]), "ci_low": percent(res["ci_low"]),
                        "ci_high": percent(res["ci_high"]), "p": res["p"]}
     return pd.DataFrame(rows).T
