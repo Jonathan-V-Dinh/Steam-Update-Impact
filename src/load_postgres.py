@@ -52,12 +52,13 @@ def load_tables(conn):
         "histogram_bucket": "size_bucket",
     })
     games = games.drop(columns="screening_bucket")
+    games["first_review_month"] = games["first_review_month"] + "-01"
     for col in ["screening_reviews", "steamspy_reviews", "search_reviews"]:
         games[col] = games[col].astype("Int64")
     copy_rows(conn, "games", games)
 
-    # Announcements and reviews were collected for all 1,546 eligible games;
-    # keep only the 1,534 that passed the size rule on Steam's own counts
+    # Selection already applies the size rule on Steam's own counts, so this should keep
+    # every game; it stays as a guard in case the files get out of step
     study = set(games["appid"])
     posts = pd.read_csv(DATA / "announcements.csv", dtype={"gid": str, "version": str})
     posts = posts[posts["appid"].isin(study)].rename(columns={"date": "posted_at"})

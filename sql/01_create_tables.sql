@@ -21,6 +21,7 @@ CREATE TABLE steam.games (
     genres              TEXT,
     is_free             BOOLEAN NOT NULL,
     release_date        DATE,           -- Steam store date; for games that left Early Access it's the 1.0 date
+    first_review_month  DATE NOT NULL,  -- first month with a review; selection uses this, not release_date
     total_reviews       INTEGER NOT NULL,  -- Steam's own count, all languages, through 2026-11
     size_bucket         TEXT NOT NULL,
     screening_reviews   INTEGER,        -- count used during selection (sometimes one language only)
@@ -32,7 +33,8 @@ CREATE TABLE steam.games (
     n_announcements     INTEGER,
     n_patch_notes       INTEGER,        -- posts Steam tagged 'patchnotes'
     first_patch_note    DATE,
-    last_patch_note     DATE
+    last_patch_note     DATE,
+    price_usd           NUMERIC(7, 2)   -- full US price when the store page was saved (Dec 2026); NULL if free or unlisted
 );
 
 -- One row per Steam announcement. Update flags come from src/collect_patch_notes.py

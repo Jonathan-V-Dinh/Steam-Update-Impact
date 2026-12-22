@@ -3,16 +3,24 @@ import html
 import json
 import re
 import time
-from datetime import date
 from pathlib import Path
 
 import pandas as pd
 import requests
 
+from collect_reviews import get_histogram, monthly_reviews
+
 MIN_REVIEWS = 2_000          # below this, monthly review counts are too noisy
 MAX_REVIEWS = 200_000        # "giant" cutoff: excludes games like CS2, Dota 2, PUBG, etc
 MIN_PATCH_NOTES = 5          # games must actually update
-RELEASED_BEFORE = date(2024, 12, 15)  # 2+ years of history as of 2026-12-15
+# The screening counts undercount, sometimes by a lot (search can count one language only).
+# In the first sample Steam's own count was 2x the screening count or more for 33% of the
+# smallest games, but 4x or more for only 2%. So games screened at 500+ can still turn out
+# to have 2,000+ reviews, and Steam's own count makes the final call.
+SCREEN_MIN_REVIEWS = 500
+# 2+ years of reviews by the end of the panel (Nov 2026). The first review month is used
+# instead of the store release date, which is the 1.0 date for games that left Early Access.
+FIRST_REVIEW_BY = "2024-12"
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data" / "raw" / "selection"
@@ -147,6 +155,7 @@ def store_details(appid):
         return {"type": None}
     d = entry["data"]
     release = d.get("release_date") or {}
+    price = d.get("price_overview") or {}
     return {
         "type": d.get("type"),
         "is_free": d.get("is_free"),
@@ -155,7 +164,17 @@ def store_details(appid):
         "genres": "|".join(g["description"] for g in d.get("genres", [])),
         "developers": "|".join(d.get("developers", [])),
         "publishers": "|".join(d.get("publishers", [])),
+        # full price in US dollars when the page was saved (Dec 2026), not the sale price
+        "price_usd": price["initial"] / 100 if price.get("currency") == "USD" else None,
     }
+
+
+def steam_review_stats(appid):
+    """Steam's own all-language review count up to the end of the panel, and the first review month."""
+    df = monthly_reviews(appid, get_histogram(appid))
+    if df is None:
+        return {"histogram_reviews": None, "first_review_month": None}
+    return {"histogram_reviews": int(df["reviews"].sum()), "first_review_month": str(df["month"].min())}
 
 
 def main():
@@ -177,9 +196,9 @@ def main():
     games["total_reviews"] = games[["steamspy_reviews", "search_reviews"]].max(axis=1)
     funnel.append(("Combined unique apps", len(games)))
 
-    print("Step 2: review range")
-    games = games[games["total_reviews"].between(MIN_REVIEWS, MAX_REVIEWS)].reset_index(drop=True)
-    funnel.append((f"{MIN_REVIEWS:,}-{MAX_REVIEWS:,} total reviews", len(games)))
+    print("Step 2: screening range")
+    games = games[games["total_reviews"].between(SCREEN_MIN_REVIEWS, MAX_REVIEWS)].reset_index(drop=True)
+    funnel.append((f"{SCREEN_MIN_REVIEWS:,} to {MAX_REVIEWS:,} reviews at screening", len(games)))
     print(f"  {len(games):,} games in range")
 
     print("Step 3: patch notes")
@@ -187,34 +206,43 @@ def main():
     for i, appid in enumerate(games["appid"], 1):
         stats.append(patch_note_stats(appid))
         if i % 500 == 0:
-            print(f"  {i:,}/{len(games):,}")
+            print(f"  {i:,}/{len(games):,}", flush=True)
     games = pd.concat([games, pd.DataFrame(stats)], axis=1)
     games = games[games["n_patch_notes"] >= MIN_PATCH_NOTES].reset_index(drop=True)
     funnel.append((f"{MIN_PATCH_NOTES}+ patch notes", len(games)))
     print(f"  {len(games):,} games with {MIN_PATCH_NOTES}+ patch notes")
 
-    print("Step 4: store details")
+    print("Step 4: Steam's own review counts")
+    stats = []
+    for i, appid in enumerate(games["appid"], 1):
+        stats.append(steam_review_stats(appid))
+        if i % 250 == 0:
+            print(f"  {i:,}/{len(games):,}", flush=True)
+    games = pd.concat([games, pd.DataFrame(stats)], axis=1)
+    games = games[games["histogram_reviews"].between(MIN_REVIEWS, MAX_REVIEWS)].reset_index(drop=True)
+    funnel.append((f"{MIN_REVIEWS:,} to {MAX_REVIEWS:,} on Steam's own count", len(games)))
+    games = games[games["first_review_month"] <= FIRST_REVIEW_BY].reset_index(drop=True)
+    funnel.append((f"First review by {FIRST_REVIEW_BY} (2+ years of reviews)", len(games)))
+    print(f"  {len(games):,} games in range with 2+ years of reviews")
+
+    print("Step 5: store details")
     details = []
     for i, appid in enumerate(games["appid"], 1):
         details.append(store_details(appid))
         if i % 250 == 0:
-            print(f"  {i:,}/{len(games):,}")
+            print(f"  {i:,}/{len(games):,}", flush=True)
     games = pd.concat([games, pd.DataFrame(details)], axis=1)
+    games = games[(games["type"] == "game") & (games["coming_soon"] != True)]
+    funnel.append(("A game (not DLC, demo or software)", len(games)))
 
-    games = games[games["type"] == "game"]
-    funnel.append(("Is a game (not DLC, demo, software)", len(games)))
-
+    # Kept for reference only. For games that left Early Access it's the 1.0 date.
     games["release_date"] = pd.to_datetime(games["release_date_raw"], errors="coerce", format="mixed")
-    games = games[(games["coming_soon"] != True) & games["release_date"].notna()]
-    funnel.append(("Has a known release date", len(games)))
-
-    games = games[games["release_date"].dt.date < RELEASED_BEFORE]
-    funnel.append((f"Released before {RELEASED_BEFORE}", len(games)))
 
     cols = ["appid", "name", "developers", "publishers", "genres", "is_free", "release_date",
             "total_reviews", "steamspy_reviews", "search_reviews", "in_steamspy", "in_search",
-            "owners", "n_announcements", "n_patch_notes", "first_patch_note", "last_patch_note"]
-    games = games[cols].sort_values("total_reviews", ascending=False)
+            "owners", "n_announcements", "n_patch_notes", "first_patch_note", "last_patch_note",
+            "histogram_reviews", "first_review_month", "price_usd"]
+    games = games[cols].sort_values("histogram_reviews", ascending=False)
     games.to_csv(OUT / "eligible_games.csv", index=False)
 
     funnel_df = pd.DataFrame(funnel, columns=["step", "games_remaining"])
@@ -224,6 +252,7 @@ def main():
     print(funnel_df.to_string(index=False))
     print(f"\nFree-to-play: {int(games['is_free'].sum())}, paid: {int((games['is_free'] == False).sum())}")
     print(f"Only found by Steam search: {int((~games['in_steamspy']).sum())}")
+    print(f"Screened under {MIN_REVIEWS:,}: {int((games['total_reviews'] < MIN_REVIEWS).sum())}")
     print(f"Saved {len(games):,} games to {OUT / 'eligible_games.csv'}")
 
 

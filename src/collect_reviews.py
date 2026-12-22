@@ -119,9 +119,10 @@ def main():
     print(f"  {len(missing)} games returned no histogram: {missing}")
 
     # Steam's own all-language totals replace the screening counts, which were sometimes
-    # one language only (Tale of Immortal: 3,829 in search vs 206k on Steam)
+    # one language only (Tale of Immortal: 3,829 in search vs 206k on Steam). Selection
+    # already used these counts, so the range check below should drop nothing.
     totals = panel.groupby("appid")["reviews"].sum().rename("histogram_reviews")
-    games = games.merge(totals, on="appid", how="left")
+    games = games.drop(columns="histogram_reviews", errors="ignore").merge(totals, on="appid", how="left")
     games["screening_bucket"] = size_bucket(games["total_reviews"])
     games["histogram_bucket"] = size_bucket(games["histogram_reviews"])
     ratio = games["histogram_reviews"] / games["total_reviews"]
