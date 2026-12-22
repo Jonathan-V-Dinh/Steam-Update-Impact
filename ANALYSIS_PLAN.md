@@ -42,6 +42,8 @@ Studios decide when they update, nobody randomly assigned it. A studio might pus
 
 There's also a measurement problem. The rules I wrote to find major updates are right about 69% of the time and only catch about 26% of them (from hand checking, see `notebooks/02_major_update_check.ipynb`). So some of my "treatment" games didn't really get a major update, and some control games did. That makes the two groups look more alike than they really are, so whatever effect I find is probably smaller than the real one.
 
+I also hand checked 50 of the 732 updates in the main test itself (picked with a fixed seed by `src/sample_event_check.py`, labels in `data/checks/event_check.csv`). **36 of 50 (72%)** were real major updates, 95% CI 58% to 83%. The misses were mostly routine patches, cosmetic or merch posts, and 2 posts written before the update came out, which puts the update in the wrong month. 2 of the real ones were a 1.0 launch and a paid expansion that my rules didn't catch, so they ended up in the main test instead of their own tests. Claude read and labeled these posts, and 5 of them were close calls.
+
 ### Hypothesis
 
 - **H₀:** A major free update has no effect on how many new reviews a game gets per month
@@ -94,7 +96,7 @@ I can't change the sample size, but I can check how small of an effect it's able
 | Free to play segment | 162 | 0.00625 | 13.5% |
 | Smallest segment (50,000 to 200,000 reviews) | 96 | 0.00625 | 17.9% |
 
-Since only about 69% of the updates I flagged are actually major, a real major update would need to bring in around **7%** more reviews for the main test to find it. The segments are a lot smaller, so they can only catch big effects. If a segment isn't significant, that doesn't mean the update did nothing for those games.
+Since only about 72% of the updates in the main test are actually major (hand check above), a real major update would need to bring in around **7%** more reviews for the main test to find it. The segments are a lot smaller, so they can only catch big effects. If a segment isn't significant, that doesn't mean the update did nothing for those games.
 
 ### Balance Check
 With real randomization you'd run an SRM check to make sure the split worked. Here the closest thing is making sure the update games and control games looked similar before the update: size, % free to play, how old the game is, and average reviews per month in the 6 months before. If any of these is off by more than 0.1 (standardized difference), I'll add it as a control.
@@ -174,8 +176,7 @@ Will write this after the results.
 - Sales per review is a rough estimate, not real sales
 
 ## Before Running the Test
-1. Hand check 50 of the 732 updates, picked with a fixed seed by `src/sample_event_check.py`. An earlier small check only found 5 of 9 were really major, so I need a better number
-
-Already done:
+Done:
+- Hand checked 50 of the 732 updates: 36 were real major updates (72%)
 - Screened games down to 500 reviews instead of 2,000, and picked games by their first review month instead of Steam's release date. That took the main test from 527 to 732 updates
 - Pulled prices from the store pages
