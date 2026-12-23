@@ -1,5 +1,7 @@
 # Do Major Updates Bring Steam Games New Players?
 
+**[Try the interactive Tableau dashboard](https://public.tableau.com/app/profile/jonathan.dinh6231/viz/SteamUpdateImpact/SteamUpdateImpact)**
+
 ## Business Question
 Small studios can spend months on a big free update, usually hoping it brings new people into the game. If it only gets current owners to play again, the studio doesn't sell any more copies.
 
@@ -178,11 +180,13 @@ This is revenue, not profit. As an example, a 3 person team for 3 months costs a
 | `notebooks/01_update_flag_check.ipynb`, `02_major_update_check.ipynb` | How accurate the update rules are |
 | `notebooks/03_event_study.ipynb` | The full test, with every check and chart |
 | `reports/event_study_results.csv` | Main results in one table |
+| `tableau/Steam Update Impact.twbx` | The Tableau dashboard |
 
 ## Tech Stack
 - Python (pandas, NumPy, matplotlib) for collecting the data and running the test
 - PostgreSQL for storage and checks
 - GitHub Actions for the daily snapshots
+- Tableau Public for the dashboard
 
 ## Running It
 Needs Python 3.14 and PostgreSQL 18.
