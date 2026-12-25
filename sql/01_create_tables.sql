@@ -1,6 +1,6 @@
 -- Create the tables the Python collectors feed into.
 -- One schema (steam) keeps the project separate from anything else in the database.
--- Tables are dropped and rebuilt so a reload always matches the CSVs in data/processed.
+-- Tables are dropped and rebuilt so a reload always matches the CSVs in data/processed
 
 CREATE SCHEMA IF NOT EXISTS steam;
 

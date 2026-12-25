@@ -1,0 +1,1664 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20263.26.1116.2056                               -->
+<workbook original-version='18.1' source-build='2026.3.1 (20263.26.1116.2056)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AccessibleZoneTabOrder />
+    <AnimationOnByDefault />
+    <IntuitiveSorting />
+    <IntuitiveSorting_SP2 />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <VConnDownstreamExtractsWithWarnings />
+    <WindowsPersistSimpleIdentifiers />
+    <WorksheetBackgroundTransparency />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='Update cost' datatype='integer' default-format='*$#,##0' name='[Cost]' param-domain-type='any' role='measure' type='quantitative' value='54000'>
+        <calculation class='tableau' formula='54000' />
+      </column>
+      <column caption='Show' datatype='string' name='[Group]' param-domain-type='list' role='measure' type='nominal' value='&quot;All games&quot;'>
+        <calculation class='tableau' formula='&quot;All games&quot;' />
+        <members>
+          <member value='&quot;All games&quot;' />
+          <member value='&quot;Paid games&quot;' />
+          <member value='&quot;Free to play games&quot;' />
+          <member value='&quot;Early Access games&quot;' />
+          <member value='&quot;Under 2 years old&quot;' />
+          <member value='&quot;2+ years old&quot;' />
+          <member value='&quot;2k to 10k reviews&quot;' />
+          <member value='&quot;10k to 50k reviews&quot;' />
+          <member value='&quot;50k to 200k reviews&quot;' />
+        </members>
+      </column>
+      <column caption='Game price' datatype='real' default-format='*$#,##0.00' name='[Price]' param-domain-type='any' role='measure' type='quantitative' value='19.99'>
+        <calculation class='tableau' formula='19.99' />
+      </column>
+      <column caption='New reviews a month' datatype='integer' default-format='*#,##0' name='[Reviews]' param-domain-type='any' role='measure' type='quantitative' value='169'>
+        <calculation class='tableau' formula='169' />
+      </column>
+      <column caption='Sales per review' datatype='integer' default-format='*#,##0' name='[SPR]' param-domain-type='any' role='measure' type='quantitative' value='30'>
+        <calculation class='tableau' formula='30' />
+      </column>
+    </datasource>
+    <datasource caption='burst' inline='true' name='federated.burst' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='burst' name='textscan.burst'>
+            <connection class='textscan' directory='Data/steam' filename='burst.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.burst' name='burst.csv' table='[burst#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name='game_group' ordinal='0' />
+            <column datatype='real' name='month' ordinal='1' />
+            <column datatype='integer' name='path' ordinal='2' />
+            <column datatype='real' name='estimate' ordinal='3' />
+            <column datatype='real' name='band' ordinal='4' />
+            <column datatype='string' name='point_label' ordinal='5' />
+            <column datatype='string' name='summary' ordinal='6' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>game_group</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[game_group]</local-name>
+            <parent-name>[burst.csv]</parent-name>
+            <remote-alias>game_group</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[burst.csv_4D95A569250A5DADB218536D02E05F62]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>month</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[month]</local-name>
+            <parent-name>[burst.csv]</parent-name>
+            <remote-alias>month</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[burst.csv_4D95A569250A5DADB218536D02E05F62]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>path</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[path]</local-name>
+            <parent-name>[burst.csv]</parent-name>
+            <remote-alias>path</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[burst.csv_4D95A569250A5DADB218536D02E05F62]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>estimate</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[estimate]</local-name>
+            <parent-name>[burst.csv]</parent-name>
+            <remote-alias>estimate</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[burst.csv_4D95A569250A5DADB218536D02E05F62]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>band</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[band]</local-name>
+            <parent-name>[burst.csv]</parent-name>
+            <remote-alias>band</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[burst.csv_4D95A569250A5DADB218536D02E05F62]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>point_label</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[point_label]</local-name>
+            <parent-name>[burst.csv]</parent-name>
+            <remote-alias>point_label</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[burst.csv_4D95A569250A5DADB218536D02E05F62]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>summary</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[summary]</local-name>
+            <parent-name>[burst.csv]</parent-name>
+            <remote-alias>summary</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[burst.csv_4D95A569250A5DADB218536D02E05F62]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Picked group' datatype='boolean' name='[Pick]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[game_group] = [Parameters].[Group]' />
+      </column>
+      <column caption='burst.csv' datatype='table' name='[__tableau_internal_object_id__].[burst.csv_4D95A569250A5DADB218536D02E05F62]' role='measure' type='quantitative' />
+      <column caption='95% CI edge' datatype='real' default-format='*+0%;−0%;0%' name='[band]' role='measure' type='quantitative' />
+      <column caption='Change in new reviews' datatype='real' default-format='*+0%;−0%;0%' name='[estimate]' role='measure' type='quantitative' />
+      <column caption='Group' datatype='string' name='[game_group]' role='dimension' type='nominal' />
+      <column caption='Months from the update' datatype='real' default-format='*0;−0;0' name='[month]' role='dimension' type='ordinal' />
+      <column caption='Path' datatype='integer' name='[path]' role='dimension' type='ordinal' />
+      <column caption='Label' datatype='string' name='[point_label]' role='dimension' type='nominal' />
+      <column caption='Summary' datatype='string' name='[summary]' role='dimension' type='nominal' />
+      <extract count='-1' enabled='true' object-id='' units='records' user-specific='false'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname='Data/steam/burst.hyper' default-settings='hyper' schema='Extract' sslmode='' tablename='Extract' update-time='12/22/2026 8:00:00 PM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>game_group</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[game_group]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>game_group</remote-alias>
+              <ordinal>0</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>9</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[burst.csv_4D95A569250A5DADB218536D02E05F62]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>month</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[month]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>month</remote-alias>
+              <ordinal>1</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>12</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[burst.csv_4D95A569250A5DADB218536D02E05F62]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>path</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[path]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>path</remote-alias>
+              <ordinal>2</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>24</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[burst.csv_4D95A569250A5DADB218536D02E05F62]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>estimate</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[estimate]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>estimate</remote-alias>
+              <ordinal>3</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>100</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[burst.csv_4D95A569250A5DADB218536D02E05F62]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>band</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[band]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>band</remote-alias>
+              <ordinal>4</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>199</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[burst.csv_4D95A569250A5DADB218536D02E05F62]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>point_label</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[point_label]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>point_label</remote-alias>
+              <ordinal>5</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>26</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[burst.csv_4D95A569250A5DADB218536D02E05F62]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>summary</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[summary]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>summary</remote-alias>
+              <ordinal>6</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>9</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[burst.csv_4D95A569250A5DADB218536D02E05F62]</object-id>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Show' datatype='string' name='[Group]' param-domain-type='list' role='measure' type='nominal' value='&quot;All games&quot;'>
+          <calculation class='tableau' formula='&quot;All games&quot;' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='burst.csv' id='burst.csv_4D95A569250A5DADB218536D02E05F62'>
+            <properties context=''>
+              <relation connection='textscan.burst' name='burst.csv' table='[burst#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='string' name='game_group' ordinal='0' />
+                  <column datatype='real' name='month' ordinal='1' />
+                  <column datatype='integer' name='path' ordinal='2' />
+                  <column datatype='real' name='estimate' ordinal='3' />
+                  <column datatype='real' name='band' ordinal='4' />
+                  <column datatype='string' name='point_label' ordinal='5' />
+                  <column datatype='string' name='summary' ordinal='6' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Extract' table='[Extract].[Extract]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption='calculator' inline='true' name='federated.calculator' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='calculator' name='textscan.calculator'>
+            <connection class='textscan' directory='Data/steam' filename='calculator.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.calculator' name='calculator.csv' table='[calculator#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name='case' ordinal='0' />
+            <column datatype='real' name='months_worth' ordinal='1' />
+            <column datatype='integer' name='sort_order' ordinal='2' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>case</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[case]</local-name>
+            <parent-name>[calculator.csv]</parent-name>
+            <remote-alias>case</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[calculator.csv_3FCA6A7D6D16536BAAFA4EEF95B0E611]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>months_worth</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[months_worth]</local-name>
+            <parent-name>[calculator.csv]</parent-name>
+            <remote-alias>months_worth</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[calculator.csv_3FCA6A7D6D16536BAAFA4EEF95B0E611]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sort_order</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[sort_order]</local-name>
+            <parent-name>[calculator.csv]</parent-name>
+            <remote-alias>sort_order</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[calculator.csv_3FCA6A7D6D16536BAAFA4EEF95B0E611]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Amount' datatype='real' default-format='*$#,##0' name='[Amount]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF [case] = &quot;Update cost&quot; THEN [Parameters].[Cost] ELSE [months_worth] * [Parameters].[Reviews] * [Parameters].[SPR] * [Parameters].[Price] * 0.7 END' />
+      </column>
+      <column caption='Verdict' datatype='string' name='[Verdict]' role='measure' type='nominal'>
+        <calculation class='tableau' formula='IF SUM(IF [case] = &quot;Low&quot; THEN [months_worth] * [Parameters].[Reviews] * [Parameters].[SPR] * [Parameters].[Price] * 0.7 END) &gt;= MIN([Parameters].[Cost]) THEN &quot;Likely pays for itself in new sales&quot;&#10;ELSEIF SUM(IF [case] = &quot;High&quot; THEN [months_worth] * [Parameters].[Reviews] * [Parameters].[SPR] * [Parameters].[Price] * 0.7 END) &lt; MIN([Parameters].[Cost]) THEN &quot;Probably won&apos;t pay for itself in new sales&quot;&#10;ELSE &quot;Could go either way&quot; END' />
+      </column>
+      <column caption='calculator.csv' datatype='table' name='[__tableau_internal_object_id__].[calculator.csv_3FCA6A7D6D16536BAAFA4EEF95B0E611]' role='measure' type='quantitative' />
+      <column caption='Case' datatype='string' name='[case]' role='dimension' type='nominal' />
+      <column caption='Months of usual sales' datatype='real' name='[months_worth]' role='measure' type='quantitative' />
+      <column caption='Order' datatype='integer' name='[sort_order]' role='measure' type='quantitative' />
+      <column-instance column='[case]' derivation='None' name='[none:case:nk]' pivot='key' type='nominal' />
+      <extract count='-1' enabled='true' object-id='' units='records' user-specific='false'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname='Data/steam/calculator.hyper' default-settings='hyper' schema='Extract' sslmode='' tablename='Extract' update-time='12/22/2026 8:00:00 PM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>case</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[case]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>case</remote-alias>
+              <ordinal>0</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[calculator.csv_3FCA6A7D6D16536BAAFA4EEF95B0E611]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>months_worth</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[months_worth]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>months_worth</remote-alias>
+              <ordinal>1</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[calculator.csv_3FCA6A7D6D16536BAAFA4EEF95B0E611]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>sort_order</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[sort_order]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>sort_order</remote-alias>
+              <ordinal>2</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[calculator.csv_3FCA6A7D6D16536BAAFA4EEF95B0E611]</object-id>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field='[none:case:nk]' type='palette'>
+            <map to='#31608f'>
+              <bucket>&quot;High&quot;</bucket>
+            </map>
+            <map to='#31608f'>
+              <bucket>&quot;Low&quot;</bucket>
+            </map>
+            <map to='#4c9bff'>
+              <bucket>&quot;Best guess&quot;</bucket>
+            </map>
+            <map to='#ff9a52'>
+              <bucket>&quot;Update cost&quot;</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Update cost' datatype='integer' default-format='*$#,##0' name='[Cost]' param-domain-type='any' role='measure' type='quantitative' value='54000'>
+          <calculation class='tableau' formula='54000' />
+        </column>
+        <column caption='Game price' datatype='real' default-format='*$#,##0.00' name='[Price]' param-domain-type='any' role='measure' type='quantitative' value='19.99'>
+          <calculation class='tableau' formula='19.99' />
+        </column>
+        <column caption='New reviews a month' datatype='integer' default-format='*#,##0' name='[Reviews]' param-domain-type='any' role='measure' type='quantitative' value='169'>
+          <calculation class='tableau' formula='169' />
+        </column>
+        <column caption='Sales per review' datatype='integer' default-format='*#,##0' name='[SPR]' param-domain-type='any' role='measure' type='quantitative' value='30'>
+          <calculation class='tableau' formula='30' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='calculator.csv' id='calculator.csv_3FCA6A7D6D16536BAAFA4EEF95B0E611'>
+            <properties context=''>
+              <relation connection='textscan.calculator' name='calculator.csv' table='[calculator#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='string' name='case' ordinal='0' />
+                  <column datatype='real' name='months_worth' ordinal='1' />
+                  <column datatype='integer' name='sort_order' ordinal='2' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Extract' table='[Extract].[Extract]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption='releases' inline='true' name='federated.releases' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='releases' name='textscan.releases'>
+            <connection class='textscan' directory='Data/steam' filename='releases.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.releases' name='releases.csv' table='[releases#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name='release' ordinal='0' />
+            <column datatype='integer' name='updates' ordinal='1' />
+            <column datatype='real' name='effect' ordinal='2' />
+            <column datatype='real' name='ci_low' ordinal='3' />
+            <column datatype='real' name='ci_high' ordinal='4' />
+            <column datatype='real' name='p' ordinal='5' />
+            <column datatype='string' name='result' ordinal='6' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>release</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[release]</local-name>
+            <parent-name>[releases.csv]</parent-name>
+            <remote-alias>release</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[releases.csv_4B14C44C7A81540593AFC5E7D851056C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>updates</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[updates]</local-name>
+            <parent-name>[releases.csv]</parent-name>
+            <remote-alias>updates</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[releases.csv_4B14C44C7A81540593AFC5E7D851056C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>effect</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[effect]</local-name>
+            <parent-name>[releases.csv]</parent-name>
+            <remote-alias>effect</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[releases.csv_4B14C44C7A81540593AFC5E7D851056C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ci_low</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[ci_low]</local-name>
+            <parent-name>[releases.csv]</parent-name>
+            <remote-alias>ci_low</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[releases.csv_4B14C44C7A81540593AFC5E7D851056C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ci_high</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[ci_high]</local-name>
+            <parent-name>[releases.csv]</parent-name>
+            <remote-alias>ci_high</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[releases.csv_4B14C44C7A81540593AFC5E7D851056C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>p</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[p]</local-name>
+            <parent-name>[releases.csv]</parent-name>
+            <remote-alias>p</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[releases.csv_4B14C44C7A81540593AFC5E7D851056C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>result</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[result]</local-name>
+            <parent-name>[releases.csv]</parent-name>
+            <remote-alias>result</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[releases.csv_4B14C44C7A81540593AFC5E7D851056C]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='releases.csv' datatype='table' name='[__tableau_internal_object_id__].[releases.csv_4B14C44C7A81540593AFC5E7D851056C]' role='measure' type='quantitative' />
+      <column caption='95% CI high' datatype='real' default-format='*+0%;−0%;0%' name='[ci_high]' role='measure' type='quantitative' />
+      <column caption='95% CI low' datatype='real' default-format='*+0%;−0%;0%' name='[ci_low]' role='measure' type='quantitative' />
+      <column caption='Change in new reviews' datatype='real' default-format='*+0.0%;−0.0%;0.0%' name='[effect]' role='measure' type='quantitative' />
+      <column caption='p value' datatype='real' name='[p]' role='measure' type='quantitative' />
+      <column caption='Release' datatype='string' name='[release]' role='dimension' type='nominal' />
+      <column caption='Result' datatype='string' name='[result]' role='dimension' type='nominal' />
+      <column caption='Updates' datatype='integer' name='[updates]' role='measure' type='quantitative' />
+      <column-instance column='[result]' derivation='None' name='[none:result:nk]' pivot='key' type='nominal' />
+      <extract count='-1' enabled='true' object-id='' units='records' user-specific='false'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname='Data/steam/releases.hyper' default-settings='hyper' schema='Extract' sslmode='' tablename='Extract' update-time='12/22/2026 8:00:00 PM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>release</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[release]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>release</remote-alias>
+              <ordinal>0</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[releases.csv_4B14C44C7A81540593AFC5E7D851056C]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>updates</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[updates]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>updates</remote-alias>
+              <ordinal>1</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[releases.csv_4B14C44C7A81540593AFC5E7D851056C]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>effect</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[effect]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>effect</remote-alias>
+              <ordinal>2</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[releases.csv_4B14C44C7A81540593AFC5E7D851056C]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ci_low</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[ci_low]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>ci_low</remote-alias>
+              <ordinal>3</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[releases.csv_4B14C44C7A81540593AFC5E7D851056C]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ci_high</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[ci_high]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>ci_high</remote-alias>
+              <ordinal>4</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[releases.csv_4B14C44C7A81540593AFC5E7D851056C]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>p</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[p]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>p</remote-alias>
+              <ordinal>5</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[releases.csv_4B14C44C7A81540593AFC5E7D851056C]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>result</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[result]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>result</remote-alias>
+              <ordinal>6</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[releases.csv_4B14C44C7A81540593AFC5E7D851056C]</object-id>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field='[none:result:nk]' type='palette'>
+            <map to='#4c9bff'>
+              <bucket>&quot;Significant&quot;</bucket>
+            </map>
+            <map to='#566575'>
+              <bucket>&quot;Not significant&quot;</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption='releases.csv' id='releases.csv_4B14C44C7A81540593AFC5E7D851056C'>
+            <properties context=''>
+              <relation connection='textscan.releases' name='releases.csv' table='[releases#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='string' name='release' ordinal='0' />
+                  <column datatype='integer' name='updates' ordinal='1' />
+                  <column datatype='real' name='effect' ordinal='2' />
+                  <column datatype='real' name='ci_low' ordinal='3' />
+                  <column datatype='real' name='ci_high' ordinal='4' />
+                  <column datatype='real' name='p' ordinal='5' />
+                  <column datatype='string' name='result' ordinal='6' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Extract' table='[Extract].[Extract]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Burst'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='burst' name='federated.burst' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Show' datatype='string' name='[Group]' param-domain-type='list' role='measure' type='nominal' value='&quot;All games&quot;'>
+              <calculation class='tableau' formula='&quot;All games&quot;' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.burst'>
+            <column caption='Picked group' datatype='boolean' name='[Pick]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[game_group] = [Parameters].[Group]' />
+            </column>
+            <column-instance column='[point_label]' derivation='Attribute' name='[attr:point_label:nk]' pivot='key' type='nominal' />
+            <column-instance column='[band]' derivation='Avg' name='[avg:band:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[estimate]' derivation='Avg' name='[avg:estimate:qk]' pivot='key' type='quantitative' />
+            <column caption='95% CI edge' datatype='real' default-format='*+0%;−0%;0%' name='[band]' role='measure' type='quantitative' />
+            <column caption='Change in new reviews' datatype='real' default-format='*+0%;−0%;0%' name='[estimate]' role='measure' type='quantitative' />
+            <column caption='Group' datatype='string' name='[game_group]' role='dimension' type='nominal' />
+            <column caption='Months from the update' datatype='real' default-format='*0;−0;0' name='[month]' role='dimension' type='ordinal' />
+            <column-instance column='[Pick]' derivation='None' name='[none:Pick:nk]' pivot='key' type='nominal' />
+            <column-instance column='[month]' derivation='None' name='[none:month:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[path]' derivation='None' name='[none:path:ok]' pivot='key' type='ordinal' />
+            <column caption='Path' datatype='integer' name='[path]' role='dimension' type='ordinal' />
+            <column caption='Label' datatype='string' name='[point_label]' role='dimension' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.burst].[none:Pick:nk]'>
+            <groupfilter function='member' level='[none:Pick:nk]' member='true' />
+          </filter>
+          <slices>
+            <column>[federated.burst].[none:Pick:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <encoding attr='space' class='0' field='[federated.burst].[avg:estimate:qk]' field-type='quantitative' fold='true' scope='rows' synchronized='true' type='space' />
+            <format attr='display' class='0' field='[federated.burst].[avg:estimate:qk]' scope='rows' value='false' />
+            <format attr='title' class='0' field='[federated.burst].[avg:band:qk]' scope='rows' value='Change in new reviews' />
+            <encoding attr='space' class='0' field='[federated.burst].[none:month:qk]' field-type='quantitative' max='5.5' min='-6.5' range-type='fixed' scope='cols' type='space' />
+            <format attr='title' class='0' field='[federated.burst].[none:month:qk]' scope='cols' value='Months from the update (0 = update month)' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='color' value='#93a4b5' />
+          </style-rule>
+          <style-rule element='pane'>
+            <format attr='border-style' data-class='total' value='none' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#17212c' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='color' value='#eef3f8' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='stroke-color' scope='rows' value='#253240' />
+          </style-rule>
+          <style-rule element='zeroline'>
+            <format attr='stroke-color' value='#6b7a89' />
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+          <style-rule element='table-div'>
+            <format attr='line-visibility' scope='rows' value='off' />
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+          <style-rule element='header-div'>
+            <format attr='line-visibility' scope='rows' value='off' />
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+          <style-rule element='axis-title'>
+            <format attr='color' value='#93a4b5' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+          </pane>
+          <pane id='1' selection-relaxation-option='selection-relaxation-allow' y-axis-name='[federated.burst].[avg:band:qk]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Polygon' />
+            <encodings>
+              <path column='[federated.burst].[none:path:ok]' />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run fontcolor='#5b6875' fontname='Tableau Book' fontsize='10'>95% confidence range</run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-color' value='#24405f' />
+                <format attr='has-stroke' value='false' />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id='2' selection-relaxation-option='selection-relaxation-allow' y-axis-name='[federated.burst].[avg:estimate:qk]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+              <text column='[federated.burst].[attr:point_label:nk]' />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run fontcolor='#5b6875' fontname='Tableau Book' fontsize='10'>Month </run>
+                <run bold='true' fontcolor='#1b2733' fontname='Tableau Bold' fontsize='10'><![CDATA[<[federated.burst].[none:month:qk]>]]></run>
+                <run fontcolor='#5b6875' fontname='Tableau Book' fontsize='10'> from the update</run>
+                <run>Æ&#10;</run>
+                <run bold='true' fontcolor='#1f6fd0' fontname='Tableau Bold' fontsize='12'><![CDATA[<[federated.burst].[avg:estimate:qk]>]]></run>
+                <run fontcolor='#5b6875' fontname='Tableau Book' fontsize='10'> new reviews vs games that didn&apos;t update</run>
+              </formatted-text>
+            </customized-tooltip>
+            <customized-label>
+              <formatted-text>
+                <run bold='true' fontcolor='#eef3f8' fontname='Tableau Bold' fontsize='12'><![CDATA[<[federated.burst].[attr:point_label:nk]>]]></run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-color' value='#4c9bff' />
+                <format attr='size' value='1.6' />
+                <format attr='mark-markers-mode' value='all' />
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='false' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.burst].[avg:band:qk] + [federated.burst].[avg:estimate:qk])</rows>
+        <cols>[federated.burst].[none:month:qk]</cols>
+      </table>
+      <simple-id uuid='{FC167E5F-DA20-5539-93F0-C2F0F51661A9}' />
+    </worksheet>
+    <worksheet name='Calculator'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='calculator' name='federated.calculator' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Update cost' datatype='integer' default-format='*$#,##0' name='[Cost]' param-domain-type='any' role='measure' type='quantitative' value='54000'>
+              <calculation class='tableau' formula='54000' />
+            </column>
+            <column caption='Game price' datatype='real' default-format='*$#,##0.00' name='[Price]' param-domain-type='any' role='measure' type='quantitative' value='19.99'>
+              <calculation class='tableau' formula='19.99' />
+            </column>
+            <column caption='New reviews a month' datatype='integer' default-format='*#,##0' name='[Reviews]' param-domain-type='any' role='measure' type='quantitative' value='169'>
+              <calculation class='tableau' formula='169' />
+            </column>
+            <column caption='Sales per review' datatype='integer' default-format='*#,##0' name='[SPR]' param-domain-type='any' role='measure' type='quantitative' value='30'>
+              <calculation class='tableau' formula='30' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.calculator'>
+            <column caption='Amount' datatype='real' default-format='*$#,##0' name='[Amount]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [case] = &quot;Update cost&quot; THEN [Parameters].[Cost] ELSE [months_worth] * [Parameters].[Reviews] * [Parameters].[SPR] * [Parameters].[Price] * 0.7 END' />
+            </column>
+            <column-instance column='[sort_order]' derivation='Avg' name='[avg:sort_order:qk]' pivot='key' type='quantitative' />
+            <column caption='Case' datatype='string' name='[case]' role='dimension' type='nominal' />
+            <column caption='Months of usual sales' datatype='real' name='[months_worth]' role='measure' type='quantitative' />
+            <column-instance column='[case]' derivation='None' name='[none:case:nk]' pivot='key' type='nominal' />
+            <column caption='Order' datatype='integer' name='[sort_order]' role='measure' type='quantitative' />
+            <column-instance column='[Amount]' derivation='Sum' name='[sum:Amount:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <shelf-sorts>
+            <shelf-sort-v2 dimension-to-sort='[federated.calculator].[none:case:nk]' direction='ASC' is-on-innermost-dimension='true' measure-to-sort-by='[federated.calculator].[avg:sort_order:qk]' shelf='rows' />
+          </shelf-sorts>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='display' class='0' field='[federated.calculator].[sum:Amount:qk]' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.calculator].[none:case:nk]' value='225' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-size' field='[federated.calculator].[none:case:nk]' value='10' />
+            <format attr='color' field='[federated.calculator].[none:case:nk]' value='#eef3f8' />
+            <format attr='text-align' field='[federated.calculator].[none:case:nk]' value='left' />
+            <format attr='color' value='#93a4b5' />
+          </style-rule>
+          <style-rule element='mark'>
+            <encoding attr='color' field='[federated.calculator].[none:case:nk]' type='palette'>
+              <map to='#31608f'>
+                <bucket>&quot;High&quot;</bucket>
+              </map>
+              <map to='#31608f'>
+                <bucket>&quot;Low&quot;</bucket>
+              </map>
+              <map to='#4c9bff'>
+                <bucket>&quot;Best guess&quot;</bucket>
+              </map>
+              <map to='#ff9a52'>
+                <bucket>&quot;Update cost&quot;</bucket>
+              </map>
+            </encoding>
+          </style-rule>
+          <style-rule element='pane'>
+            <format attr='border-style' data-class='total' value='none' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#17212c' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='rows' value='false' />
+            <format attr='color' value='#eef3f8' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+          <style-rule element='zeroline'>
+            <format attr='stroke-color' value='#3a4856' />
+          </style-rule>
+          <style-rule element='table-div'>
+            <format attr='line-visibility' scope='rows' value='off' />
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+          <style-rule element='header-div'>
+            <format attr='line-visibility' scope='rows' value='off' />
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+          <style-rule element='axis-title'>
+            <format attr='color' value='#93a4b5' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.calculator].[none:case:nk]' />
+              <text column='[federated.calculator].[sum:Amount:qk]' />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run fontcolor='#5b6875' fontname='Tableau Book' fontsize='10'><![CDATA[<[federated.calculator].[none:case:nk]>]]></run>
+                <run fontcolor='#5b6875' fontname='Tableau Book' fontsize='10'>: </run>
+                <run bold='true' fontcolor='#1b2733' fontname='Tableau Bold' fontsize='11'><![CDATA[<[federated.calculator].[sum:Amount:qk]>]]></run>
+              </formatted-text>
+            </customized-tooltip>
+            <customized-label>
+              <formatted-text>
+                <run bold='true' fontcolor='#eef3f8' fontname='Tableau Bold' fontsize='11'><![CDATA[<[federated.calculator].[sum:Amount:qk]>]]></run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='false' />
+                <format attr='size' value='1.35' />
+                <encoding attr='color' field='[federated.calculator].[none:case:nk]' type='palette'>
+                  <map to='#31608f'>
+                    <bucket>&quot;High&quot;</bucket>
+                  </map>
+                  <map to='#31608f'>
+                    <bucket>&quot;Low&quot;</bucket>
+                  </map>
+                  <map to='#4c9bff'>
+                    <bucket>&quot;Best guess&quot;</bucket>
+                  </map>
+                  <map to='#ff9a52'>
+                    <bucket>&quot;Update cost&quot;</bucket>
+                  </map>
+                </encoding>
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.calculator].[none:case:nk]</rows>
+        <cols>[federated.calculator].[sum:Amount:qk]</cols>
+      </table>
+      <simple-id uuid='{5C2EAC5A-905A-5027-AE19-01F2C700FEBF}' />
+    </worksheet>
+    <worksheet name='Release types'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='releases' name='federated.releases' />
+          </datasources>
+          <datasource-dependencies datasource='federated.releases'>
+            <column caption='Change in new reviews' datatype='real' default-format='*+0.0%;−0.0%;0.0%' name='[effect]' role='measure' type='quantitative' />
+            <column-instance column='[release]' derivation='None' name='[none:release:nk]' pivot='key' type='nominal' />
+            <column-instance column='[result]' derivation='None' name='[none:result:nk]' pivot='key' type='nominal' />
+            <column caption='Release' datatype='string' name='[release]' role='dimension' type='nominal' />
+            <column caption='Result' datatype='string' name='[result]' role='dimension' type='nominal' />
+            <column-instance column='[effect]' derivation='Sum' name='[sum:effect:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[updates]' derivation='Sum' name='[sum:updates:qk]' pivot='key' type='quantitative' />
+            <column caption='Updates' datatype='integer' name='[updates]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <shelf-sorts>
+            <shelf-sort-v2 dimension-to-sort='[federated.releases].[none:release:nk]' direction='DESC' is-on-innermost-dimension='true' measure-to-sort-by='[federated.releases].[sum:effect:qk]' shelf='rows' />
+          </shelf-sorts>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='display' class='0' field='[federated.releases].[sum:effect:qk]' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.releases].[none:release:nk]' value='225' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-size' field='[federated.releases].[none:release:nk]' value='10' />
+            <format attr='color' field='[federated.releases].[none:release:nk]' value='#eef3f8' />
+            <format attr='text-align' field='[federated.releases].[none:release:nk]' value='left' />
+            <format attr='color' value='#93a4b5' />
+          </style-rule>
+          <style-rule element='mark'>
+            <encoding attr='color' field='[federated.releases].[none:result:nk]' type='palette'>
+              <map to='#4c9bff'>
+                <bucket>&quot;Significant&quot;</bucket>
+              </map>
+              <map to='#566575'>
+                <bucket>&quot;Not significant&quot;</bucket>
+              </map>
+            </encoding>
+          </style-rule>
+          <style-rule element='pane'>
+            <format attr='border-style' data-class='total' value='none' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#17212c' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='rows' value='false' />
+            <format attr='color' value='#eef3f8' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+          <style-rule element='zeroline'>
+            <format attr='stroke-color' value='#3a4856' />
+          </style-rule>
+          <style-rule element='table-div'>
+            <format attr='line-visibility' scope='rows' value='off' />
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+          <style-rule element='header-div'>
+            <format attr='line-visibility' scope='rows' value='off' />
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+          <style-rule element='axis-title'>
+            <format attr='color' value='#93a4b5' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.releases].[none:result:nk]' />
+              <text column='[federated.releases].[sum:effect:qk]' />
+              <lod column='[federated.releases].[sum:updates:qk]' />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run bold='true' fontcolor='#1b2733' fontname='Tableau Bold' fontsize='11'><![CDATA[<[federated.releases].[none:release:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run bold='true' fontcolor='#1f6fd0' fontname='Tableau Bold' fontsize='11'><![CDATA[<[federated.releases].[sum:effect:qk]>]]></run>
+                <run fontcolor='#5b6875' fontname='Tableau Book' fontsize='10'> new reviews a month over 6 months</run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#1b2733' fontname='Tableau Book' fontsize='10'><![CDATA[<[federated.releases].[sum:updates:qk]>]]></run>
+                <run fontcolor='#5b6875' fontname='Tableau Book' fontsize='10'> updates, </run>
+                <run fontcolor='#1b2733' fontname='Tableau Book' fontsize='10'><![CDATA[<[federated.releases].[none:result:nk]>]]></run>
+              </formatted-text>
+            </customized-tooltip>
+            <customized-label>
+              <formatted-text>
+                <run bold='true' fontcolor='#eef3f8' fontname='Tableau Bold' fontsize='11'><![CDATA[<[federated.releases].[sum:effect:qk]>]]></run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='false' />
+                <format attr='size' value='1.35' />
+                <encoding attr='color' field='[federated.releases].[none:result:nk]' type='palette'>
+                  <map to='#4c9bff'>
+                    <bucket>&quot;Significant&quot;</bucket>
+                  </map>
+                  <map to='#566575'>
+                    <bucket>&quot;Not significant&quot;</bucket>
+                  </map>
+                </encoding>
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.releases].[none:release:nk]</rows>
+        <cols>[federated.releases].[sum:effect:qk]</cols>
+      </table>
+      <simple-id uuid='{AD5CA2B9-5CDB-57D9-8829-B115EA6BAA10}' />
+    </worksheet>
+    <worksheet name='Verdict'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='calculator' name='federated.calculator' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Update cost' datatype='integer' default-format='*$#,##0' name='[Cost]' param-domain-type='any' role='measure' type='quantitative' value='54000'>
+              <calculation class='tableau' formula='54000' />
+            </column>
+            <column caption='Game price' datatype='real' default-format='*$#,##0.00' name='[Price]' param-domain-type='any' role='measure' type='quantitative' value='19.99'>
+              <calculation class='tableau' formula='19.99' />
+            </column>
+            <column caption='New reviews a month' datatype='integer' default-format='*#,##0' name='[Reviews]' param-domain-type='any' role='measure' type='quantitative' value='169'>
+              <calculation class='tableau' formula='169' />
+            </column>
+            <column caption='Sales per review' datatype='integer' default-format='*#,##0' name='[SPR]' param-domain-type='any' role='measure' type='quantitative' value='30'>
+              <calculation class='tableau' formula='30' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.calculator'>
+            <column caption='Verdict' datatype='string' name='[Verdict]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='IF SUM(IF [case] = &quot;Low&quot; THEN [months_worth] * [Parameters].[Reviews] * [Parameters].[SPR] * [Parameters].[Price] * 0.7 END) &gt;= MIN([Parameters].[Cost]) THEN &quot;Likely pays for itself in new sales&quot;&#10;ELSEIF SUM(IF [case] = &quot;High&quot; THEN [months_worth] * [Parameters].[Reviews] * [Parameters].[SPR] * [Parameters].[Price] * 0.7 END) &lt; MIN([Parameters].[Cost]) THEN &quot;Probably won&apos;t pay for itself in new sales&quot;&#10;ELSE &quot;Could go either way&quot; END' />
+            </column>
+            <column caption='Case' datatype='string' name='[case]' role='dimension' type='nominal' />
+            <column caption='Months of usual sales' datatype='real' name='[months_worth]' role='measure' type='quantitative' />
+            <column-instance column='[Verdict]' derivation='User' name='[usr:Verdict:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='label'>
+            <format attr='color' value='#93a4b5' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#17212c' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='color' value='#eef3f8' />
+          </style-rule>
+          <style-rule element='axis-title'>
+            <format attr='color' value='#93a4b5' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.calculator].[usr:Verdict:nk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run bold='true' fontcolor='#eef3f8' fontname='Tableau Bold' fontsize='11'><![CDATA[<[federated.calculator].[usr:Verdict:nk]>]]></run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='cell'>
+                <format attr='text-align' value='left' />
+              </style-rule>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='false' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{7C7C1A5E-2D68-57FB-8D8B-B3320DFEF51F}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard enable-sort-zone-taborder='true' name='Steam Update Impact'>
+      <style>
+        <style-rule element='parameter-ctrl'>
+          <format attr='color' value='#0a1118' />
+          <format attr='background-color' value='#17212c' />
+        </style-rule>
+        <style-rule element='parameter-ctrl-title'>
+          <format attr='color' value='#93a4b5' />
+        </style-rule>
+      </style>
+      <size maxheight='870' maxwidth='1400' minheight='870' minwidth='1400' sizing-mode='fixed' />
+      <datasources>
+        <datasource name='Parameters' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Update cost' datatype='integer' default-format='*$#,##0' name='[Cost]' param-domain-type='any' role='measure' type='quantitative' value='54000'>
+          <calculation class='tableau' formula='54000' />
+        </column>
+        <column caption='Show' datatype='string' name='[Group]' param-domain-type='list' role='measure' type='nominal' value='&quot;All games&quot;'>
+          <calculation class='tableau' formula='&quot;All games&quot;' />
+          <members>
+            <member value='&quot;All games&quot;' />
+            <member value='&quot;Paid games&quot;' />
+            <member value='&quot;Free to play games&quot;' />
+            <member value='&quot;Early Access games&quot;' />
+            <member value='&quot;Under 2 years old&quot;' />
+            <member value='&quot;2+ years old&quot;' />
+            <member value='&quot;2k to 10k reviews&quot;' />
+            <member value='&quot;10k to 50k reviews&quot;' />
+            <member value='&quot;50k to 200k reviews&quot;' />
+          </members>
+        </column>
+        <column caption='Game price' datatype='real' default-format='*$#,##0.00' name='[Price]' param-domain-type='any' role='measure' type='quantitative' value='19.99'>
+          <calculation class='tableau' formula='19.99' />
+        </column>
+        <column caption='New reviews a month' datatype='integer' default-format='*#,##0' name='[Reviews]' param-domain-type='any' role='measure' type='quantitative' value='169'>
+          <calculation class='tableau' formula='169' />
+        </column>
+        <column caption='Sales per review' datatype='integer' default-format='*#,##0' name='[SPR]' param-domain-type='any' role='measure' type='quantitative' value='30'>
+          <calculation class='tableau' formula='30' />
+        </column>
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='3' type-v2='empty' w='100000' x='0' y='0'>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+            <format attr='background-color' value='#0e151d' />
+          </zone-style>
+        </zone>
+        <zone forceUpdate='true' h='5517' id='4' type-v2='text' w='74286' x='1714' y='2299'>
+          <formatted-text>
+            <run bold='true' fontcolor='#eef3f8' fontname='Tableau Bold' fontsize='19'>Do Major Updates Bring Steam Games New Players?</run>
+          </formatted-text>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+          </zone-style>
+        </zone>
+        <zone forceUpdate='true' h='4598' id='5' type-v2='text' w='21143' x='76857' y='2759'>
+          <formatted-text>
+            <run bold='true' fontalignment='2' fontcolor='#93a4b5' fontname='Tableau Bold' fontsize='13'>Jonathan Dinh</run>
+          </formatted-text>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+          </zone-style>
+        </zone>
+        <zone h='11264' id='6' type-v2='empty' w='23143' x='2000' y='9655'>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+            <format attr='background-color' value='#17212c' />
+          </zone-style>
+        </zone>
+        <zone forceUpdate='true' h='5287' id='7' type-v2='text' w='21143' x='3143' y='10575'>
+          <formatted-text>
+            <run bold='true' fontcolor='#4c9bff' fontname='Tableau Bold' fontsize='22'>+6.2%</run>
+          </formatted-text>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+          </zone-style>
+        </zone>
+        <zone forceUpdate='true' h='3448' id='8' type-v2='text' w='21143' x='3143' y='16092'>
+          <formatted-text>
+            <run fontcolor='#93a4b5' fontname='Tableau Book' fontsize='10'>new reviews over 6 months</run>
+          </formatted-text>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+          </zone-style>
+        </zone>
+        <zone h='11264' id='9' type-v2='empty' w='23143' x='26286' y='9655'>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+            <format attr='background-color' value='#17212c' />
+          </zone-style>
+        </zone>
+        <zone forceUpdate='true' h='5287' id='10' type-v2='text' w='21143' x='27429' y='10575'>
+          <formatted-text>
+            <run bold='true' fontcolor='#4c9bff' fontname='Tableau Bold' fontsize='22'>+33%</run>
+          </formatted-text>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+          </zone-style>
+        </zone>
+        <zone forceUpdate='true' h='3448' id='11' type-v2='text' w='21143' x='27429' y='16092'>
+          <formatted-text>
+            <run fontcolor='#93a4b5' fontname='Tableau Book' fontsize='10'>in the update month</run>
+          </formatted-text>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+          </zone-style>
+        </zone>
+        <zone h='11264' id='12' type-v2='empty' w='23143' x='50571' y='9655'>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+            <format attr='background-color' value='#17212c' />
+          </zone-style>
+        </zone>
+        <zone forceUpdate='true' h='5287' id='13' type-v2='text' w='21143' x='51714' y='10575'>
+          <formatted-text>
+            <run bold='true' fontcolor='#4c9bff' fontname='Tableau Bold' fontsize='22'>3 months</run>
+          </formatted-text>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+          </zone-style>
+        </zone>
+        <zone forceUpdate='true' h='3448' id='14' type-v2='text' w='21143' x='51714' y='16092'>
+          <formatted-text>
+            <run fontcolor='#93a4b5' fontname='Tableau Book' fontsize='10'>until it fades</run>
+          </formatted-text>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+          </zone-style>
+        </zone>
+        <zone h='11264' id='15' type-v2='empty' w='23143' x='74857' y='9655'>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+            <format attr='background-color' value='#17212c' />
+          </zone-style>
+        </zone>
+        <zone forceUpdate='true' h='5287' id='16' type-v2='text' w='21143' x='76000' y='10575'>
+          <formatted-text>
+            <run bold='true' fontcolor='#4c9bff' fontname='Tableau Bold' fontsize='22'>0.4 months</run>
+          </formatted-text>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+          </zone-style>
+        </zone>
+        <zone forceUpdate='true' h='3448' id='17' type-v2='text' w='21143' x='76000' y='16092'>
+          <formatted-text>
+            <run fontcolor='#93a4b5' fontname='Tableau Book' fontsize='10'>of extra sales</run>
+          </formatted-text>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+          </zone-style>
+        </zone>
+        <zone h='39080' id='18' type-v2='empty' w='96000' x='2000' y='22759'>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+            <format attr='background-color' value='#17212c' />
+          </zone-style>
+        </zone>
+        <zone forceUpdate='true' h='4138' id='19' type-v2='text' w='57143' x='3143' y='23908'>
+          <formatted-text>
+            <run bold='true' fontcolor='#eef3f8' fontname='Tableau Bold' fontsize='12'>New reviews around a major update</run>
+          </formatted-text>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+          </zone-style>
+        </zone>
+        <zone h='6207' id='20' mode='compact' param='[Parameters].[Group]' type-v2='paramctrl' w='15143' x='81714' y='23678'>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+            <format attr='background-color' value='#ffffff' />
+          </zone-style>
+        </zone>
+        <zone h='30805' id='21' name='Burst' show-title='false' w='94000' x='2857' y='30115'>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+          </zone-style>
+        </zone>
+        <zone h='31724' id='22' type-v2='empty' w='47429' x='2000' y='63678'>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+            <format attr='background-color' value='#17212c' />
+          </zone-style>
+        </zone>
+        <zone forceUpdate='true' h='4138' id='23' type-v2='text' w='45000' x='3143' y='64828'>
+          <formatted-text>
+            <run bold='true' fontcolor='#eef3f8' fontname='Tableau Bold' fontsize='12'>What brings in the most players</run>
+          </formatted-text>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+          </zone-style>
+        </zone>
+        <zone h='24598' id='24' name='Release types' show-title='false' w='45429' x='2857' y='69655'>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+          </zone-style>
+        </zone>
+        <zone h='31724' id='25' type-v2='empty' w='47429' x='50571' y='63678'>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+            <format attr='background-color' value='#17212c' />
+          </zone-style>
+        </zone>
+        <zone forceUpdate='true' h='4138' id='26' type-v2='text' w='45000' x='51714' y='64828'>
+          <formatted-text>
+            <run bold='true' fontcolor='#eef3f8' fontname='Tableau Bold' fontsize='12'>Would an update pay for itself?</run>
+          </formatted-text>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+          </zone-style>
+        </zone>
+        <zone h='5977' id='27' mode='type_in' param='[Parameters].[Price]' type-v2='paramctrl' w='13571' x='51714' y='69655'>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+            <format attr='background-color' value='#ffffff' />
+          </zone-style>
+        </zone>
+        <zone h='5977' id='28' mode='type_in' param='[Parameters].[Reviews]' type-v2='paramctrl' w='13571' x='51714' y='75747'>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+            <format attr='background-color' value='#ffffff' />
+          </zone-style>
+        </zone>
+        <zone h='5977' id='29' mode='type_in' param='[Parameters].[SPR]' type-v2='paramctrl' w='13571' x='51714' y='81839'>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+            <format attr='background-color' value='#ffffff' />
+          </zone-style>
+        </zone>
+        <zone h='5977' id='30' mode='type_in' param='[Parameters].[Cost]' type-v2='paramctrl' w='13571' x='51714' y='87931'>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+            <format attr='background-color' value='#ffffff' />
+          </zone-style>
+        </zone>
+        <zone h='19540' id='31' name='Calculator' show-title='false' w='31000' x='66143' y='69655'>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+          </zone-style>
+        </zone>
+        <zone h='4138' id='32' name='Verdict' show-title='false' w='31000' x='66143' y='89885'>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+          </zone-style>
+        </zone>
+        <zone forceUpdate='true' h='3448' id='33' type-v2='text' w='96286' x='1714' y='95862'>
+          <formatted-text>
+            <run fontcolor='#93a4b5' fontname='Tableau Book' fontsize='8'>Gray = not significant. Shaded = 95% confidence. Estimates from 486 updates, not a randomized test. Data: Steam</run>
+          </formatted-text>
+          <zone-style>
+            <format attr='border-color' value='#d9dfe5' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='0' />
+          </zone-style>
+        </zone>
+      </zones>
+      <simple-id uuid='{B63A8EDB-5562-5773-B4EF-ED64FADACFB3}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='106'>
+    <window class='dashboard' maximized='true' name='Steam Update Impact'>
+      <viewpoints>
+        <viewpoint name='Burst'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Calculator'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Release types'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Verdict'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='21' />
+      <simple-id uuid='{EFCBE4EF-F141-58D4-ACAF-F0CAD545B7AF}' />
+    </window>
+    <window class='worksheet' hidden='true' name='Burst'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{CCDD3BFC-0529-58B1-B95C-394E451225B6}' />
+    </window>
+    <window class='worksheet' hidden='true' name='Calculator'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{06C0350B-4247-5B6F-AFBB-A58BC2AE67E0}' />
+    </window>
+    <window class='worksheet' hidden='true' name='Release types'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{B0DD17D1-3D3A-5FD0-AD0F-EFFD94CE0ECC}' />
+    </window>
+    <window class='worksheet' hidden='true' name='Verdict'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{2B926394-6264-5B49-BA29-1F7569B8626B}' />
+    </window>
+  </windows>
+</workbook>
