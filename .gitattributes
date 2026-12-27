@@ -1,0 +1,3 @@
+# Language bar on GitHub: count the Python and SQL, not the chart images saved in the notebooks
+*.ipynb linguist-documentation
+*.sql linguist-detectable
