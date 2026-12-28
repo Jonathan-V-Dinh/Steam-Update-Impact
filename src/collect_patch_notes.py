@@ -156,8 +156,10 @@ def describe_post(appid, it):
 
 def main():
     games = pd.read_csv(GAMES)
+    out = OUT
     if len(sys.argv) > 1:  # e.g. "python collect_patch_notes.py 5" to test on 5 games
         games = games.head(int(sys.argv[1]))
+        out = OUT / "test"  # so a test run never replaces the full results
     print(f"Collecting announcements for {len(games):,} games")
 
     rows, capped = [], []
@@ -178,10 +180,10 @@ def main():
     posts = (posts.sort_values(["tagged_patchnotes", "is_update", "n_words", "gid"], ascending=[False, False, False, True])
              .drop_duplicates(["appid", "date", "title"]).sort_values(["appid", "date"]))
     print(f"Dropped {before - len(posts):,} repeated posts (same game, time and title, different id)")
-    OUT.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
     # Full text goes in its own compressed file so the main table stays easy to open
-    posts.drop(columns="text").to_csv(OUT / "announcements.csv", index=False)
-    posts[["appid", "gid", "text"]].to_csv(OUT / "announcement_text.csv.gz", index=False)
+    posts.drop(columns="text").to_csv(out / "announcements.csv", index=False)
+    posts[["appid", "gid", "text"]].to_csv(out / "announcement_text.csv.gz", index=False)
 
     n = len(posts)
     tag, title, body = posts["tagged_patchnotes"], posts["title_says_update"], posts["n_change_lines"] >= MIN_CHANGE_LINES
@@ -198,7 +200,7 @@ def main():
     print(f"Updates per game: median {per_game.median():.0f}, max {per_game.max():,}")
     if capped:
         print(f"Warning: {len(capped)} games hit the {MAX_POSTS:,} post limit: {capped}")
-    print(f"Saved to {OUT / 'announcements.csv'} and {OUT / 'announcement_text.csv.gz'}")
+    print(f"Saved to {out / 'announcements.csv'} and {out / 'announcement_text.csv.gz'}")
 
 
 if __name__ == "__main__":

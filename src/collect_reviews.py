@@ -102,8 +102,10 @@ def size_bucket(reviews):
 
 def main():
     games = pd.read_csv(GAMES)
+    out = OUT
     if len(sys.argv) > 1:  # e.g. "python collect_reviews.py 5" to test on 5 games
         games = games.head(int(sys.argv[1]))
+        out = OUT / "test"  # so a test run never replaces the full results
     print(f"Collecting review histograms for {len(games):,} games")
 
     frames, missing = [], []
@@ -139,9 +141,9 @@ def main():
 
     panel = panel[panel["appid"].isin(study["appid"])]
     panel["month"] = panel["month"].astype(str)
-    OUT.mkdir(parents=True, exist_ok=True)
-    panel.to_csv(OUT / "monthly_reviews.csv", index=False)
-    study.to_csv(OUT / "study_games.csv", index=False)
+    out.mkdir(parents=True, exist_ok=True)
+    panel.to_csv(out / "monthly_reviews.csv", index=False)
+    study.to_csv(out / "study_games.csv", index=False)
 
     spikes = panel[panel["negative_spike"]]
     print(f"\n{len(panel):,} game-months, {panel['reviews'].sum():,} reviews")
@@ -149,7 +151,7 @@ def main():
     print(f"Negative review spikes: {len(spikes)} months in {spikes['appid'].nunique()} games")
     print(f"Study games by size:\n{study['histogram_bucket'].value_counts().sort_index().to_string()}")
     print(f"Free-to-play: {int(study['is_free'].sum())}, paid: {int((study['is_free'] == False).sum())}")
-    print(f"Saved to {OUT / 'monthly_reviews.csv'} and {OUT / 'study_games.csv'}")
+    print(f"Saved to {out / 'monthly_reviews.csv'} and {out / 'study_games.csv'}")
 
 
 if __name__ == "__main__":
