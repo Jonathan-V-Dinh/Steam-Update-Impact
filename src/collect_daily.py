@@ -15,7 +15,7 @@ PLAYERS_URL = "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPl
 HISTOGRAM_URL = "https://store.steampowered.com/appreviewhistogram/{appid}"
 PLAYERS_DELAY = 0.1   # Steam Web API, fast and lightly limited
 REVIEWS_DELAY = 1.6   # Steam store: about 200 requests per 5 minutes
-MIN_PLAYER_COVERAGE = 0.9  # every game answered in the first run, so fewer means Steam was failing
+MIN_COVERAGE = 0.9    # every game answers on a normal run, so fewer means Steam was failing
 
 session = requests.Session()
 session.headers["User-Agent"] = "steam-update-impact research project"
@@ -50,7 +50,7 @@ def snapshot_players(appids):
         time.sleep(PLAYERS_DELAY)
     df = pd.DataFrame(rows)
     coverage = df["player_count"].notna().mean()
-    if coverage < MIN_PLAYER_COVERAGE:
+    if coverage < MIN_COVERAGE:
         # Exit with an error so the scheduled run shows as failed instead of saving a mostly empty file
         raise SystemExit(f"Only {coverage:.0%} of games returned a player count, nothing saved")
     path = OUT / "players" / f"{now:%Y-%m-%d_%H%M}.csv"
@@ -64,10 +64,12 @@ def snapshot_reviews(appids):
     """Daily reviews for the last 30 days. Running weekly overlaps each window, so a
     missed run leaves no gap. Today is dropped because it isn't over yet."""
     today = datetime.now(timezone.utc).date()
-    rows = []
+    rows, answered = [], 0
     for i, appid in enumerate(appids, 1):
         data = get(HISTOGRAM_URL.format(appid=appid), {"l": "english", "review_score_preference": 0})
-        for day in ((data or {}).get("results") or {}).get("recent") or []:
+        results = (data or {}).get("results") or {}
+        answered += bool(results)  # a quiet game still answers, just with no recent reviews
+        for day in results.get("recent") or []:
             rows.append({"appid": appid,
                          "day": datetime.fromtimestamp(day["date"], timezone.utc).date(),
                          "reviews_up": day["recommendations_up"],
@@ -75,6 +77,9 @@ def snapshot_reviews(appids):
         time.sleep(REVIEWS_DELAY)
         if i % 250 == 0:
             print(f"  {i:,}/{len(appids):,}")
+    coverage = answered / len(appids)
+    if coverage < MIN_COVERAGE:
+        raise SystemExit(f"Only {coverage:.0%} of games returned review data, nothing saved")
     df = pd.DataFrame(rows, columns=["appid", "day", "reviews_up", "reviews_down"])
     if df.empty:
         raise SystemExit("No review data came back from Steam, nothing saved")
