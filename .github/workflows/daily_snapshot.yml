@@ -9,7 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "players or reviews"
+        description: "What to collect"
+        type: choice
+        options: [players, reviews]
         default: players
 
 permissions:
