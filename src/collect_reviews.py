@@ -53,8 +53,9 @@ def get_histogram(appid, retries=5):
             time.sleep(10 * (attempt + 1))
     else:
         raise RuntimeError(f"Gave up on app {appid}")
-    CACHE.mkdir(parents=True, exist_ok=True)
-    cache_file.write_text(json.dumps(data), encoding="utf-8")
+    if data.get("success") == 1:  # a failed answer isn't cached, so the next run asks Steam again
+        CACHE.mkdir(parents=True, exist_ok=True)
+        cache_file.write_text(json.dumps(data), encoding="utf-8")
     time.sleep(DELAY)
     return data
 
