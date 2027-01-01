@@ -6,6 +6,7 @@ data/processed/*
 # Daily snapshots: saved by GitHub Actions to the daily-data branch not main
 data/daily/players/
 data/daily/reviews/
+data/daily/test/
 
 # Secrets: never upload
 .env

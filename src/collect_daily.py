@@ -38,7 +38,7 @@ def get(url, params, retries=4):
     return None
 
 
-def snapshot_players(appids):
+def snapshot_players(appids, out):
     """Players online right now. Counts swing with the time of day, so this runs several
     times a day at fixed UTC hours and the analysis uses each day's average."""
     now = datetime.now(timezone.utc).replace(second=0, microsecond=0)
@@ -53,14 +53,14 @@ def snapshot_players(appids):
     if coverage < MIN_COVERAGE:
         # Exit with an error so the scheduled run shows as failed instead of saving a mostly empty file
         raise SystemExit(f"Only {coverage:.0%} of games returned a player count, nothing saved")
-    path = OUT / "players" / f"{now:%Y-%m-%d_%H%M}.csv"
+    path = out / "players" / f"{now:%Y-%m-%d_%H%M}.csv"
     path.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(path, index=False)
     print(f"{now:%Y-%m-%d %H:%M} UTC: players for {df['player_count'].notna().sum():,}/{len(df):,} games "
           f"({int(df['player_count'].sum()):,} online) -> {path.name}")
 
 
-def snapshot_reviews(appids):
+def snapshot_reviews(appids, out):
     """Daily reviews for the last 30 days. Running weekly overlaps each window, so a
     missed run leaves no gap. Today is dropped because it isn't over yet."""
     today = datetime.now(timezone.utc).date()
@@ -84,7 +84,7 @@ def snapshot_reviews(appids):
     if df.empty:
         raise SystemExit("No review data came back from Steam, nothing saved")
     df = df[df["day"] < today]
-    path = OUT / "reviews" / f"{today:%Y-%m-%d}.csv"
+    path = out / "reviews" / f"{today:%Y-%m-%d}.csv"
     path.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(path, index=False)
     print(f"{today}: {len(df):,} game-days from {df['appid'].nunique():,} games, "
@@ -94,12 +94,14 @@ def snapshot_reviews(appids):
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "players"
     appids = pd.read_csv(GAMES)["appid"].tolist()
+    out = OUT
     if len(sys.argv) > 2:  # e.g. "python collect_daily.py players 5" to test on 5 games
         appids = appids[: int(sys.argv[2])]
+        out = OUT / "test"  # so a test run never mixes with the real snapshots
     if mode == "players":
-        snapshot_players(appids)
+        snapshot_players(appids, out)
     elif mode == "reviews":
-        snapshot_reviews(appids)
+        snapshot_reviews(appids, out)
     else:
         sys.exit("Usage: python collect_daily.py [players|reviews] [n_games]")
 
